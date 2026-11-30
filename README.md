@@ -62,7 +62,10 @@ only, and pass Lean 4.35's official `lake comparator` check.
    base-17 divergence, universal lower-density bounds $\tau_b + \rho_b \le 1$ for every
    odd $b \ge 3$ with exact rational densities whenever $\tau_b + \rho_b = 1$, pure-kernel
    certification of 905 of the 999 odd bases $3 \le b \le 1{,}999$ (27 trap-only + 878 split),
-   and exact table values for $b \in \{3, 5, 7, 13\}$ ($\tau_{13} = 13210/16991$, $\rho_{13} = 3781/16991$).
+   and exact canonical absorption masses for $b \in \{3, 5, 7, 13\}$ together with explicit
+   base-13 natural-density limits ($\tau_{13} = 13210/16991$, $\rho_{13} = 3781/16991$; for
+   $b = 7$, only the canonical masses $1/7, 0$ and the rootless trapdoor density $1/7$ are
+   established, not an exact divergence density).
 8. **Base-10 cycle algebra & classification for $\le 3$ odd members**
    (`cycle_n5_eq_n3_add_n7`, `lem_halving_budget`, `thm_cycle_tail_64000`,
    `cycle_m1_unique`, `cycle_m2_classification`, `cycle_m3_unique`, `f_cycle_one`,
