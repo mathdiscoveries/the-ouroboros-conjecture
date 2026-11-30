@@ -33,9 +33,9 @@ sources:
   - title: "The Ouroboros Conjecture: Competing Attractors in Base 10 Among Last-Digit Collatz Maps"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/the-ouroboros-conjecture.html"
+    id: "https://doi.org/10.5281/zenodo.24673248"
     type: original-proof
-    location: "Companion page, working paper, verification archives, and prior-work search log at https://mathdiscoveries.org/results/the-ouroboros-conjecture.html"
+    location: "https://doi.org/10.5281/zenodo.24673248"
     relationship: other
     author_endorsement: participated
     note: >-
@@ -46,6 +46,7 @@ sources:
       base-10 two-loop conjecture; Guy's Unsolved Problems in Number Theory
       (print) and Wirsching's monograph remain to be searched. No human
       mathematician has yet refereed the proof.
+      Companion page: https://mathdiscoveries.org/results/the-ouroboros-conjecture.
   - title: "A stopping time problem on the positive integers"
     authors:
       - "Riho Terras"
