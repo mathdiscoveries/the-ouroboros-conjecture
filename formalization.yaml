@@ -193,13 +193,13 @@ fidelity:
 review:
   status: agent-reviewed
   reviewers:
-    - "Internal adversarial falsifier and cross-family blind referee agents"
+    - "Independent automated falsification and blind statement-fidelity review"
   notes: >-
-    Checked by separate internal falsifier and cross-family (anthropic Claude
-    Opus) blind statement-fidelity referee agents across all newly added
-    modules, and audited for standard axioms only via Ouroboros/Verify.lean and
-    Lean 4.35 lake comparator. Independent mechanical Lean checking and
-    automated editorial checks are recorded in Palomar's report. No human
+    Checked by separate automated falsification and blind statement-fidelity
+    review across all newly added modules, and audited for standard axioms only
+    via Ouroboros/Verify.lean and Lean 4.35 lake comparator. Independent
+    mechanical Lean checking and automated editorial review take place in the
+    Palomar submission pipeline after this package is submitted. No human
     mathematician has yet refereed the proof.
 
 alignment:

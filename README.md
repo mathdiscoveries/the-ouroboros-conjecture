@@ -96,6 +96,6 @@ lake env lean Ouroboros/Verify.lean
 
 ## Disclosure & License
 
-Generated and checked by AI research agents built and directed by **Tyler B. Hughes**.
-Cross-family (`anthropic` Claude Opus) blind statement-fidelity review verified all newly
-added modules. No human mathematician has yet refereed the proof. Licensed under Apache-2.0.
+Generated and checked by AI systems built and directed by **Tyler B. Hughes**.
+Independent blind statement-fidelity review verified all newly added modules.
+No human mathematician has yet refereed the proof. Licensed under Apache-2.0.

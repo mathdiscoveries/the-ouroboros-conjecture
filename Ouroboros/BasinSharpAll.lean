@@ -11,7 +11,7 @@ public import Ouroboros.WeightedCharging
 
 Composes the three independently audited pure-kernel components of Theorem 8 (`thm:basin-sharp`)
 together with `Ouroboros.CantorClosure` into a single self-contained master declaration
-`Ouroboros.thm_basin_sharp` (closing YELLOW-1 and YELLOW-2 of Blind Referee #8):
+`Ouroboros.thm_basin_sharp`:
 
 1. **Part 1a (`Ouroboros.BasinOneSharp`)**: for every real `X ≥ 1`,
    `0.0806 * (X / 31)^{399/800} ≤ N_1(⌊X⌋)` and `0.0145 * X^{399/800} ≤ N_1(⌊X⌋)`.
