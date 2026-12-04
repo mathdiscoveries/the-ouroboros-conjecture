@@ -99,3 +99,13 @@ lake env lean Ouroboros/Verify.lean
 Generated and checked by AI systems built and directed by **Tyler B. Hughes**.
 Independent blind statement-fidelity review verified all newly added modules.
 No human mathematician has yet refereed the proof. Licensed under Apache-2.0.
+
+## Prior Work and Antecedents
+
+- **Riho Terras**, *"A stopping time problem on the positive integers"* (`https://doi.org/10.4064/aa-30-3-241-252`) — Read in full (pp. 241-252). Parity-word coding and density-one stopping time method for the classical 3x+1 map; precedent for our base-10 coding and exponential descent bound.
+- **K. R. Matthews and A. M. Watts**, *"A generalization of Hasse's generalization of the Syracuse algorithm"* (`https://doi.org/10.4064/aa-43-2-167-175`) — Read in full (pp. 167-175). Congruence-cylinder coding for generalized Syracuse mappings under coprime-multiplier hypotheses.
+- **G. M. Leigh**, *"A Markov process underlying the generalized Syracuse algorithm"* (`https://doi.org/10.4064/aa-46-2-125-143`) — Read in full (pp. 125-143). Residue-tracking Markov chains when multipliers share factors with the modulus.
+- **Ilia Krasikov and Jeffrey C. Lagarias**, *"Bounds for the 3x+1 problem using difference inequalities"* (`https://doi.org/10.4064/aa109-3-4`) — Read in full (pp. 237-258). Inverse-orbit difference inequalities for 3x+1 motivating our weighted backward-tree bounds for the basin of 5.
+- **John L. Simons**, *"On the (non-)existence of m-cycles for generalized Syracuse sequences"* (`https://doi.org/10.4064/aa131-3-2`) — Read in full (pp. 217-254). Logarithmic linear-form obstructions to nontrivial cycles of generalized Syracuse maps.
+- **Emre Yolcu, Scott Aaronson, and Marijn J. H. Heule**, *"An automated approach to the Collatz conjecture"* (`https://doi.org/10.1007/s10817-022-09658-8`) — Section 4.2 read. Uses the affine change of variables n = 2y + 1 to conjugate Farkas's variant to a modified shortcut; parallels our direct base-4 conjugacy proof.
+- **Augusto Santi**, *"A Collatz-type dynamical system with alternating multipliers (3 and 5): three attractors and huge excursions"* (`https://math.stackexchange.com/q/5113307`) — Original post read. Records the six-cycle 5 -> 26 -> 13 -> 40 -> 20 -> 10 -> 5 under a different rule alternating multipliers 3 and 5 without reading a decimal digit.
