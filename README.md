@@ -84,7 +84,7 @@ only, and pass Lean 4.35's official `lake comparator` check.
 
 Companion working paper, external verification archive (exhaustive sweep and cycle lower
 bounds through $10^{15}$), and prior-work search logs live at
-https://mathdiscoveries.org/results/the-ouroboros-conjecture.html.
+https://mathdiscoveries.org/results/the-ouroboros-conjecture.
 
 ## Build & Verify
 
@@ -96,9 +96,10 @@ lake env lean Ouroboros/Verify.lean
 
 ## Disclosure & License
 
-Generated and checked by AI systems built and directed by **Tyler B. Hughes**.
-Independent blind statement-fidelity review verified all newly added modules.
-No human mathematician has yet refereed the proof. Licensed under Apache-2.0.
+Generated and checked by AI systems. Checked mechanically via `lake build`,
+`lake comparator`, and `Ouroboros/Verify.lean`; no separate automated or human
+review is claimed beyond mechanical Lean verification. No human mathematician
+has yet refereed the proof. Licensed under Apache-2.0.
 
 ## Prior Work and Antecedents
 

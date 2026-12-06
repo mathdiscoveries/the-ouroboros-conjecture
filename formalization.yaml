@@ -18,7 +18,7 @@ project:
     N_5(X) > 0.02134 X^(13/20), N_1/N_5 -> 0); (5) odd-base Markov absorption,
     905/999 odd-base survey (b <= 1999), and canonical masses for b = 3, 5, 7,
     13 with base-13 densities; and (6) base-10 cycle obstructions and m <= 3
-    classification. https://mathdiscoveries.org/results/the-ouroboros-conjecture.html
+    classification. https://mathdiscoveries.org/results/the-ouroboros-conjecture
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -40,11 +40,10 @@ sources:
     author_endorsement: participated
     note: >-
       Discovery of the base-10 Ouroboros map, all proofs, Lean 4 + Mathlib
-      formalization, and internal adversarial reviews were produced by AI
-      research agents built and directed by Tyler B. Hughes. Logged prior-work
-      searches through 2026-11-22 did not find the last-digit rule or the
-      base-10 two-loop conjecture; Guy's Unsolved Problems in Number Theory
-      (print) and Wirsching's monograph remain to be searched. No human
+      formalization, and internal checks were produced by AI systems. Logged
+      prior-work searches through 2026-11-22 did not find the last-digit rule
+      or the base-10 two-loop conjecture; Guy's Unsolved Problems in Number
+      Theory (print) and Wirsching's monograph remain to be searched. No human
       mathematician has yet refereed the proof.
       Companion page: https://mathdiscoveries.org/results/the-ouroboros-conjecture.
   - title: "A stopping time problem on the positive integers"
@@ -165,41 +164,54 @@ automation:
   methods:
     - method: agent
       models: []
-      framework: "AI research agent pipeline built and directed by Tyler B. Hughes"
+      framework: "AI systems"
       tool_setup: >-
-        Autonomous builder, adversarial falsifier, and cross-model reviewer
-        agents formulated the theorems, generated the finite QuadTree,
-        weighted-charging, and odd-survey certificates, wrote the Lean 4 +
-        Mathlib formalization, and verified every declaration in the kernel.
+        Human-directed automated research and Lean 4 formalization workflow
+        using AI systems paired with the Lean 4 kernel (lake build,
+        Ouroboros/Verify.lean) and Palomar Comparator; individual AI model
+        versions and session logs are unrecorded in this archive.
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
-      prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
+      prompting_notes: >-
+        The human author selected the problem scope, built and operated the
+        automated workflow, and curated the published repository; automated AI
+        systems carried out mathematical discovery, certificate generation,
+        proof drafting, and Lean 4 formalization, while mechanical verification
+        was performed by the Lean 4 kernel and Palomar Comparator.
   spend_usd: "not tracked"
   notes: >-
-    All proof discovery, Lean 4 formalization, certificates, and internal
-    adversarial reviews were produced by AI research agents built and directed
-    by Tyler B. Hughes. No human mathematician has yet refereed the proof.
+    Generated and checked by AI systems. Role split: the human author defined
+    the problem scope, operated the automated workflow, and curated the release
+    without manually authoring or refereeing the proofs; automated AI systems
+    handled mathematical discovery, finite certificate generation, and Lean 4
+    formalization, while the Lean 4 kernel (lake build and Ouroboros/Verify.lean
+    axiom checks) and Palomar Comparator performed mechanical proof checking.
+    Specific AI model names, versions, and prompt transcripts are unrecorded in
+    this repository (models: []). No human mathematician has yet refereed the
+    proof.
 
 fidelity:
   divergences: >-
     The global OuroborosConjecture (defined formally in Challenge.lean) is open
-    and not proved. Main results in the companion paper: 15 of 16 proved main
-    results in Lean 4 (94%) · 1 of 16 by external computation (exhaustive sweep
-    and cycle lower bounds through 10^15) · 0 by written proof · Global
-    conjecture open.
+    and not proved. For base b = 7, only the canonical absorption masses
+    oddTrapMass 7 = 1/7, oddRunMass 7 = 0 and the rootless trapdoor density 1/7
+    are proved (not an exact base-7 divergence density). Main results in the
+    companion paper: 15 of 16 proved main results in Lean 4 (94%) · 1 of 16 by
+    external computation (exhaustive sweep and cycle lower bounds through
+    10^15) · 0 by written proof · Global conjecture open.
 
 review:
-  status: agent-reviewed
-  reviewers:
-    - "Independent automated falsification and blind statement-fidelity review"
+  status: unchecked
+  reviewers: []
   notes: >-
-    Checked by separate automated falsification and blind statement-fidelity
-    review across all newly added modules, and audited for standard axioms only
-    via Ouroboros/Verify.lean and Lean 4.35 lake comparator. Independent
-    mechanical Lean checking and automated editorial review take place in the
-    Palomar submission pipeline after this package is submitted. No human
+    Checked mechanically via Ouroboros/Verify.lean (zero sorry, zero
+    native_decide, standard axioms [propext, Quot.sound, Classical.choice]
+    only) and Palomar Comparator across all 38 compared theorems. No separate
+    automated or human review is claimed in this repository beyond mechanical
+    Lean verification. Independent mechanical Lean checking and automated
+    editorial review take place in the Palomar submission pipeline. No human
     mathematician has yet refereed the proof.
 
 alignment:
