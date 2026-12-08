@@ -13,14 +13,17 @@ public import Ouroboros.BasinFiveUncond
 # Individual Child-Weight Charging (`lem:weighted`) and Sharp Basin-of-5 Bound (`thm:basin-sharp` Part 2)
 
 Formalizes:
-- **Lemma 20 (`lem:weighted`)**: `lem_weighted` and `lem_weighted_tree3` — under the expansion
+- **Lemma 20 (`lem:weighted`)**: `lem_weighted` and `lem_weighted_tree3` — for `1575 ∣ Q`,
+  `Q > 0`, `s > 0`, `L > 0`, and a nonnegative weight vector `w`, under the expansion
   inequality `∑_{(d,v) ∈ M(R)} (d / 2^v)^s * w_{t'} ≥ w_t` and per-residue row-sum budget
-  `∑_{(d,v) ∈ M(R)} w_{t'} ≤ L` (`L > 0`), every odd vertex `o` in the inverse tree of `3`
+  `∑_{(d,v) ∈ M(R)} w_{t'} ≤ L`, every odd vertex `o` in the inverse tree of `3`
   (more generally any non-periodic odd `o`) and every integer `X ≥ o` satisfies
   `L * H(o, X) ≥ (X / o)^s * w_t`, where `H(o, X) = NTree o X`.
-- **Pure-kernel row-sum cap (`L = 2,269,527`)**: `checkRowCap_all` and `certW_row_sum_le`
-  discharge all `14,175` raw child-weight row sums for the `Q = 14,175`, `Vmax = 16`
-  `QuadTree` certificate via pure-kernel `rfl` across 14 binary-split shards.
+- **Pure-kernel row-sum cap (raw cap `2,269,527`, normalized `L = 2269527 / 1000000 = 2.269527`)**:
+  `checkRowCap_all` discharges all `14,175` raw integer child-weight row sums (`≤ 2,269,527`)
+  for the `Q = 14,175`, `Vmax = 16` `QuadTree` certificate via pure-kernel `rfl` across 14
+  binary-split shards, and `certW_row_sum_le` scales this to the normalized charging budget
+  `L = 2269527 / 1000000 = 2.269527`.
 - **Theorem `thm:basin-sharp` (Part 2, pure-kernel Lean 4)**:
   `thm_basin5_sharp` (`N5(X) ≥ (98959 / (2269527 * 3^(13/20))) * X^(13/20)` for all `X ≥ 3`)
   and `thm_basin5_sharp_gt` (`N5(X) > 0.02134 * X^(13/20)` for all `X ≥ 3`).
@@ -38,9 +41,10 @@ lemma div_two_pow_rpow_eq (d : ℝ) (hd : 0 ≤ d) (v : ℕ) (s : ℝ) :
   congr 2; ring
 
 /-- **Lemma 20 (`lem:weighted`, general non-periodic odd root)**:
-    If the expansion inequality `(eq:b5-expand)` and per-residue row-sum budget `(eq:b5-budget)`
-    hold with `L > 0` for a nonnegative weight vector `w`, then for every non-periodic odd `o`,
-    every integer `X ≥ o`, and every compatible type `t` of `o`,
+    For `1575 ∣ Q`, `Q > 0`, `s > 0`, `L > 0`, and a nonnegative weight vector `w`, if the
+    expansion inequality `(eq:b5-expand)` and per-residue row-sum budget `(eq:b5-budget)`
+    hold, then for every non-periodic odd `o > 0`, every integer `X ≥ o`, and every
+    compatible type `t` of `o`,
     `((X : ℝ) / (o : ℝ)) ^ s * w t ≤ L * (NTree o X : ℝ)`. -/
 theorem lem_weighted
     {Q Vmax : ℕ} (hQ1575 : 1575 ∣ Q) (hQpos : 0 < Q)
@@ -262,8 +266,11 @@ theorem lem_weighted
     linarith
 
 /-- **Lemma 20 (`lem:weighted`, literal statement on the inverse tree of `3`)**:
-    For any odd vertex `o` whose forward orbit visits `3`, any integer `X ≥ o`, and any
-    compatible type `t` of `o`, `((X : ℝ) / (o : ℝ)) ^ s * w t ≤ L * (NTree o X : ℝ)`. -/
+    Under the same modulus (`1575 ∣ Q`, `Q > 0`), positivity (`s > 0`, `L > 0`, `w ≥ 0`),
+    expansion `(eq:b5-expand)`, and per-residue row-sum budget `(eq:b5-budget)` hypotheses
+    as `lem_weighted`, for any odd vertex `o > 0` whose forward orbit visits `3`, any integer
+    `X ≥ o`, and any compatible type `t` of `o`,
+    `((X : ℝ) / (o : ℝ)) ^ s * w t ≤ L * (NTree o X : ℝ)`. -/
 theorem lem_weighted_tree3
     {Q Vmax : ℕ} (hQ1575 : 1575 ∣ Q) (hQpos : 0 < Q)
     {s L : ℝ} (hs : 0 < s) (hL : 0 < L)
@@ -281,7 +288,7 @@ theorem lem_weighted_tree3
   lem_weighted hQ1575 hQpos hs hL w hw_nn hexpand hbudget
     o X ho_pos ho_odd ho_le (nonperiodic_of_reaches ho_tree nonperiodic_three) t ht
 
-/-! ## Pure-kernel row-sum cap `L = 2,269,527` and unconditional `thm:basin-sharp` (Part 2) -/
+/-! ## Pure-kernel raw row-sum cap `2,269,527` (normalized `L = 2.269527`) and unconditional `thm:basin-sharp` (Part 2) -/
 
 /-- One halving-level unscaled child-weight contribution at `x1 = (2^v * R) % 14175`. -/
 def stepRawWeight (x1 : Nat) : Nat :=
@@ -366,8 +373,8 @@ private theorem rawShard_11 : checkRowCapPow2 11264 10 = true := rfl
 private theorem rawShard_12 : checkRowCapPow2 12288 10 = true := rfl
 private theorem rawShard_13 : checkRowCapPow2 13312 10 = true := rfl
 
-/-- Pure-kernel proof that every residue `R < 14175` has unscaled child-weight row sum
-    at most `L = 2,269,527`. -/
+/-- Pure-kernel proof that every residue `R < 14175` has unscaled integer child-weight row sum
+    at most `2,269,527` (corresponding to the normalized budget `L = 2269527 / 1000000 = 2.269527`). -/
 theorem checkRowCap_all (R : Nat) (hR : R < 14175) : sumRawAux 16 R 0 ≤ 2269527 := by
   have h : checkRowCap R = true := by
     by_cases h0 : R < 1024

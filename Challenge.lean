@@ -438,7 +438,7 @@ noncomputable def upperBoxDim (E : Set ℝ) : ℝ :=
   Filter.limsup (fun δ : ℝ => Real.log (boxCoverNumber E δ : ℝ) / Real.log (1 / δ))
     (nhdsWithin 0 (Set.Ioi 0))
 
-/-! ## Additional Compared Headline Theorems (7 new main results; 35 total) -/
+/-! ## Additional Compared Headline Theorems (7 declarations in this section) -/
 
 /-- Individual child-weight charging inequality on the inverse tree of `3` (Lemma 20). -/
 theorem lem_weighted_tree3

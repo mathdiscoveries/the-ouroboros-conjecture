@@ -5,20 +5,21 @@ project:
   name: "The Ouroboros Conjecture: Competing Attractors in Base 10 Among Last-Digit Collatz Maps"
   description: >-
     Lean 4 (v4.35.0) + Mathlib formalization of the base-b last-digit Collatz
-    family f_b(n) = n/2 (even n) and (n mod b)*n + 1 (odd n), centered on the
-    base-10 Ouroboros map f = f_10 and its open OuroborosConjecture. All 38
-    compared theorems (zero sorry, zero native_decide, standard axioms only)
-    cover 15 of 16 main paper results across six families: (1) base-4
-    equivalence to classical Collatz and global convergence in bases 2 and 5;
-    (2) base-10 exponential Terras descent and the all-even-base stopping-time
+    family f_b(n) = n/2 (even n), (n mod b)*n + 1 (odd n), centered on the
+    base-10 Ouroboros map f_10 and the open OuroborosConjecture. Its 38
+    compared theorems (proved in the solution library with zero sorry, zero
+    native_decide, standard axioms only) cover 15 of 16 main paper results
+    across six families: (1) base-4 Collatz equivalence and convergence in bases
+    2 and 5; (2) base-10 exponential Terras descent and all-even-base stopping
     and drift dichotomies (p_infty(b) = 0 iff b in {2, 4, 6, 10}); (3) the
-    basin-of-1 mod-30 law, exact 2-adic Cantor closure and Hausdorff/box
-    dimension beta = -log_2 a, congruence completions, and base-b suffix-closure
-    dimensions; (4) sharp basin bounds (N_1(X) <= C X^0.6245 < X^beta,
-    N_5(X) > 0.02134 X^(13/20), N_1/N_5 -> 0); (5) odd-base Markov absorption,
-    905/999 odd-base survey (b <= 1999), and canonical masses for b = 3, 5, 7,
-    13 with base-13 densities; and (6) base-10 cycle obstructions and m <= 3
-    classification. https://mathdiscoveries.org/results/the-ouroboros-conjecture
+    mod-30 law, 2-adic Cantor closure (Hausdorff/box dimension beta = -log_2 a),
+    congruence completions, and base-b suffix-closure dimensions; (4) sharp
+    basin bounds (N_1(floor X) <= C X^0.6245 for real X >= 1 with 0.6245 < beta;
+    N_5(X) > 0.02134 X^(13/20) and N_1(X)/N_5(X) -> 0 for integer X >= 3); (5)
+    odd-base Markov absorption, 905/999 odd-base survey (b <= 1999), and
+    canonical masses for b = 3, 5, 7, 13 with base-13 densities; and (6)
+    base-10 cycle obstructions and m <= 3 classification.
+    https://mathdiscoveries.org/results/the-ouroboros-conjecture
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -128,10 +129,12 @@ related_formalizations: []
 
 status:
   scope: >-
-    Unconditionally proved in Lean 4 (v4.35.0) + Mathlib with standard axioms
-    only (zero sorry, zero native_decide; 19 library modules in Ouroboros/ plus
-    Challenge and Solution import Mathlib directly while the 104 finite
-    certificate shards use Init-only kernel reduction): 38 compared theorems
+    Unconditionally proved in Solution.lean and the supporting Ouroboros library
+    in Lean 4 (v4.35.0) + Mathlib with standard axioms only (zero sorry, zero
+    native_decide; Challenge.lean intentionally holds 38 sorry specification
+    stubs; 19 library modules in Ouroboros/ plus Challenge and Solution import
+    Mathlib directly while the 104 Init-only certificate modules, including 95
+    numbered shards, use Init-only kernel reduction): 38 compared theorems
     covering base-4 Collatz equivalence and bases 2 and 5, base-10 exponential
     Terras descent (p_k <= 1.124953 * 0.996423^k) and density-one descent,
     complete all-even-base stopping-time dichotomy (p_infty(b) = 0 iff b in
@@ -140,10 +143,10 @@ status:
     isometry itin r from each KCal r onto Sigma (r in {1, 17}) and 000 Sigma u 001 Sigma (r = 15),
     positive finite Hausdorff measure and exact dim_H = dim_B = beta = -log_2 a,
     elementary quartic bounds a_1^9 X^gamma <= N_1(floor X) <= X^beta,
-    sharpened pure-kernel basin bounds (0.0145 X^(399/800) <= N_1(X) <= C X^0.6245
-    with strict separation limsup (log N_1 / log X) <= 0.6245 < beta = dim_H,
-    individual child-weight charging yielding N_5(X) > 0.02134 X^(13/20), and
-    N_1(X)/N_5(X) <= C X^(-0.0255) -> 0), complete even-base drift
+    sharpened pure-kernel basin bounds (0.0145 X^(399/800) <= N_1(floor X) <= C X^0.6245
+    for all real X >= 1 with strict exponent separation limsup (log N_1(floor X) / log X) <= 0.6245 < beta = dim_H(closure B_1),
+    individual child-weight charging yielding N_5(X) > 0.02134 X^(13/20) for all integer X >= 3, and
+    N_1(X)/N_5(X) <= C X^(-0.0255) for all integer X >= 3 with N_1(X)/N_5(X) -> 0), complete even-base drift
     classification, universal odd-base Markov absorption for all odd b >= 3
     and certified 905/999 odd-base survey through b <= 1999 (27 trap-only +
     878 split rational densities, plus explicit canonical absorption masses for
@@ -169,8 +172,9 @@ automation:
       tool_setup: >-
         Human-directed automated research and Lean 4 formalization workflow
         using AI systems paired with the Lean 4 kernel (lake build,
-        Ouroboros/Verify.lean) and Palomar Comparator; individual AI model
-        versions and session logs are unrecorded in this archive.
+        Ouroboros/Verify.lean) and local Comparator configuration for Palomar
+        submission; individual AI model versions and session logs are unrecorded
+        in this archive.
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
@@ -179,8 +183,9 @@ automation:
         The human author selected the problem scope, built and operated the
         automated workflow, and curated the published repository; automated AI
         systems carried out mathematical discovery, certificate generation,
-        proof drafting, and Lean 4 formalization, while mechanical verification
-        was performed by the Lean 4 kernel and Palomar Comparator.
+        proof drafting, and Lean 4 formalization, while mechanical proof
+        checking is performed by the Lean 4 kernel and the Palomar submission
+        pipeline.
   spend_usd: "not tracked"
   notes: >-
     Generated and checked by AI systems. Role split: the human author defined
@@ -188,10 +193,10 @@ automation:
     without manually authoring or refereeing the proofs; automated AI systems
     handled mathematical discovery, finite certificate generation, and Lean 4
     formalization, while the Lean 4 kernel (lake build and Ouroboros/Verify.lean
-    axiom checks) and Palomar Comparator performed mechanical proof checking.
-    Specific AI model names, versions, and prompt transcripts are unrecorded in
-    this repository (models: []). No human mathematician has yet refereed the
-    proof.
+    axiom checks) and the Palomar submission pipeline handle mechanical proof
+    checking. Specific AI model names, versions, and prompt transcripts are
+    unrecorded in this repository (models: []). No human mathematician has yet
+    refereed the proof.
 
 fidelity:
   divergences: >-
@@ -207,13 +212,16 @@ review:
   status: unchecked
   reviewers: []
   notes: >-
-    Checked mechanically via Ouroboros/Verify.lean (zero sorry, zero
-    native_decide, standard axioms [propext, Quot.sound, Classical.choice]
-    only) and Palomar Comparator across all 38 compared theorems. No separate
-    automated or human review is claimed in this repository beyond mechanical
-    Lean verification. Independent mechanical Lean checking and automated
-    editorial review take place in the Palomar submission pipeline. No human
-    mathematician has yet refereed the proof.
+    Configured for local mechanical axiom checking via Ouroboros/Verify.lean
+    (Solution.lean and supporting Ouroboros library modules use zero sorry, zero
+    native_decide, and standard axioms [propext, Quot.sound, Classical.choice]
+    only; Challenge.lean intentionally holds 38 sorry specification stubs) and
+    Comparator across all 38 compared theorems (no completed Palomar mechanical
+    report is pinned in this repository). No separate automated or human review
+    is claimed in this repository beyond mechanical Lean checking. Independent
+    mechanical Lean checking and automated editorial review take place in the
+    Palomar submission pipeline. No human mathematician has yet refereed the
+    proof.
 
 alignment:
   namespace: "OuroborosChallenge"
@@ -302,7 +310,7 @@ alignment:
       lean: "OuroborosChallenge.prop_odd_runaway"
       module: "Challenge"
       status: proved
-      note: "Closed nonzero even-digit residue set S yields exponential divergence >= 2^k * n."
+      note: "Every odd starting value n with n mod b in a closed set S of nonzero even digits satisfies f_b^k(n) >= 2^k * n for every k >= 0."
     - source: "Rootless odd-base trapdoor characterization"
       lean: "OuroborosChallenge.thm_odd_trapdoor_rootless"
       module: "Challenge"
@@ -397,7 +405,7 @@ alignment:
       lean: "OuroborosChallenge.thm_basin_sharp"
       module: "Challenge"
       status: proved
-      note: "0.0145 X^(399/800) <= N_1(floor X) <= C X^0.6245, limsup <= 0.6245 < beta = dim_H(closure B_1), N_5(X) > 0.02134 X^(13/20), and N_1(X)/N_5(X) <= C X^(-0.0255)."
+      note: "For real X >= 1, 0.0145 X^(399/800) <= N_1(floor X) <= C X^0.6245 with limsup (log N_1(floor X)/log X) <= 0.6245 < beta = dim_H(closure B_1); for integer X >= 3, N_5(X) > 0.02134 X^(13/20) and N_1(X)/N_5(X) <= C X^(-0.0255)."
     - source: "Universal odd-base Markov absorption and certified 905/999 odd-base survey through b <= 1999 (Theorem 13)"
       lean: "OuroborosChallenge.thm_odd_survey"
       module: "Challenge"

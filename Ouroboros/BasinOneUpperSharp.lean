@@ -20,8 +20,8 @@ Formalizes in Lean 4's pure kernel (ZERO `native_decide`, ZERO `sorry`, ZERO cus
 - **Forward 3-state weighted word bound** (`admWords_weighted_bound`):
   at `(a_F, s_F) = (6331/10000, 7/100)`, `a_F^L ∑_{w ∈ admWords c L} D(c, w)^{s_F} ≤ h_F(c)`.
 - **Unified backward path bound** (`backPaths_weighted_bound`):
-  for any positive weight vector obeying `∑_{(d,v)} d^s a^v w(m) ≤ w(o)`,
-  `a^L ∑_{l ∈ backPaths o L} D(o, l)^s ≤ w(o)`.
+  for any `a > 0` and weight vector `w ≥ 1` on `A ∪ B ∪ C` (`InABC15`) obeying
+  `∑_{(d,v)} d^s a^v w(m) ≤ w(o)`, `a^L ∑_{l ∈ backPaths o L} D(o, l)^s ≤ w(o)`.
 - **3-state depth bound** (`depth_backPaths_bound`, Case 1):
   at `a_H = 2/3, s_H = 0` with `(w_A, w_B, w_C) = (10, 4, 4)` using exact spacing
   `(4, 20, 3)` for digits `(1, 5, 7)`, proving `θ_H = log_2(3/2) < 3/5 < 0.6245`.
@@ -30,7 +30,7 @@ Formalizes in Lean 4's pure kernel (ZERO `native_decide`, ZERO `sorry`, ZERO cus
   `a_P = 7116/10000`, `s_P = 9/25`, `Vmax = 36` plus per-class geometric tails) to
   `∑_{l ∈ backPaths o L} D(o, l)^{9/25} ≤ 226,730 * (10000/7116)^L`.
 - **Theorem (`thm:basin-sharp` Part 1b)** (`thm_basin1_upper_sharp`, `thm_basin1_upper_sharp_real`):
-  `∃ C > 0, ∀ X ≥ 1, N_1(X) ≤ C * X^{0.6245}`.
+  `∃ C > 0, ∀ X ≥ 1, N_1(⌊X⌋) ≤ C * X^{0.6245}` (for real `X ≥ 1`, and integer `X ≥ 1`).
 - **2-adic/Archimedean separation & sharpened ratio** (`cor_basin1_archimedean_lt_2adic`,
   `cor_basin_separation_sharp`):
   `limsup (log N_1(X) / log X) ≤ 0.6245 < β = dim_H(B_1_bar)` and

@@ -5,7 +5,7 @@ module
 # Pure-kernel basin-of-1 lower-bound certificate data (`Q₁ = 643,125`, `γ' = 399/800`)
 
 Uses ONLY Lean `Init` (zero Mathlib imports, zero `native_decide`, zero `sorry`,
-zero custom axioms). Encodes the 57,575 unique 16-bit integer weights in `[0, 65535]`
+zero custom axioms). Encodes the 57,575 indexed 16-bit integer weight entries in `[0, 65535]`
 (42,875 for class `A`, 8,575 for class `B` mod `Q₁/5`, 6,125 for class `C` mod `Q₁/7`)
 in 1024-entry bit-packed `Nat` chunks, certifies the three `800`-th power base constants,
 and defines the exact unrolled `Vmax = 25` move sums `sumA`, `sumC`, `sumB`.
@@ -47,12 +47,14 @@ theorem check_d5SC : Nat.ble (pow800 2396134319) (pow800 1073741824 * pow399 5) 
 /-- Pure-kernel `800`-th power proof: `(2833952177 / 2^30)^800 ≤ 7^399`. -/
 theorem check_d7SC : Nat.ble (pow800 2833952177) (pow800 1073741824 * pow399 7) = true := rfl
 
-/-- Recurrence for `floor(2^30 * (d / 2^v)^(399/800))`. -/
+/-- Scaled integer lower-approximation recurrence: whenever `d > 0` and `(t0 : ℝ) / 2^30 ≤ d^(399/800)`,
+satisfies `(termSC t0 v : ℝ) / 2^30 ≤ (d / 2^v)^(399/800)` (downward approximation, not necessarily exact `floor`). -/
 def termSC (t0 : Nat) : Nat → Nat
   | 0 => t0
   | v + 1 => (termSC t0 v * 759908250) / 1073741824
 
-/-- Scaled integer coefficient `floor(2^20 * (d / 2^v)^(399/800))`. -/
+/-- Scaled integer lower-bound coefficient `termSC t0 v / 1024`: whenever `d > 0` and
+`(t0 : ℝ) / 2^30 ≤ d^(399/800)`, satisfies `(coeffOf t0 v : ℝ) / 2^20 ≤ (d / 2^v)^(399/800)`. -/
 def coeffOf (t0 v : Nat) : Nat := termSC t0 v / 1024
 
 /-- Pure-kernel verification that all 50 literal move coefficients match `coeffOf`. -/

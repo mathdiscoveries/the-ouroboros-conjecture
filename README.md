@@ -10,12 +10,13 @@ $5 \to 26 \to 13 \to 40 \to 20 \to 10 \to 5$.
 proved main results in Lean 4 (94%) · 1 of 16 by external computation (exhaustive sweep
 and cycle lower bounds through $10^{15}$) · 0 by written proof · Global conjecture open.
 Across this repository, 19 library modules in `Ouroboros/` (plus `Challenge.lean` and
-`Solution.lean`) import Mathlib directly while the 104 finite certificate shards
-(`BasinFiveCert*`, `EvenBasesCert`, `BasinOneLowerCert*`, `BasinOneUpperCert*`, and
-`OddSurveyCert*`) verify finite integer inequalities by `Init`-only kernel reduction
-(`rfl`). All 38 compared theorems in `Solution.lean` build with zero `sorry`, zero
-`native_decide`, and Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`)
-only, and pass Lean 4.35's official `lake comparator` check.
+`Solution.lean`) import Mathlib directly while the 104 `Init`-only certificate modules
+(including 95 numbered shards across `BasinFiveCert*`, `EvenBasesCert`, `BasinOneLowerCert*`,
+`BasinOneUpperCert*`, and `OddSurveyCert*`) verify finite integer inequalities by kernel
+reduction (`rfl`). All 38 compared theorems in `Solution.lean` and the supporting `Ouroboros/`
+library modules build with zero `sorry`, zero `native_decide`, and Lean's standard axioms
+(`propext`, `Classical.choice`, `Quot.sound`) only (while `Challenge.lean` intentionally holds
+38 `sorry` specification stubs for Comparator).
 
 ## Formalized Headline Results (`Challenge.lean` / `Solution.lean`)
 
@@ -57,10 +58,11 @@ only, and pass Lean 4.35's official `lake comparator` check.
 5. **Sharpened basin bounds, weighted charging & strict 2-adic/Archimedean separation**
    (`lem_weighted_tree3`, `thm_basin5_tight`, `thm_basin5_sharp`, `thm_basin5_sharp_gt`,
    `cor_basin_separation_unconditional`, `cor_basin_separation_tendsto_zero_unconditional`,
-   `thm_basin_sharp`): pure-kernel certificates discharge $N_1(X) \ge 0.0145\,X^{399/800}$,
-   $N_1(X) \le C\,X^{0.6245}$ with strict separation $\limsup (\log N_1(X)/\log X) \le 0.6245 < \beta = \dim_H(\overline{B_1})$,
-   $N_5(X) \ge \frac{98959}{2269527 \cdot 3^{13/20}} X^{13/20} > 0.02134\,X^{0.65}$, and
-   $N_1(X)/N_5(X) \le C\,X^{-0.0255} \to 0$.
+   `thm_basin_sharp`): pure-kernel certificates discharge $N_1(\lfloor X \rfloor) \ge 0.0145\,X^{399/800}$
+   and $N_1(\lfloor X \rfloor) \le C\,X^{0.6245}$ for all real $X \ge 1$ with strict exponent separation
+   $\limsup_{X \to \infty} (\log N_1(\lfloor X \rfloor)/\log X) \le 0.6245 < \beta = \dim_H(\overline{B_1})$,
+   $N_5(X) \ge \frac{98959}{2269527 \cdot 3^{13/20}} X^{13/20} > 0.02134\,X^{13/20}$ for all integer $X \ge 3$, and
+   $N_1(X)/N_5(X) \le C\,X^{-0.0255}$ for all integer $X \ge 3$ (with $N_1(X)/N_5(X) \to 0$).
 6. **All even bases drift classification** (`thm_even_bases`, `prop_near_zero_band`,
    `cor_drift_growth`): an even base $b \ge 2$ admits nonpositive stationary drift if and
    only if $b \in \{2, 4, 6, 10\}$; stationary drift lies in $[-1/4, 1/4]$ iff
@@ -70,8 +72,10 @@ only, and pass Lean 4.35's official `lake comparator` check.
    (`prop_odd_runaway`, `thm_odd_trapdoor_rootless`, `lem_base17_runaway`,
    `thm_odd_densities_rootless`, `thm_odd_survey`, `thm_odd_table_examples`):
    even-digit runaway divergence, rootless odd-base trapdoor density $1/b$, certified
-   base-17 divergence, universal lower-density bounds $\tau_b + \rho_b \le 1$ for every
-   odd $b \ge 3$ with exact rational densities whenever $\tau_b + \rho_b = 1$, pure-kernel
+   base-17 divergence, universal lower-density bounds showing $\tau_b$ and $\rho_b$ lower-bound
+   the lower natural densities of the trapdoor and divergence sets respectively (with
+   $\tau_b + \rho_b \le 1$ for every odd $b \ge 3$, and exact rational densities whenever
+   $\tau_b + \rho_b = 1$), pure-kernel
    certification of 905 of the 999 odd bases $3 \le b \le 1{,}999$ (27 trap-only + 878 split),
    and exact canonical absorption masses for $b \in \{3, 5, 7, 13\}$ together with explicit
    base-13 natural-density limits ($\tau_{13} = 13210/16991$, $\rho_{13} = 3781/16991$; for
@@ -107,15 +111,16 @@ lake env lean Ouroboros/Verify.lean
 
 ## Disclosure & License
 
-Generated and checked by AI systems. Checked mechanically via `lake build`,
-`lake comparator`, and `Ouroboros/Verify.lean`; no separate automated or human
-review is claimed beyond mechanical Lean verification. No human mathematician
-has yet refereed the proof. Licensed under Apache-2.0.
+Generated and checked by AI systems. Configured for local mechanical checking via `lake build`,
+`lake comparator`, and `Ouroboros/Verify.lean`, with Palomar mechanical checking and automated
+editorial review performed in the Palomar submission pipeline; no separate automated or human
+review is claimed in this repository. No human mathematician has yet refereed the proof.
+Licensed under Apache-2.0.
 
 ## Prior Work and Antecedents
 
 - **Riho Terras**, *"A stopping time problem on the positive integers"* (`https://doi.org/10.4064/aa-30-3-241-252`) — Read in full (pp. 241-252). Parity-word coding and density-one stopping time method for the classical 3x+1 map; precedent for our base-10 coding and exponential descent bound.
-- **K. R. Matthews and A. M. Watts**, *"A generalization of Hasse's generalization of the Syracuse algorithm"* (`https://doi.org/10.4064/aa-43-2-167-175`) — Read in full (pp. 167-175). Congruence-cylinder coding for generalized Syracuse mappings under coprime-multiplier hypotheses.
+- **K. R. Matthews and A. M. Watts**, *"A generalization of Hasse's generalization of the Syracuse algorithm"* (`https://doi.org/10.4064/aa-43-2-167-175`) — Contextual background (read in full, pp. 167-175): congruence-cylinder coding for generalized Syracuse mappings under coprime-multiplier hypotheses.
 - **G. M. Leigh**, *"A Markov process underlying the generalized Syracuse algorithm"* (`https://doi.org/10.4064/aa-46-2-125-143`) — Read in full (pp. 125-143). Residue-tracking Markov chains when multipliers share factors with the modulus.
 - **Ilia Krasikov and Jeffrey C. Lagarias**, *"Bounds for the 3x+1 problem using difference inequalities"* (`https://doi.org/10.4064/aa109-3-4`) — Read in full (pp. 237-258). Inverse-orbit difference inequalities for 3x+1 motivating our weighted backward-tree bounds for the basin of 5.
 - **John L. Simons**, *"On the (non-)existence of m-cycles for generalized Syracuse sequences"* (`https://doi.org/10.4064/aa131-3-2`) — Read in full (pp. 217-254). Logarithmic linear-form obstructions to nontrivial cycles of generalized Syracuse maps.

@@ -42,7 +42,7 @@ public import Solution
 #print axioms OuroborosChallenge.thm_odd_survey
 #print axioms OuroborosChallenge.thm_odd_table_examples
 
--- Full Ouroboros library audit (1813 declarations)
+-- Selected Ouroboros library theorem and lemma axiom checks (1813 declarations)
 #print axioms Ouroboros.f_cycle_one
 #print axioms Ouroboros.f_cycle_five
 #print axioms Ouroboros.f_ex_31_reaches_1

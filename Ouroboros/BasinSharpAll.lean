@@ -9,7 +9,7 @@ public import Ouroboros.WeightedCharging
 /-!
 # Complete Theorem 8 (`thm:basin-sharp`) Master Bundle
 
-Composes the three independently audited pure-kernel components of Theorem 8 (`thm:basin-sharp`)
+Composes the three pure-kernel components of Theorem 8 (`thm:basin-sharp`)
 together with `Ouroboros.CantorClosure` into a single self-contained master declaration
 `Ouroboros.thm_basin_sharp`:
 
