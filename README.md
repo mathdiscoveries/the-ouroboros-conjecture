@@ -21,8 +21,12 @@ only, and pass Lean 4.35's official `lake comparator` check.
 
 1. **Base-4 Collatz equivalence & convergent bases** (`prop_base4_reaches_three_iff`,
    `prop_base4_iff_collatz`, `prop_base2_reaches_one`, `prop_base5_reaches_one`):
-   $f_4$ on odd integers $2y+1$ is conjugate to shortcut Collatz $T_C$, and universal
-   attraction to $\{1, 3\}$ under $f_4$ is equivalent to the classical Collatz conjecture.
+   under $y \mapsto 2y + 1$, the two-step first-return map $f_4^2$ on odd integers is
+   conjugate to shortcut Collatz $T_C$, giving the compared reachability equivalence
+   (`prop_base4_reaches_three_iff`: $2y + 1$ reaches $3$ under $f_4$ iff $y$ reaches $1$
+   under $T_C$) and showing that universal attraction to $\{1, 3\}$ under $f_4$ is
+   equivalent to the classical Collatz conjecture (while every positive integer reaches $1$
+   under $f_2$ and $f_5$).
 2. **Density-one exponential Terras descent in base 10** (`thm_terras_bound`,
    `thm_terras_density_one`): upper density of the $k$-step non-descent set $E_k$ is at
    most $1.124953 \cdot (0.996423)^k$, so the set of starts with no iterate below $n$ has
@@ -35,13 +39,20 @@ only, and pass Lean 4.35's official `lake comparator` check.
 4. **Basin of 1: residue law, exact $2$-adic Cantor closure, Hausdorff & box dimension, and elementary bounds**
    (`thm_residue_law`, `thm_basin1_lower`, `thm_basin1_upper_explicit`,
    `thm_basin1_density_zero`, `thm_cantor`): every odd member reaching $1$ satisfies
-   $n \equiv 1, 15, \text{or } 17 \pmod{30}$; the $2$-adic closure $\overline{B_1}$ in
-   $\mathbb{Z}_2$ equals $(30\mathcal{K}_1 + 1) \cup (30\mathcal{K}_{15} + 15) \cup (30\mathcal{K}_{17} + 17)$,
-   is nowhere dense, satisfies the infinite-hit / infinite-exit ball dichotomy, admits a
-   surjective ultrametric isometry `itin` onto $\Sigma = \{0, 1000, 1001\}^\omega$ ($r \in \{1, 17\}$)
-   and $000\Sigma \sqcup 001\Sigma$ ($r = 15$), has positive finite $\beta$-dimensional
-   Hausdorff measure $\frac{1}{2} \le \mathcal{H}^\beta(\overline{B_1}) \le a^{-2} + a < 3.031$,
-   exact Hausdorff and box-counting dimension $\dim_H(\overline{B_1}) = \dim_B(\overline{B_1}) = \beta = -\log_2 a \approx 0.62638214$,
+   $n \equiv 1, 15, \text{or } 17 \pmod{30}$; the $2$-adic closure $\overline{B_1}$ of the
+   odd basin of $1$ (`B1Padic`) in $\mathbb{Z}_2$ equals
+   $(30\mathcal{K}_1 + 1) \cup (30\mathcal{K}_{15} + 15) \cup (30\mathcal{K}_{17} + 17)$
+   (with $\overline{K_r} = \mathcal{K}_r = \text{\texttt{KCal}}\,r$ for $r \in \{1, 15, 17\}$),
+   is nowhere dense, and satisfies the infinite-hit / infinite-exit ball dichotomy.
+   In sheet coordinates, `itin r` is a surjective ultrametric isometry from each coordinate
+   set $\mathcal{K}_r = \text{\texttt{KCal}}\,r \subset \mathbb{Z}_2$ onto its itinerary
+   image: $\Sigma = \{0, 1000, 1001\}^\omega$ for $r \in \{1, 17\}$ and
+   $000\Sigma \sqcup 001\Sigma$ for $r = 15$ (whereas the affine sheet embedding
+   $x \mapsto 30x + r$ halves $2$-adic distances). The closure $\overline{B_1}$ has positive
+   finite $\beta$-dimensional Hausdorff measure
+   $\frac{1}{2} \le \mathcal{H}^\beta(\overline{B_1}) \le a^{-2} + a < 3.031$,
+   exact Hausdorff and box-counting dimension
+   $\dim_H(\overline{B_1}) = \dim_B(\overline{B_1}) = \beta = -\log_2 a \approx 0.62638214$,
    and elementary bounds $a_1^9 X^\gamma \le N_1(\lfloor X \rfloor) \le X^\beta$ for all real $X \ge 1$.
 5. **Sharpened basin bounds, weighted charging & strict 2-adic/Archimedean separation**
    (`lem_weighted_tree3`, `thm_basin5_tight`, `thm_basin5_sharp`, `thm_basin5_sharp_gt`,

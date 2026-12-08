@@ -136,7 +136,8 @@ status:
     Terras descent (p_k <= 1.124953 * 0.996423^k) and density-one descent,
     complete all-even-base stopping-time dichotomy (p_infty(b) = 0 iff b in
     {2, 4, 6, 10}), base-10 basin-of-1 modulo-30 residue law, exact 2-adic
-    Cantor closure and ultrametric isometry onto Sigma and 000 Sigma u 001 Sigma,
+    Cantor closure of the odd basin B_1 and sheet-coordinate ultrametric
+    isometry itin r from each KCal r onto Sigma (r in {1, 17}) and 000 Sigma u 001 Sigma (r = 15),
     positive finite Hausdorff measure and exact dim_H = dim_B = beta = -log_2 a,
     elementary quartic bounds a_1^9 X^gamma <= N_1(floor X) <= X^beta,
     sharpened pure-kernel basin bounds (0.0145 X^(399/800) <= N_1(X) <= C X^0.6245
@@ -381,7 +382,7 @@ alignment:
       lean: "OuroborosChallenge.thm_cantor"
       module: "Challenge"
       status: proved
-      note: "2-adic closure of B_1, explicit isometry itin onto Sigma / 000 Sigma u 001 Sigma, dim_H = dim_B = beta, and a_1^9 X^gamma <= N_1(floor X) <= X^beta."
+      note: "2-adic closure of the odd basin B1Padic, surjective ultrametric isometry itin r from each coordinate set KCal r onto Sigma (r in {1, 17}) and 000 Sigma u 001 Sigma (r = 15), dim_H = dim_B = beta, and a_1^9 X^gamma <= N_1(floor X) <= X^beta."
     - source: "Congruence-class completion dichotomy for B_5 and B_1 (Theorem 29)"
       lean: "OuroborosChallenge.thm_suffix_class"
       module: "Challenge"
