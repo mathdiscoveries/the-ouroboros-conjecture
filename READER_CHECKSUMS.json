@@ -6,7 +6,7 @@
       "path": "Ouroboros/fidelity.json",
       "source_sha256": "510fb6d3a990e8f798832762af8095d0bccd832ca2ec7d442a5ce8911ae33d56",
       "source_lines": 1434,
-      "reader_sha256": "b244bf19b9c1d971d294ae27345866de8af953eeaffc269e0624e7adc59594df",
+      "reader_sha256": "0c110d02475ed683180ddc8f068a13ef950e54327d4fdea9a3c39dfa5e71c204",
       "reader_lines": 1090,
       "summary": "standalone reader metadata export; shipped source digests recomputed; reader prose normalized"
     },
