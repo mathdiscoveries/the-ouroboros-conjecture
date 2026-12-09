@@ -1,0 +1,30 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its source digest and exact shipped bytes; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged.",
+  "files": [
+    {
+      "path": "Ouroboros/fidelity.json",
+      "source_sha256": "510fb6d3a990e8f798832762af8095d0bccd832ca2ec7d442a5ce8911ae33d56",
+      "source_lines": 1434,
+      "reader_sha256": "b244bf19b9c1d971d294ae27345866de8af953eeaffc269e0624e7adc59594df",
+      "reader_lines": 1090,
+      "summary": "standalone reader metadata export; shipped source digests recomputed; reader prose normalized"
+    },
+    {
+      "path": "Ouroboros/receipt.json",
+      "source_sha256": "22db1b244f5bd314ca16aae1e3d6b0df2ded5793779169da24e45d2208ef4b88",
+      "source_lines": 15343,
+      "reader_sha256": "0cf70a33ba638a555b25a1bc716189fdbeed3955be503e9d70bb20a61e9c747f",
+      "reader_lines": 15305,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "e3ba59cce59f73f83bb2c16f56693b6c64f4065bfecd76239adf4dd10c83818a",
+      "source_lines": 128,
+      "reader_sha256": "bc130ad58c054251564fa7de22e3bba4de8d406b8146ac0b0006ab803e4c812f",
+      "reader_lines": 130,
+      "summary": "reader checksum note added"
+    }
+  ]
+}

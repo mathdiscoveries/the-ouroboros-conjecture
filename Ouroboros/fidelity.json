@@ -1,0 +1,1090 @@
+{
+  "schema_version": 2,
+  "sources_sha256": "4e9124334768655f30964ae76dd11decb2a1f09e20901d7428dbc1f70597d23a",
+  "open_problems": [
+    {
+      "lean_def": "OuroborosChallenge.NoCycleAbove10Pow15",
+      "source_quote": "By the quadrillion sweep, every positive integer $n \\le 10^{15}$ reaches $\\{1, 5\\}$, so any further odd cycle has all odd members at least $10^{15}$; whether no base-10 odd cycle has all odd members at least $10^{15}$ remains an open problem.",
+      "lean_statement_sha256": "e876b8842bcf43b8a1ca0bafd50c72ff03fefbc80bc4771f09a222907633725d",
+      "open_citation": "Companion manuscript (hughes-ouroboros-draft9.tex, Conjecture 1 `conj:ouroboros` and Theorem `thm:cycles-10e15`): whether any base-10 odd cycle has all odd members at least 10^15 remains unsettled and open."
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "claim-01-prop-base4-reaches-three-iff",
+      "informal_statement": "Base-4 conjugacy: 2y+1 reaches 3 under f_4 iff y reaches 1 under T_C. Exact equivalence for every natural number y.",
+      "lean_theorem": "OuroborosChallenge.prop_base4_reaches_three_iff",
+      "lean_statement_sha256": "1db1eceb664efb7a14ee4d949f267400b6b98f4c63fe2e350b5a5030554e6367",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "OuroborosSanity.prop_base4_reaches_three_iff_nonvacuous"
+    },
+    {
+      "claim_id": "claim-02-prop-base4-iff-collatz",
+      "informal_statement": "Every positive integer n >= 1 reaches 1 or 3 under the base-4 last-digit Collatz map f_4 if and only if every positive integer y >= 1 reaches 1 under the classical Collatz shortcut map T_C.",
+      "lean_theorem": "OuroborosChallenge.prop_base4_iff_collatz",
+      "lean_statement_sha256": "1d8ed6f389244ef415632c9a4c2e3b1f176710b96d7540ba53b1247eade2e48a",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-03-prop-base2-reaches-one",
+      "informal_statement": "Base 2 universal attraction to 1. Every positive integer reaches 1 under f_2.",
+      "lean_theorem": "OuroborosChallenge.prop_base2_reaches_one",
+      "lean_statement_sha256": "401c95fc099b700cba3a1d28e33408a21be5a747c78e3f2ec9750cc87c0f1b6a",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "OuroborosSanity.prop_base2_reaches_one_nonvacuous"
+    },
+    {
+      "claim_id": "claim-04-prop-base5-reaches-one",
+      "informal_statement": "Base 5 universal attraction to 1. Every positive integer reaches 1 under f_5.",
+      "lean_theorem": "OuroborosChallenge.prop_base5_reaches_one",
+      "lean_statement_sha256": "9ee8509680860f603f039814b2c2559e205ac93162273ea476d9e295a7ca6514",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "OuroborosSanity.prop_base5_reaches_one_nonvacuous"
+    },
+    {
+      "claim_id": "claim-05-thm-terras-bound",
+      "informal_statement": "For every horizon k >= 1 and every epsilon > 0, there exists N_0 such that for all N >= N_0, the fraction |E_k cap [1, N]| / N of integers 2 <= n <= N not descending below n in the first k shortcut steps satisfies |E_k cap [1, N]| / N <= (1124953 / 1000000) * (996423 / 1000000)^k + epsilon.",
+      "lean_theorem": "OuroborosChallenge.thm_terras_bound",
+      "lean_statement_sha256": "61a68116ac4538466470e20fb5de1c7fb43db5881346aedf39578e5a289bd4ff",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "OuroborosSanity.thm_terras_bound_nonvacuous"
+    },
+    {
+      "claim_id": "claim-06-thm-terras-density-one",
+      "informal_statement": "Natural density-one descent in base 10. The non-descending set NoDescent has natural density 0.",
+      "lean_theorem": "OuroborosChallenge.thm_terras_density_one",
+      "lean_statement_sha256": "91a927c3afa558fa02a93f04755aedd1472be425c9649bb5f6b190566927acc8",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "OuroborosSanity.thm_terras_density_one_nonvacuous"
+    },
+    {
+      "claim_id": "claim-07-thm-residue-law",
+      "informal_statement": "Modulo-30 residue law for the base-10 basin of 1. Every odd n reaching 1 satisfies n mod 30 in {1, 15, 17}.",
+      "lean_theorem": "OuroborosChallenge.thm_residue_law",
+      "lean_statement_sha256": "81c40988dc31abc8a9932fd7771659809415c299bad258478a4c50790e3cfb0e",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "OuroborosSanity.thm_residue_law_nonvacuous"
+    },
+    {
+      "claim_id": "claim-08-thm-basin1-lower",
+      "informal_statement": "Basin-of-1 lower power-law bound. N1(X) >= c * X^(log_2(1/a1)) where a1 + a1^4 = 1, 0 < a1 < 1.",
+      "lean_theorem": "OuroborosChallenge.thm_basin1_lower",
+      "lean_statement_sha256": "504abc448a3e4220579458925b0e0b36e5a82ac5fa774ae5de2a93e57fbb0c22",
+      "fidelity": "weaker",
+      "counts_as_lean": false,
+      "nonvacuous_witness": "",
+      "outside_lean_barrier": "Existential constant c > 0 replaces the explicit constant a_1^9 ≈ 0.05499 of Theorem 18 part 3; the explicit-constant version is the job of thm_cantor (clause 3), not of this theorem."
+    },
+    {
+      "claim_id": "claim-09-thm-basin1-upper-explicit",
+      "informal_statement": "Explicit basin-of-1 upper power-law bound. N1(X) <= 2.44 * X^0.626383 for every X >= 1.",
+      "lean_theorem": "OuroborosChallenge.thm_basin1_upper_explicit",
+      "lean_statement_sha256": "370593240aa183c03736a77323e6a8675d9d5954ef91d9da7c881ff83561fc6a",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "OuroborosSanity.thm_basin1_upper_explicit_nonvacuous"
+    },
+    {
+      "claim_id": "claim-10-thm-basin1-density-zero",
+      "informal_statement": "In particular, the full basin of $1$ (including even starts) has natural density zero.",
+      "lean_theorem": "OuroborosChallenge.thm_basin1_density_zero",
+      "lean_statement_sha256": "457d06d6a245ea5fef1b790e3ce9d7be5f40733a13cd6babfba8d427dcd89aec",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "OuroborosSanity.thm_basin1_density_zero_nonvacuous"
+    },
+    {
+      "claim_id": "claim-11-thm-basin5-tight",
+      "informal_statement": "Unconditional basin-of-5 lower bound (Q = 14175 kernel certificate). N5(X) >= 0.000605 * X^0.65 for every X >= 3 via Init-only QuadTree shards.",
+      "lean_theorem": "OuroborosChallenge.thm_basin5_tight",
+      "lean_statement_sha256": "c04e4518b9d609cbc7a01ceaae647b85d2d9284bcadc9676341369c2b8b54d9a",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "OuroborosSanity.thm_basin5_tight_nonvacuous"
+    },
+    {
+      "claim_id": "claim-12-cor-basin-separation-unconditional",
+      "informal_statement": "Unconditional explicit basin separation bound. N1(X) / N5(X) <= (2.44 / 1.0766e-4) * X^(-0.0236) for every X >= 3.",
+      "lean_theorem": "OuroborosChallenge.cor_basin_separation_unconditional",
+      "lean_statement_sha256": "31137e232d3f00982b1e967254a5ade7af48046f58ca5112361e54e598ec0054",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "OuroborosSanity.cor_basin_separation_unconditional_nonvacuous"
+    },
+    {
+      "claim_id": "claim-13-cor-basin-separation-tendsto-zero-unconditional",
+      "informal_statement": "Strict asymptotic basin separation N1(X)/N5(X) -> 0. Both odd and all-integer basin ratios tend to 0 unconditionally.",
+      "lean_theorem": "OuroborosChallenge.cor_basin_separation_tendsto_zero_unconditional",
+      "lean_statement_sha256": "0c58a58e8c0a1feac429e4ef99994fdc6f042e46ae733ef978dfed06284be92c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "OuroborosSanity.cor_basin_separation_tendsto_zero_unconditional_nonvacuous"
+    },
+    {
+      "claim_id": "claim-14-thm-even-bases",
+      "informal_statement": "Complete even-base stationary drift sign classification. Nonpositive stationary drift exists iff b in {2, 4, 6, 10}.",
+      "lean_theorem": "OuroborosChallenge.thm_even_bases",
+      "lean_statement_sha256": "a530479b21f4342ed317e61079519288f25163fbbef621fa353cf5efd1242f47",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "OuroborosSanity.thm_even_bases_nonvacuous"
+    },
+    {
+      "claim_id": "claim-15-prop-near-zero-band",
+      "informal_statement": "For even bases b >= 2, the odd-term Markov chain P_b admits a stationary distribution with logarithmic drift in [-1/4, 1/4] if and only if b in {4, 8, 10, 14}, and with drift in [-1/4, 0) if and only if b in {4, 10}.",
+      "lean_theorem": "OuroborosChallenge.prop_near_zero_band",
+      "lean_statement_sha256": "56e085db823e3c0d03d7a8e35368cb263ebc42ab285fea19f71c7739244524db",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "OuroborosSanity.prop_near_zero_band_nonvacuous"
+    },
+    {
+      "claim_id": "claim-16-cor-drift-growth",
+      "informal_statement": "Universal logarithmic drift growth across even bases. Every stationary drift in even base b >= 2 is >= (1/2) ln(b+2) - (7/2) ln 2.",
+      "lean_theorem": "OuroborosChallenge.cor_drift_growth",
+      "lean_statement_sha256": "29c86ad576e662dc890b50d5c5e70bdc3ad5d647fcd02eb2498a9456e78d2f71",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "OuroborosSanity.cor_drift_growth_nonvacuous"
+    },
+    {
+      "claim_id": "claim-17-prop-odd-runaway",
+      "informal_statement": "Odd-base even-digit runaway divergence theorem. Closed nonzero even-digit residue set S yields exponential divergence >= 2^k * n.",
+      "lean_theorem": "OuroborosChallenge.prop_odd_runaway",
+      "lean_statement_sha256": "c59f88b038c7fb97f8cd947061221ced8a72b9c46c7b6f4eb56988b83ff9b25f",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "OuroborosSanity.prop_odd_runaway_nonvacuous"
+    },
+    {
+      "claim_id": "claim-18-thm-odd-trapdoor-rootless",
+      "informal_statement": "Rootless odd-base trapdoor characterization. If prime p = 3 (mod 4) divides odd b, ZSet b consists precisely of positive multiples of b.",
+      "lean_theorem": "OuroborosChallenge.thm_odd_trapdoor_rootless",
+      "lean_statement_sha256": "9f295f7dce07ebf36d1ca0335f9512d7bf9c494bc2e5e9bb61a6ef21e7844a69",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "OuroborosSanity.thm_odd_trapdoor_rootless_nonvacuous"
+    },
+    {
+      "claim_id": "claim-19-lem-base17-runaway",
+      "informal_statement": "Certified base-17 runaway divergence. Every odd n = 16 (mod 17) diverges to infinity with strict 10-step growth.",
+      "lean_theorem": "OuroborosChallenge.lem_base17_runaway",
+      "lean_statement_sha256": "c1af93a40d248c7c528cfc1d4b6de57cc0c3b78bdb1a3060dea019ac30ba2e3e",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "OuroborosSanity.lem_base17_runaway_nonvacuous"
+    },
+    {
+      "claim_id": "claim-20-thm-odd-densities-rootless",
+      "informal_statement": "Exact trapdoor density 1/b for rootless odd bases. countFrac (ZSet b) N -> 1/b when prime p = 3 (mod 4) divides odd b >= 3.",
+      "lean_theorem": "OuroborosChallenge.thm_odd_densities_rootless",
+      "lean_statement_sha256": "b974571b113175b3ac5921f7bad40c5af85d1c8ec1c166c52662f6bbb561dffb",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "OuroborosSanity.thm_odd_densities_rootless_nonvacuous"
+    },
+    {
+      "claim_id": "claim-21-cycle-n5-eq-n3-add-n7",
+      "informal_statement": "Exact digit-count cancellation law n_5 = n_3 + n_7. Holds for every base-10 odd cycle of any length m >= 1.",
+      "lean_theorem": "OuroborosChallenge.cycle_n5_eq_n3_add_n7",
+      "lean_statement_sha256": "6bc62fc1b3c997575ed9de9b4a08fbeb156720b90d8fa550c26742c72e21d098",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "OuroborosSanity.cycle_n5_eq_n3_add_n7_nonvacuous"
+    },
+    {
+      "claim_id": "claim-22-lem-halving-budget",
+      "informal_statement": "Every m-odd-member cycle C of the base-10 Ouroboros map f_10 with total halving count K and odd-digit counts n_1, n_3, n_5, n_7, n_9 satisfies n_1 + 2 n_3 + 4 n_7 + 3 n_9 <= K and 2 n_1 + 3(n_3 + 2 n_9) + n_5 + 7 n_7 <= 2 K.",
+      "lean_theorem": "OuroborosChallenge.lem_halving_budget",
+      "lean_statement_sha256": "bd81c0819b2e2547a13af38a3668cbeacf3e082c0cc66a1e30eceba3e3daeb5c",
+      "fidelity": "weaker",
+      "counts_as_lean": false,
+      "nonvacuous_witness": "OuroborosSanity.lem_halving_budget_nonvacuous",
+      "outside_lean_barrier": "The sharp transition term +4·t_{51} (digit-5 → digit-1 transitions) is absent: no t_{51} counter exists in the Challenge, so the Lean statement is the unsharpened budget K ≥ n1 + 2n3 + 4n7 + 3n9. The consequence 2n1+3a+e+7c ≤ 2K is fully proved."
+    },
+    {
+      "claim_id": "claim-23-thm-cycle-tail-64000",
+      "informal_statement": "High-halving cycle tail bound at threshold 10^15: for any hypothetical odd cycle with minimum >= 10^15 and K > 64000, m >= 20190 and K + m >= 84191 (vacuously satisfied if OuroborosConjecture holds).",
+      "lean_theorem": "OuroborosChallenge.thm_cycle_tail_64000",
+      "lean_statement_sha256": "e875125dd1943d25e874a8a591fd1bff4fe072fd3ea41e2c8edc3ca01ae6dd5b",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "",
+      "nonvacuity_class": "conditional-on-open-problem",
+      "open_problem": "OuroborosChallenge.NoCycleAbove10Pow15",
+      "conditional_witness": "OuroborosSanity.thm_cycle_tail_64000_cond"
+    },
+    {
+      "claim_id": "claim-24-cycle-m1-unique",
+      "informal_statement": "Unconditional uniqueness of 1-odd-member base-10 cycles. Only the 1 -> 2 -> 1 cycle has m = 1 odd member.",
+      "lean_theorem": "OuroborosChallenge.cycle_m1_unique",
+      "lean_statement_sha256": "97e5a7810bb5b479e7170e92b224bf252a92a833830dafbb6a428ce2827300ff",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "OuroborosSanity.cycle_m1_unique_nonvacuous"
+    },
+    {
+      "claim_id": "claim-25-cycle-m2-classification",
+      "informal_statement": "Unconditional classification of 2-odd-member base-10 cycles. Only repeated {1} and {5, 13} have m = 2 odd members.",
+      "lean_theorem": "OuroborosChallenge.cycle_m2_classification",
+      "lean_statement_sha256": "52eb8aa8eaa7ef7e3a79f7efd4dc3dc3aac4381db1ff4e864eb7cd41d96c2b04",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "OuroborosSanity.cycle_m2_classification_nonvacuous"
+    },
+    {
+      "claim_id": "claim-26-cycle-m3-unique",
+      "informal_statement": "Unconditional uniqueness of 3-odd-member base-10 cycles. No further cycle has m = 3 odd members.",
+      "lean_theorem": "OuroborosChallenge.cycle_m3_unique",
+      "lean_statement_sha256": "578e56da8c1183097214c5b581db8a35fc94279a652f77e41574154105600a07",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "OuroborosSanity.cycle_m3_unique_nonvacuous"
+    },
+    {
+      "claim_id": "claim-27-f-cycle-one",
+      "informal_statement": "Non-vacuity check: 1 -> 2 -> 1 cycle. Confirms f^[2] 1 = 1.",
+      "lean_theorem": "OuroborosChallenge.f_cycle_one",
+      "lean_statement_sha256": "8e9a83de53529a901e817d8f3129e7b719c663d380dfa5f64654b9b61829779e",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-28-f-cycle-five",
+      "informal_statement": "Non-vacuity check: 5 -> 26 -> 13 -> 40 -> 20 -> 10 -> 5 cycle. Confirms f^[6] 5 = 5.",
+      "lean_theorem": "OuroborosChallenge.f_cycle_five",
+      "lean_statement_sha256": "19809170c7afac750423bf4de4f89ce575c5103c99a630570a79b23aeffe172c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-29-digitValPos",
+      "informal_statement": "The five odd decimal digits are $1, 3, 5, 7, 9$; every odd decimal digit is positive ($d > 0$) and divides $1575 = 9 \\cdot 25 \\cdot 7$.",
+      "lean_theorem": "OuroborosChallenge.digitValPos",
+      "lean_statement_sha256": "e5f5577b5c2d803ae4489cf8f75dde9de2c77740032b798c5a9e041941d8ce9c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "OuroborosSanity.digitValPos_nonvacuous"
+    },
+    {
+      "claim_id": "claim-30-digitValDvd1575",
+      "informal_statement": "The five odd decimal digits are $1, 3, 5, 7, 9$; every odd decimal digit is positive ($d > 0$) and divides $1575 = 9 \\cdot 25 \\cdot 7$.",
+      "lean_theorem": "OuroborosChallenge.digitValDvd1575",
+      "lean_statement_sha256": "d55484309a14bd9ffa0df791006502bfe35da31b367a5ac4d6fda2fb92a1f2c9",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "OuroborosSanity.digitValDvd1575_nonvacuous"
+    },
+    {
+      "claim_id": "claim-31-lem-weighted-tree3",
+      "informal_statement": "Given modulus Q divisible by 1575, maximum halving shift Vmax, exponent s > 0, row-sum budget L > 0, and nonnegative type weights w satisfying the local expansion inequality and row-sum cap <= L, every odd integer o <= X whose f_10-orbit reaches 3 satisfies (X / o)^s * w(t) <= L * NTree(o, X).",
+      "lean_theorem": "OuroborosChallenge.lem_weighted_tree3",
+      "lean_statement_sha256": "ca8ec7641204b5c7bcf134a3c86a4ee7733f15f8811fd55c28bae6331cec4430",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "OuroborosSanity.lem_weighted_tree3_nonvacuous"
+    },
+    {
+      "claim_id": "claim-32-thm-basin5-sharp",
+      "informal_statement": "Improved unconditional basin-of-5 lower bound via child-weight charging (Theorem 8, Part 2). N5(X) >= (98959 / (2269527 * 3^(13/20))) * X^(13/20) for every X >= 3.",
+      "lean_theorem": "OuroborosChallenge.thm_basin5_sharp",
+      "lean_statement_sha256": "edf2c9fb31deaa47c77710b9e6ba469a733f68f8e6dcd96efbd0f67118ddcffc",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "OuroborosSanity.thm_basin5_sharp_nonvacuous"
+    },
+    {
+      "claim_id": "claim-33-thm-basin5-sharp-gt",
+      "informal_statement": "Explicit decimal basin-of-5 lower bound N5(X) > 0.02134 * X^(13/20). Holds unconditionally for every integer X >= 3 via pure-kernel row-sum cap.",
+      "lean_theorem": "OuroborosChallenge.thm_basin5_sharp_gt",
+      "lean_statement_sha256": "cfc121bd0071804d7fd35811c8c0a5412d35afdbb524954c0d6f48df3e3b47a4",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "OuroborosSanity.thm_basin5_sharp_gt_nonvacuous"
+    },
+    {
+      "claim_id": "claim-34-thm-even-stopping",
+      "informal_statement": "Complete all-even-base non-descent stopping dichotomy (Theorem 11). Exact densities p_k(b) -> p_infty(b) with p_infty(b) = 0 iff b in {2, 4, 6, 10}.",
+      "lean_theorem": "OuroborosChallenge.thm_even_stopping",
+      "lean_statement_sha256": "d3d5047ad7929c5cb71ff51229ab7ab6ef4f54fcfa6d547080fce97837b53241",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "OuroborosSanity.thm_even_stopping_nonvacuous"
+    },
+    {
+      "claim_id": "claim-35-thm-cantor",
+      "informal_statement": "For the base-10 odd basin of 1 embedded in the 2-adic integers Z_2, let a_1 and a be the unique roots in (0, 1) of a_1 + a_1^4 = 1 and a + 2 a^4 = 1, with gamma = -log_2(a_1) in (0.464958, 0.464959) and beta = -log_2(a) in (0.626382135, 0.626382145). The 2-adic closure of B_1 equals the union of the three compact survival shells KCal(r) for r in {1, 15, 17}, is nowhere dense, has every nonempty ball meeting infinitely many B_1 and exiting elements, maps ultrametrically isometrically onto Sigma and 000 Sigma disjoint-union 001 Sigma, has beta-dimensional Hausdorff measure in [1/2, a^(-2) + a] subset [1/2, 3.031), satisfies dim_H = dim_B = beta, obeys a_1^9 X^gamma <= N_1(floor(X)) <= X^beta for all X >= 1, and has full-basin natural density 0.",
+      "lean_theorem": "OuroborosChallenge.thm_cantor",
+      "lean_statement_sha256": "bd30a51ba509758b4cd459fc1ef43adb0a0c7b90898f6cd0cc0148026ec1a32f",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-36-thm-suffix-class",
+      "informal_statement": "For every modulus m >= 1 and residue a, the congruence class a (mod m) contains infinitely many positive elements of the basin of 5; it contains infinitely many elements of the basin of 1 if and only if some x < 30 * 2^h (h = max(0, v_2(m) - 1)) with x = a (mod gcd(m, 30 * 2^h)) satisfies T^h(x) mod 30 in {0, 1, 2, 4, 8, 15, 16, 17}, and otherwise the class is completely disjoint from the basin of 1.",
+      "lean_theorem": "OuroborosChallenge.thm_suffix_class",
+      "lean_statement_sha256": "af2a0a99b1448567591138182761f715450c7d3756e92401da61baab03f84780",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "OuroborosSanity.thm_suffix_class_nonvacuous"
+    },
+    {
+      "claim_id": "claim-37-cor-suffix-dimension",
+      "informal_statement": "Let lambda > 0 be the unique positive root of lambda^4 = lambda^3 + 2 (1.54368901 < lambda < 1.543689014). For every base b = 2^t u >= 2 with u odd, the reversed base-b suffix closure E_b of the basin of 1 lies in [0, 1] and has exact Hausdorff, lower box, upper box, and box-counting dimension s = (log u + t log lambda) / log b, while the basin-of-5 closure equals [0, 1]; explicitly s_2 in (0.626382135, 0.626382145) with s_2 > 0.6245, s_10 in (0.887529815, 0.887529825), and E_7 = [0, 1] has dimension 1.",
+      "lean_theorem": "OuroborosChallenge.cor_suffix_dimension",
+      "lean_statement_sha256": "0fb166cc7a0a7a6cdab01e2e93a80a5f908f3f0cf459d9e52293ddd713448445",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-38-thm-basin-sharp",
+      "informal_statement": "For the base-10 Ouroboros map f_10: (1) for all real X >= 1, N_1(floor(X)) >= 0.0806 (X/31)^(399/800) and >= 0.0145 X^(399/800); (2) there exists C > 0 with N_1(floor(X)) <= C X^0.6245 for all X >= 1; (3) limsup log N_1(floor(X)) / log X <= 0.6245 < beta = dim_H(closure B_1) where a + 2 a^4 = 1; (4) for all integers X >= 3, N_5(X) >= (98959 / (2269527 * 3^(13/20))) X^(13/20) > 0.02134 X^(13/20); and (5) there exists C > 0 with N_1(X) / N_5(X) <= C X^(-0.0255) for all X >= 3.",
+      "lean_theorem": "OuroborosChallenge.thm_basin_sharp",
+      "lean_statement_sha256": "94763720e01e90864c3076ee63d99da60be8473644cf94b7b6d047f182c2d041",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-39-thm-odd-survey",
+      "informal_statement": "Universal odd-base Markov absorption and certified 905/999 odd-base survey through b <= 1999 (Theorem 13). Universal lower-density bounds for all odd b >= 3 plus 27 trap-only and 878 split rational densities across 905 of 999 odd bases.",
+      "lean_theorem": "OuroborosChallenge.thm_odd_survey",
+      "lean_statement_sha256": "f18ce7648d8f01c93daa2359129e076e4b29c8d3bc1230ca5a8548c68dced28c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-40-thm-odd-table-examples",
+      "informal_statement": "**Table `tab:odd` exact cylinder absorption fractions ($b = 3, 5, 7, 13$):** - $b = 3$: $\\tau_3 = 1/3$, $\\rho_3 = 2/3$. - $b = 5$: $\\tau_5 = 1$, $\\rho_5 = 0$. - $b = 7$: $\\tau_7 = 1/7$, $\\rho_7 = 0$. - $b = 13$: $\\tau_{13} = 13210/16991$, $\\rho_{13} = 3781/16991$ (with $Z_{13}$ and $R_{13}$ having natural density $13210/16991$ and $E_{13}$ having natural density $3781/16991$).",
+      "lean_theorem": "OuroborosChallenge.thm_odd_table_examples",
+      "lean_statement_sha256": "31a5a10d31e82bf6c1186ef86686f29c23637a03dfe7e1101d58cc817959b225",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "OuroborosChallenge.AllStationaryDriftsSatisfy",
+      "kind": "division_operator",
+      "status": "safe",
+      "justification": "Nat b / 4 and b / 2 occur only in the branch where they are exact: if 4 ∣ b then k = b/4 is exact and the binder hk : 1 ≤ b/4 ranges over the P_{4k} chain on Fin(2k); otherwise b is even (callers assume b % 2 = 0), so b ≡ 2 mod 4 and M = b/2 is an exact odd integer ≥ 1 for b ≥ 2. No floor loss for any even b ≥ 2."
+    },
+    {
+      "declaration": "OuroborosChallenge.AllowedMod30",
+      "kind": "modulo_operator",
+      "status": "safe",
+      "justification": "n % 2 = 0 and n % 30 ∈ {1,15,17} are residues by positive literals; exactly the paper \"even or in A ∪ B ∪ C mod 30\"."
+    },
+    {
+      "declaration": "OuroborosChallenge.B1Padic",
+      "kind": "modulo_operator",
+      "status": "safe",
+      "justification": "n % 2 = 1 selects odd n by a positive literal modulus; exactly the odd basin B_1."
+    },
+    {
+      "declaration": "OuroborosChallenge.CylSubset",
+      "kind": "modulo_operator",
+      "status": "safe",
+      "justification": "C1.x % b and C.c % 2^{C2.j}: b ≥ 3 for every use (odd bases), and 2^{C2.j} ≥ 1 always, so these are genuine residues; 2^0 = 1 gives the trivial cylinder, as intended for j = 0."
+    },
+    {
+      "declaration": "OuroborosChallenge.ExitsAt19Or23",
+      "kind": "modulo_operator",
+      "status": "safe",
+      "justification": "T^[j] n % 30 ∈ {19, 23} uses the positive literal 30; exactly the paper \"exiting at 19 or 23 mod 30\"."
+    },
+    {
+      "declaration": "OuroborosChallenge.HasBoxDim",
+      "kind": "division_operator",
+      "status": "safe",
+      "justification": "Real division log N(ε) / log(1/ε) with log(1/ε) > 0 on ε ∈ (0,1), the only region the nhdsWithin 0 (Ioi 0) limit sees."
+    },
+    {
+      "declaration": "OuroborosChallenge.HasBoxDim",
+      "kind": "junk_value_api",
+      "status": "safe",
+      "justification": "Real.log of boxCoverNum ≥ 1 (nonempty compact closure of B_1) and of 1/ε > 1; genuine logarithms on the relevant filter."
+    },
+    {
+      "declaration": "OuroborosChallenge.HasNaturalDensity",
+      "kind": "division_operator",
+      "status": "safe",
+      "justification": "Real division countUpTo S N / N; only N = 0 is junk, and the definition is an atTop limit."
+    },
+    {
+      "declaration": "OuroborosChallenge.HasStationaryDriftIn",
+      "kind": "division_operator",
+      "status": "safe",
+      "justification": "Same branch structure as AllStationaryDriftsSatisfy: b / 4 is exact when 4 ∣ b (k ≥ 1 for b ≥ 4), and b / 2 is the exact odd M ≥ 1 when b ≡ 2 mod 4 (b = 2 gives M = 1, b = 6 gives M = 3). The 1 ≤ b/4 and 1 ≤ b/2 existentials are therefore satisfied exactly for even b ≥ 2, so the predicate is not falsified by a floor artifact (thm_even_bases correctly includes b = 2 and 6)."
+    },
+    {
+      "declaration": "OuroborosChallenge.InABC",
+      "kind": "modulo_operator",
+      "status": "safe",
+      "justification": "n % 30 ∈ {1,15,17} with positive literal modulus; exactly the classes A, B, C."
+    },
+    {
+      "declaration": "OuroborosChallenge.KrPadic",
+      "kind": "modulo_operator",
+      "status": "safe",
+      "justification": "(30k + r) % 2 = 1 parity test by a positive literal; exactly the sheet set K_r = {k | 30k + r ∈ B_1 odd}."
+    },
+    {
+      "declaration": "OuroborosChallenge.N1",
+      "kind": "modulo_operator",
+      "status": "safe",
+      "justification": "n % 2 = 1 parity filter by literal 2: N_1 counts odd starts, as the paper defines."
+    },
+    {
+      "declaration": "OuroborosChallenge.N5",
+      "kind": "modulo_operator",
+      "status": "safe",
+      "justification": "n % 2 = 1 parity filter by literal 2: N_5 counts odd starts, as the paper defines."
+    },
+    {
+      "declaration": "OuroborosChallenge.NTree",
+      "kind": "modulo_operator",
+      "status": "safe",
+      "justification": "m % 2 = 1 parity filter by literal 2: H(o, X) counts odd n ≤ X, as Lemma 20 defines."
+    },
+    {
+      "declaration": "OuroborosChallenge.OddCycle.mk",
+      "kind": "modulo_operator",
+      "status": "safe",
+      "justification": "The structure fields x_odd : x i % 2 = 1 (literal modulus) and finNext (i+1) % m with m > 0 guaranteed by the hm field; both are genuine residues."
+    },
+    {
+      "declaration": "OuroborosChallenge.OddCycle.mk.inj",
+      "kind": "modulo_operator",
+      "status": "safe",
+      "justification": "Auto-generated injectivity lemma of OddCycle.mk; the flagged % is the same x_odd parity field and finNext (i+1) % m with hm : 0 < m. Benign."
+    },
+    {
+      "declaration": "OuroborosChallenge.OddCycle.mk.injEq",
+      "kind": "modulo_operator",
+      "status": "safe",
+      "justification": "Auto-generated injEq lemma of OddCycle.mk; inherits the literal-2 parity and cyclic (i+1) % m with 0 < m. Benign."
+    },
+    {
+      "declaration": "OuroborosChallenge.OddCycle.rec",
+      "kind": "modulo_operator",
+      "status": "safe",
+      "justification": "Auto-generated recursor of OddCycle; mentions the field types x_odd (% 2) and step via finNext ((i+1) % m, m > 0). Benign."
+    },
+    {
+      "declaration": "OuroborosChallenge.P2MOp",
+      "kind": "junk_value_api",
+      "status": "safe",
+      "justification": "tsum over v of 2^{-(v+1)} g(H^v(Q y)): g ranges over a finite type Fin M, so |terms| ≤ max|g|·2^{-(v+1)} and the series is absolutely summable; the tsum is the true weighted sum (total weight 1), never the junk value 0."
+    },
+    {
+      "declaration": "OuroborosChallenge.P4kOp",
+      "kind": "division_operator",
+      "status": "safe",
+      "justification": "Real literal 1/2 (= 0.5 in ℝ, no truncation): the P_{4k} operator averages its two successor states, exactly the paper odd-term chain."
+    },
+    {
+      "declaration": "OuroborosChallenge.SurvRes",
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "k - 1 in Fin(b·2^{k-1}): every use (p_k, thm_even_stopping) has k ≥ 1, where k - 1 is exact; the modulus b·2^{k-1} is the paper residue modulus for horizon k."
+    },
+    {
+      "declaration": "OuroborosChallenge.T",
+      "kind": "division_operator",
+      "status": "safe",
+      "justification": "T n = n / 2 on even n (exact); on odd n the last digit d(n) = n % 10 is odd because 10 is even, so d(n)·n + 1 is even and (d(n)·n + 1) / 2 is exact. Matches the paper T = T_10 with no floor loss."
+    },
+    {
+      "declaration": "OuroborosChallenge.T",
+      "kind": "modulo_operator",
+      "status": "safe",
+      "justification": "n % 2 parity test and n % 10 last digit are residues by positive literals; exactly d(n)."
+    },
+    {
+      "declaration": "OuroborosChallenge.T_C",
+      "kind": "division_operator",
+      "status": "safe",
+      "justification": "y / 2 for even y and (3y + 1) / 2 for odd y: both numerators are even, so the division is exact, matching the classical shortcut map."
+    },
+    {
+      "declaration": "OuroborosChallenge.T_C",
+      "kind": "modulo_operator",
+      "status": "safe",
+      "justification": "y % 2 parity by literal 2. Benign."
+    },
+    {
+      "declaration": "OuroborosChallenge.T_b",
+      "kind": "division_operator",
+      "status": "safe",
+      "justification": "n / 2 exact on even n; for odd n with even base b (the stated domain), n % b ≡ n mod 2 is odd, so (n%b)·n + 1 is even and the division is exact, matching the paper T_b."
+    },
+    {
+      "declaration": "OuroborosChallenge.T_b",
+      "kind": "modulo_operator",
+      "status": "safe",
+      "justification": "n % 2 and n % b with b ≥ 2 in every use (even bases ≥ 2, b = 10); genuine last digit d_b(n)."
+    },
+    {
+      "declaration": "OuroborosChallenge.TypeId",
+      "kind": "division_operator",
+      "status": "safe",
+      "justification": "Q / digitVal i: digitVal i ∈ {1,3,5,7,9} divides 1575 (digitValDvd1575) and 1575 ∣ Q by hypothesis, so Q / d is exact; Fin (Q/d) is the residue class index of the type."
+    },
+    {
+      "declaration": "OuroborosChallenge.allOddBases1999",
+      "kind": "modulo_operator",
+      "status": "safe",
+      "justification": "b % 2 = 1 filter on [3, 1999]; card 999 is asserted and correct ((1999-3)/2 + 1 = 999)."
+    },
+    {
+      "declaration": "OuroborosChallenge.baseDigit",
+      "kind": "division_operator",
+      "status": "safe",
+      "justification": "(n / b^j) % b is the standard j-th base-b digit; b ≥ 2 in every use (cor_suffix_dimension), so b^j ≥ 1 and floor division is the intended digit shift."
+    },
+    {
+      "declaration": "OuroborosChallenge.baseDigit",
+      "kind": "modulo_operator",
+      "status": "safe",
+      "justification": "(n / b^j) % b with b ≥ 2: genuine digit in [0, b)."
+    },
+    {
+      "declaration": "OuroborosChallenge.boxCoverNum",
+      "kind": "junk_value_api",
+      "status": "safe",
+      "justification": "sInf of a set of naturals: for a compact (hence totally bounded) set and ε > 0 the set of cover sizes is nonempty, so sInf is the true minimum cover size; the only junk case (empty set → 0) arises for ε ≤ 0 or non-totally-bounded s, which the HasBoxDim limit along ε → 0+ on the compact closure never uses."
+    },
+    {
+      "declaration": "OuroborosChallenge.boxCoverNumber",
+      "kind": "junk_value_api",
+      "status": "safe",
+      "justification": "sInf over sizes of covers of E ⊆ [0,1] by sets of diameter ≤ δ: nonempty for every δ > 0 (finitely many intervals cover [0,1]), so sInf is the genuine minimum; the limit is taken along δ → 0+ only."
+    },
+    {
+      "declaration": "OuroborosChallenge.childType",
+      "kind": "division_operator",
+      "status": "safe",
+      "justification": "((2^{v+1}·R + Q - 1) % Q) / d is exact: for an admissible move the predecessor condition gives d ∣ 2^{v+1}R - 1 mod Q with d ∣ Q, so the residue is divisible by d and the quotient is the child residue mod Q/d."
+    },
+    {
+      "declaration": "OuroborosChallenge.childType",
+      "kind": "modulo_operator",
+      "status": "safe",
+      "justification": "% Q with hQpos : 0 < Q: genuine residue modulo Q."
+    },
+    {
+      "declaration": "OuroborosChallenge.childType",
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "2^{v+1}·R + Q - 1 with Q > 0: Nat subtraction of 1 from a quantity ≥ Q ≥ 1 never truncates; it encodes 2^{v+1}R - 1 mod Q without going negative."
+    },
+    {
+      "declaration": "OuroborosChallenge.cor_basin_separation_tendsto_zero_unconditional",
+      "kind": "division_operator",
+      "status": "safe",
+      "justification": "Real division N_1/N_5 and N1All/N5All: denominators are ≥ 1 for X ≥ 5 (5 and 3 reach 5); only finitely many small X give the junk value 0, irrelevant to the eventual ∀ X ≥ X0 claim."
+    },
+    {
+      "declaration": "OuroborosChallenge.cor_basin_separation_unconditional",
+      "kind": "division_operator",
+      "status": "safe",
+      "justification": "Real division by N_5(X) ≥ 1 for X ≥ 3 (3 → 10 → 5), plus real literals 244/100, 10766/10^8, 236/10000; no Nat truncation and no zero denominator on the stated domain."
+    },
+    {
+      "declaration": "OuroborosChallenge.cor_drift_growth",
+      "kind": "division_operator",
+      "status": "safe",
+      "justification": "Real literals 1/2 and 7/2 in ℝ (no truncation); bound (1/2)log(b+2) - (7/2)log 2 as displayed."
+    },
+    {
+      "declaration": "OuroborosChallenge.cor_drift_growth",
+      "kind": "junk_value_api",
+      "status": "safe",
+      "justification": "Real.log(b + 2) and Real.log 2 have positive arguments (b ≥ 2), so log is the genuine logarithm."
+    },
+    {
+      "declaration": "OuroborosChallenge.cor_drift_growth",
+      "kind": "modulo_operator",
+      "status": "safe",
+      "justification": "b % 2 = 0 encodes \"even base\"; positive literal modulus."
+    },
+    {
+      "declaration": "OuroborosChallenge.cor_drift_growth",
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "False positive: the flagged subtraction is in ℝ (1/2·log(b+2) − 7/2·log 2), not Nat; no truncation."
+    },
+    {
+      "declaration": "OuroborosChallenge.cor_suffix_dimension",
+      "kind": "division_operator",
+      "status": "safe",
+      "justification": "Real division (log u + t log λ)/log b with log b > 0 for b ≥ 2; real-literal brackets 154368901/10^8 etc.; log(1/δ) > 0 for δ ∈ (0,1) in the box-count limit along δ → 0+."
+    },
+    {
+      "declaration": "OuroborosChallenge.cor_suffix_dimension",
+      "kind": "junk_value_api",
+      "status": "safe",
+      "justification": "Real.log of u ≥ 1 (odd), λ > 1, b ≥ 2, 5, 10, 2 and boxCoverNumber ≥ 1 (nonempty compact set): all arguments positive, so no log-of-nonpositive junk; boxCoverNumber sInf is nonempty for δ > 0."
+    },
+    {
+      "declaration": "OuroborosChallenge.cor_suffix_dimension",
+      "kind": "modulo_operator",
+      "status": "safe",
+      "justification": "u % 2 = 1 encodes \"u odd\" in b = 2^t u; positive literal modulus."
+    },
+    {
+      "declaration": "OuroborosChallenge.countFrac",
+      "kind": "division_operator",
+      "status": "safe",
+      "justification": "Real division |S ∩ [1,N]| / N: N = 0 gives junk 0, but countFrac is only used under Filter.atTop limits and eventual bounds, where N ≥ 1."
+    },
+    {
+      "declaration": "OuroborosChallenge.cylStep",
+      "kind": "division_operator",
+      "status": "safe",
+      "justification": "(b + 1) / 2 is exact for odd b and is the inverse of 2 mod b (the halving step on the residue); C.c / 2 is applied only in the C.c % 2 = 0 branch, so it is exact."
+    },
+    {
+      "declaration": "OuroborosChallenge.cylStep",
+      "kind": "modulo_operator",
+      "status": "safe",
+      "justification": "% b with odd b ≥ 3 and % 2^{j} with 2^j ≥ 1: genuine residues of the cylinder (residue mod b, bit-prefix mod 2^j)."
+    },
+    {
+      "declaration": "OuroborosChallenge.cylStep",
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "C.j - 1 in the halving branch: the stretch predicates (IsTrapStretch, IsZeroStretch, IsCertifiedEscape) require 1 ≤ j before every step, so the subtraction never truncates on any step the definitions inspect."
+    },
+    {
+      "declaration": "OuroborosChallenge.d",
+      "kind": "modulo_operator",
+      "status": "safe",
+      "justification": "d n = n % 10: the decimal last digit, exactly the paper d(n)."
+    },
+    {
+      "declaration": "OuroborosChallenge.d_b",
+      "kind": "modulo_operator",
+      "status": "safe",
+      "justification": "d_b b n = n % b, the base-b last digit; every theorem has b ≥ 2 (or b odd ≥ 3 / p ∣ b), and b = 1 cases are vacuous where admitted (prop_odd_runaway)."
+    },
+    {
+      "declaration": "OuroborosChallenge.drift2M",
+      "kind": "junk_value_api",
+      "status": "safe",
+      "justification": "Real.log of oddDigit2M M y ∈ [1, 2M) (an odd positive integer) and log 2: positive arguments, genuine logs."
+    },
+    {
+      "declaration": "OuroborosChallenge.drift2M",
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "False positive: the flagged subtraction log D − 2 log 2 is in ℝ."
+    },
+    {
+      "declaration": "OuroborosChallenge.drift4k",
+      "kind": "junk_value_api",
+      "status": "safe",
+      "justification": "Real.log of digit4k i = 2i + 1 ≥ 1 and log 2: positive arguments, genuine logs."
+    },
+    {
+      "declaration": "OuroborosChallenge.drift4k",
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "False positive: the flagged subtraction log D − log 2 is in ℝ."
+    },
+    {
+      "declaration": "OuroborosChallenge.f_b",
+      "kind": "division_operator",
+      "status": "safe",
+      "justification": "n / 2 only on the even branch, so exact; matches f_b(n) = n/2."
+    },
+    {
+      "declaration": "OuroborosChallenge.f_b",
+      "kind": "modulo_operator",
+      "status": "safe",
+      "justification": "n % 2 parity and n % b last digit; b ≥ 2 in every theorem using f_b."
+    },
+    {
+      "declaration": "OuroborosChallenge.finNext",
+      "kind": "modulo_operator",
+      "status": "safe",
+      "justification": "(i + 1) % m with hm : 0 < m: the cyclic successor on Fin m, exactly the cycle-index wraparound."
+    },
+    {
+      "declaration": "OuroborosChallenge.hStepNat",
+      "kind": "division_operator",
+      "status": "safe",
+      "justification": "(M + 1) / 2 with M odd is exact and is the inverse of 2 modulo M, so y·(M+1)/2 mod M is the halving step on odd residues."
+    },
+    {
+      "declaration": "OuroborosChallenge.hStepNat",
+      "kind": "modulo_operator",
+      "status": "safe",
+      "justification": "% M with M = b/2 ≥ 1 odd (hM : 1 ≤ M at every use); genuine residue."
+    },
+    {
+      "declaration": "OuroborosChallenge.itin",
+      "kind": "division_operator",
+      "status": "safe",
+      "justification": "T^[j](30x + r) / 30 floor is the intended sheet coordinate k of 30k + r; its parity is the itinerary bit. Floor by design, and the isometry/surjectivity statements were checked computationally against this definition."
+    },
+    {
+      "declaration": "OuroborosChallenge.itin",
+      "kind": "modulo_operator",
+      "status": "safe",
+      "justification": "% 2 parity of the sheet coordinate; literal modulus."
+    },
+    {
+      "declaration": "OuroborosChallenge.lem_base17_runaway",
+      "kind": "modulo_operator",
+      "status": "safe",
+      "justification": "n % 2 = 1 and n % 17 = 16: literal moduli, exactly \"odd n ≡ 16 (mod 17)\"."
+    },
+    {
+      "declaration": "OuroborosChallenge.lem_weighted_tree3",
+      "kind": "division_operator",
+      "status": "safe",
+      "justification": "Q / digitVal t.fst is exact (d ∣ 1575 ∣ Q); real division (d / 2^{v+1})^s, X / o with o > 0: genuine real quotients."
+    },
+    {
+      "declaration": "OuroborosChallenge.lem_weighted_tree3",
+      "kind": "modulo_operator",
+      "status": "safe",
+      "justification": "R % (Q/d) and o % (Q/d) with Q/d ≥ 1 (d ∣ Q, Q > 0), and o % 2 = 1: genuine residues identifying the type of o."
+    },
+    {
+      "declaration": "OuroborosChallenge.lowerBoxDim",
+      "kind": "division_operator",
+      "status": "safe",
+      "justification": "Real division log N(δ) / log(1/δ): log(1/δ) > 0 for δ ∈ (0,1), the only region relevant to the liminf along δ → 0+."
+    },
+    {
+      "declaration": "OuroborosChallenge.lowerBoxDim",
+      "kind": "junk_value_api",
+      "status": "safe",
+      "justification": "liminf in ℝ of a function that is nonnegative and bounded above near 0+ for subsets of [0,1] (N(δ) ≤ 1/δ + 1), so the liminf is the genuine value; Real.log of boxCoverNumber ≥ 1 for nonempty sets."
+    },
+    {
+      "declaration": "OuroborosChallenge.next4kA",
+      "kind": "division_operator",
+      "status": "safe",
+      "justification": "r odd ⇒ r² + 1 ≡ 2 (mod 4), so (r² + 1)/2 is exact and odd; c / 2 indexes the odd residue c ∈ [0, 4k) by its position in Fin(2k) (c odd: c/2 = (c-1)/2 is the intended index of 2i+1)."
+    },
+    {
+      "declaration": "OuroborosChallenge.next4kA",
+      "kind": "modulo_operator",
+      "status": "safe",
+      "justification": "% (4k) with k ≥ 1 (hk): genuine residue modulo b = 4k."
+    },
+    {
+      "declaration": "OuroborosChallenge.next4kB",
+      "kind": "division_operator",
+      "status": "safe",
+      "justification": "Same as next4kA: (r²+1)/2 exact for odd r; adding 2k and halving index c/2 is the second successor 2i+1 ↦ index i."
+    },
+    {
+      "declaration": "OuroborosChallenge.next4kB",
+      "kind": "modulo_operator",
+      "status": "safe",
+      "justification": "% (4k) with k ≥ 1: genuine residue modulo b = 4k."
+    },
+    {
+      "declaration": "OuroborosChallenge.oddDigitNat",
+      "kind": "modulo_operator",
+      "status": "safe",
+      "justification": "y % 2 parity by literal 2; selects y or y + M, the unique odd digit in [1, 2M) ≡ y mod M."
+    },
+    {
+      "declaration": "OuroborosChallenge.oddRunMass",
+      "kind": "division_operator",
+      "status": "safe",
+      "justification": "Real division by (b : ℝ) with b ≥ 3 in every use; genuine average over the b residues."
+    },
+    {
+      "declaration": "OuroborosChallenge.oddRunProb",
+      "kind": "division_operator",
+      "status": "safe",
+      "justification": "Real literal 1/2 and Nat (b + 1)/2, which is exact for odd b and is the inverse of 2 mod b."
+    },
+    {
+      "declaration": "OuroborosChallenge.oddRunStateMass",
+      "kind": "junk_value_api",
+      "status": "safe",
+      "justification": "iSup over m of oddRunProb b m x: the sequence is monotone in m and bounded in [0,1] (bounds proved in Sanity), so the supremum is the genuine limit, not the junk value of an unbounded iSup."
+    },
+    {
+      "declaration": "OuroborosChallenge.oddStretchOutcome",
+      "kind": "junk_value_api",
+      "status": "safe",
+      "justification": "Classical.choose picks y with IsZeroStretch b x y; the stretch from ⟨x,1,1⟩ is deterministic (cylStep) and ends at the first s reaching ⟨y,0,0⟩, after which j = 0 blocks continuation, so y is unique and the choice is canonical. Branch order trap → escape → toState → unresolved is mutually exclusive for valid stretches."
+    },
+    {
+      "declaration": "OuroborosChallenge.oddTrapMass",
+      "kind": "division_operator",
+      "status": "safe",
+      "justification": "Real division (1 + Σ t_b(x)) / b with b ≥ 3 in every use; genuine average over residues (the 1 accounts for x = 0)."
+    },
+    {
+      "declaration": "OuroborosChallenge.oddTrapProb",
+      "kind": "division_operator",
+      "status": "safe",
+      "justification": "Real literal 1/2 and Nat (b + 1)/2, exact for odd b (inverse of 2 mod b)."
+    },
+    {
+      "declaration": "OuroborosChallenge.oddTrapStateMass",
+      "kind": "junk_value_api",
+      "status": "safe",
+      "justification": "iSup over m of oddTrapProb b m x: monotone and bounded in [0,1] (Sanity bounds), so the supremum is the genuine absorption probability."
+    },
+    {
+      "declaration": "OuroborosChallenge.p_infty",
+      "kind": "junk_value_api",
+      "status": "safe",
+      "justification": "iInf over k of p_k b (k+1) ≥ 0: bounded below, so ⨅ is the genuine infimum; the Tendsto clause of thm_even_stopping certifies it equals the limit of the decreasing sequence."
+    },
+    {
+      "declaration": "OuroborosChallenge.p_k",
+      "kind": "division_operator",
+      "status": "safe",
+      "justification": "Real division |SurvRes| / (b·2^{k-1}) with b ≥ 2, so the denominator ≥ 2; genuine proportion."
+    },
+    {
+      "declaration": "OuroborosChallenge.p_k",
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "k - 1 with k ≥ 1 in every use (thm_even_stopping quantifies 1 ≤ k and p_infty uses k + 1)."
+    },
+    {
+      "declaration": "OuroborosChallenge.predCondBool",
+      "kind": "modulo_operator",
+      "status": "safe",
+      "justification": "Literal moduli 5, 3, 25, 7, 9 encode when an even x = 2^v·o has an odd predecessor m with digit d and d·m + 1 = x: d=1 ⇔ x ≡ 2 (mod 5); d=3 ⇔ x ≡ 0 (mod 5), x ≡ 1 (mod 3) (x ≡ 10 mod 30); d=5 ⇔ x ≡ 1 (mod 25) (x ≡ 26 mod 50); d=7 ⇔ x ≡ 0 (mod 5), x ≡ 1 (mod 7) (x ≡ 50 mod 70); d=9 ⇔ x ≡ 2 (mod 5), x ≡ 1 (mod 9) (x ≡ 82 mod 90). Each was rederived by hand and is correct."
+    },
+    {
+      "declaration": "OuroborosChallenge.prependBits",
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "j - p.length is evaluated only in the else-branch of j < p.length, i.e. j ≥ p.length, so the subtraction is exact."
+    },
+    {
+      "declaration": "OuroborosChallenge.prop_near_zero_band",
+      "kind": "division_operator",
+      "status": "safe",
+      "justification": "Real literals 1/4 (no truncation)."
+    },
+    {
+      "declaration": "OuroborosChallenge.prop_near_zero_band",
+      "kind": "modulo_operator",
+      "status": "safe",
+      "justification": "b % 2 = 0 encodes \"even base\"."
+    },
+    {
+      "declaration": "OuroborosChallenge.prop_odd_runaway",
+      "kind": "modulo_operator",
+      "status": "safe",
+      "justification": "b % 2 = 1, d % 2 = 0, (d·d + 1) % b, n % 2, n % b: residues; if b = 1 then n % b = 0 ∈ S contradicts 2 ≤ d, so b = 1 is vacuous; for odd b ≥ 3 they are genuine."
+    },
+    {
+      "declaration": "OuroborosChallenge.qStepNat",
+      "kind": "division_operator",
+      "status": "safe",
+      "justification": "(d² + 1)/2 with d = oddDigitNat odd: d² + 1 ≡ 2 mod 4, exact halving."
+    },
+    {
+      "declaration": "OuroborosChallenge.qStepNat",
+      "kind": "modulo_operator",
+      "status": "safe",
+      "justification": "% M with M ≥ 1 at every use: genuine residue."
+    },
+    {
+      "declaration": "OuroborosChallenge.revExp",
+      "kind": "division_operator",
+      "status": "safe",
+      "justification": "Real division digit / b^{j+1} with b ≥ 2: genuine reversed expansion term."
+    },
+    {
+      "declaration": "OuroborosChallenge.revExp",
+      "kind": "junk_value_api",
+      "status": "safe",
+      "justification": "tsum Σ_j d_j(n) b^{-(j+1)}: only finitely many digits of n are nonzero (n / b^j = 0 for large j), so the series is a finite sum and summable; value in [0,1]."
+    },
+    {
+      "declaration": "OuroborosChallenge.suffixH",
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "m.factorization 2 − 1 truncated at 0 is exactly the paper h = max(0, v_2(m) − 1)."
+    },
+    {
+      "declaration": "OuroborosChallenge.thm_basin1_density_zero",
+      "kind": "division_operator",
+      "status": "safe",
+      "justification": "Real division N1All X / X; X = 0 junk irrelevant to the eventual ∀ X ≥ X0 claim."
+    },
+    {
+      "declaration": "OuroborosChallenge.thm_basin1_lower",
+      "kind": "division_operator",
+      "status": "safe",
+      "justification": "Real 1 / a₁ with a₁ ∈ (0,1): positive, genuine."
+    },
+    {
+      "declaration": "OuroborosChallenge.thm_basin1_lower",
+      "kind": "junk_value_api",
+      "status": "safe",
+      "justification": "Real.logb 2 (1/a₁) with 1/a₁ > 1: genuine positive exponent γ."
+    },
+    {
+      "declaration": "OuroborosChallenge.thm_basin1_upper_explicit",
+      "kind": "division_operator",
+      "status": "safe",
+      "justification": "Real literals 244/100 and 626383/1000000; no truncation."
+    },
+    {
+      "declaration": "OuroborosChallenge.thm_basin5_sharp",
+      "kind": "division_operator",
+      "status": "safe",
+      "justification": "Real literal 98959/(2269527·3^{13/20}) and exponent 13/20 in ℝ; no truncation."
+    },
+    {
+      "declaration": "OuroborosChallenge.thm_basin5_sharp_gt",
+      "kind": "division_operator",
+      "status": "safe",
+      "justification": "Real literals 2134/100000 and 13/20; no truncation."
+    },
+    {
+      "declaration": "OuroborosChallenge.thm_basin5_tight",
+      "kind": "division_operator",
+      "status": "safe",
+      "justification": "Real literals 605/1000000 and 65/100; no truncation."
+    },
+    {
+      "declaration": "OuroborosChallenge.thm_basin_sharp",
+      "kind": "division_operator",
+      "status": "safe",
+      "justification": "Real literals (806/10000, 145/10000, 399/800, 6245/10000, 31, -255/10000, 98959/(2269527·3^{13/20}), 2134/100000), real X/31, and N_1/N_5 with N_5 ≥ 1 for X ≥ 3: no truncation, no zero denominators on the domain."
+    },
+    {
+      "declaration": "OuroborosChallenge.thm_basin_sharp",
+      "kind": "junk_value_api",
+      "status": "safe",
+      "justification": "Real.logb 2 a with a ∈ (0,1) gives β > 0; Real.log N_1(⌊X⌋)/log X in the limsup: N_1(⌊X⌋) ≥ 1 for X ≥ 1 and log X > 0 for X > 1, the only region that atTop sees, and the function is bounded there, so the real limsup is genuine."
+    },
+    {
+      "declaration": "OuroborosChallenge.thm_cantor",
+      "kind": "division_operator",
+      "status": "safe",
+      "justification": "Real literals for the γ, β brackets and 1/2, 3031/1000; a⁻¹ with a ∈ (0,1); no truncation."
+    },
+    {
+      "declaration": "OuroborosChallenge.thm_cantor",
+      "kind": "junk_value_api",
+      "status": "safe",
+      "justification": "Real.logb 2 of a₁, a ∈ (0,1) (genuine negative logs, so γ, β > 0); sInf {j | itin x j ≠ itin y j} is applied only when x ≠ y, where injectivity of itin makes the set nonempty, so sInf is the genuine first differing index."
+    },
+    {
+      "declaration": "OuroborosChallenge.thm_even_bases",
+      "kind": "modulo_operator",
+      "status": "safe",
+      "justification": "b % 2 = 0 encodes \"even base\"."
+    },
+    {
+      "declaration": "OuroborosChallenge.thm_even_stopping",
+      "kind": "modulo_operator",
+      "status": "safe",
+      "justification": "b % 2 = 0 encodes \"even base\"."
+    },
+    {
+      "declaration": "OuroborosChallenge.thm_odd_densities_rootless",
+      "kind": "division_operator",
+      "status": "safe",
+      "justification": "Real 1 / b with b ≥ 3: genuine density value."
+    },
+    {
+      "declaration": "OuroborosChallenge.thm_odd_densities_rootless",
+      "kind": "modulo_operator",
+      "status": "safe",
+      "justification": "b % 2 = 1 (odd base) and p % 4 = 3 (prime ≡ 3 mod 4): literal moduli, exactly \"rootless\"."
+    },
+    {
+      "declaration": "OuroborosChallenge.thm_odd_survey",
+      "kind": "division_operator",
+      "status": "safe",
+      "justification": "Real 1 / b with b ≥ 3 and the real ratios inside countFrac; no truncation."
+    },
+    {
+      "declaration": "OuroborosChallenge.thm_odd_survey",
+      "kind": "modulo_operator",
+      "status": "safe",
+      "justification": "b % 2 = 1 encodes \"odd base\"; allOddBases1999 filter by the same literal modulus."
+    },
+    {
+      "declaration": "OuroborosChallenge.thm_odd_survey",
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "False positive: τ_b − ε and ρ_b − ε are real subtractions."
+    },
+    {
+      "declaration": "OuroborosChallenge.thm_odd_table_examples",
+      "kind": "division_operator",
+      "status": "safe",
+      "justification": "Real literals 1/3, 2/3, 1/7, 13210/16991, 3781/16991; no truncation."
+    },
+    {
+      "declaration": "OuroborosChallenge.thm_odd_trapdoor_rootless",
+      "kind": "modulo_operator",
+      "status": "safe",
+      "justification": "b % 2 = 1, p % 4 = 3 and (x·x + 1) % b ≠ 0 with b ≥ 3 forced by p ∣ b: genuine residues, exactly \"x² + 1 ≢ 0 mod b\"."
+    },
+    {
+      "declaration": "OuroborosChallenge.thm_residue_law",
+      "kind": "modulo_operator",
+      "status": "safe",
+      "justification": "n % 2 = 1 and n % 30 ∈ {1,15,17}: literal moduli, exactly the paper congruences."
+    },
+    {
+      "declaration": "OuroborosChallenge.thm_suffix_class",
+      "kind": "modulo_operator",
+      "status": "safe",
+      "justification": "n % m and a % m with 1 ≤ m, x % suffixP m with suffixP m = gcd(m, M) ≥ 1, and T^h x % 30: all genuine residues matching the criterion x ≡ a (mod p), T^h(x) mod 30 ∈ S."
+    },
+    {
+      "declaration": "OuroborosChallenge.thm_terras_bound",
+      "kind": "division_operator",
+      "status": "safe",
+      "justification": "Real division count / N (N ≥ N0, and N = 0 is excluded from the eventual claim by taking N0 ≥ 1 or yields 0 ≤ bound) and real literals 1124953/1000000, 996423/1000000."
+    },
+    {
+      "declaration": "OuroborosChallenge.thm_terras_density_one",
+      "kind": "division_operator",
+      "status": "safe",
+      "justification": "Real division count / N under an eventual ∀ N ≥ N0 claim; N = 0 junk is 0 ≤ ε, harmless."
+    },
+    {
+      "declaration": "OuroborosChallenge.upperBoxDim",
+      "kind": "division_operator",
+      "status": "safe",
+      "justification": "Real division log N(δ) / log(1/δ) with log(1/δ) > 0 on δ ∈ (0,1)."
+    },
+    {
+      "declaration": "OuroborosChallenge.upperBoxDim",
+      "kind": "junk_value_api",
+      "status": "safe",
+      "justification": "limsup in ℝ of a function bounded in [0, 1 + o(1)] near 0+ for subsets of [0,1], so the limsup is genuine (not the junk 0 of an unbounded limsup); Real.log of positive cover counts."
+    }
+  ],
+  "shipped_source_files": 127
+}

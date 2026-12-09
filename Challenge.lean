@@ -181,6 +181,9 @@ def aExp : ℕ := C.n3 + 2 * C.n9
 def bExp : ℕ := C.n5
 def cExp : ℕ := C.n7
 end OddCycle
+/-- Open no-cycle statement above the `10^15` sweep threshold: no base-10 odd cycle has every member `≥ 10^15`. -/
+def NoCycleAbove10Pow15 : Prop :=
+  ∀ (m : ℕ) (C : OddCycle m), ¬ (∀ i : Fin m, 10 ^ 15 ≤ C.x i)
 /-- Base-4 conjugacy: `2y + 1` reaches `3` under `f_4` iff `y` reaches `1` under shortcut Collatz `T_C`. -/
 theorem prop_base4_reaches_three_iff (y : ℕ) :
     Reaches (f_b 4) (2 * y + 1) 3 ↔ Reaches T_C y 1 := by sorry

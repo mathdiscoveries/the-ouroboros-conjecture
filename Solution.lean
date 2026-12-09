@@ -167,6 +167,8 @@ def aExp : ℕ := C.n3 + 2 * C.n9
 def bExp : ℕ := C.n5
 def cExp : ℕ := C.n7
 end OddCycle
+def NoCycleAbove10Pow15 : Prop :=
+  ∀ (m : ℕ) (C : OddCycle m), ¬ (∀ i : Fin m, 10 ^ 15 ≤ C.x i)
 private def toOuroCycle {m : ℕ} (C : OddCycle m) : Ouroboros.OddCycle m :=
   ⟨C.hm, C.x, C.k, C.x_pos, C.x_odd, C.k_pos, C.step⟩
 theorem prop_base4_reaches_three_iff (y : ℕ) :
