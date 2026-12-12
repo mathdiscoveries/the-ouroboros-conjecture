@@ -1237,7 +1237,7 @@ lemma occupied1_iff_refined {b k w : ℕ} (hb : 2 ≤ b) (hk : 1 ≤ k) (_hw : w
     change (x + ellMod b k * j) % b ^ k = w
     rw [show ellMod b k = b ^ k * q from hq, mul_assoc, Nat.add_mul_mod_self_left, hxw]
 
-/-- Every congruence class modulo `b^k` meets `ℬ_5` (Theorem 29 for `ℬ_5`). -/
+/-- Every congruence class modulo `b^k` meets `ℬ_5` (Theorem 30 for `ℬ_5`). -/
 lemma all_occupied5 {b k w : ℕ} (hb : 2 ≤ b) (hk : 1 ≤ k) (hw : w < b ^ k) :
     ∃ n : ℕ, 0 < n ∧ InBasin5 n ∧ n % b ^ k = w := by
   have hDodd : oddFactor b k % 2 = 1 := oddFactor_odd hb k
@@ -1290,14 +1290,14 @@ lemma all_occupied1_base7 {k w : ℕ} (hk : 1 ≤ k) (hw : w < 7 ^ k) :
     have hmod : x_z.val % 30 = 1 % 30 := (ZMod.natCast_eq_natCast_iff' x_z.val 1 30).mp h1
     unfold inLiveS; rw [hmod]; decide
 
-/-- Corollary 30 (`ℬ_5` part): the reversed suffix closure of `ℬ_5` is `[0, 1]` in every base `b ≥ 2`. -/
+/-- Corollary 31 (`ℬ_5` part): the reversed suffix closure of `ℬ_5` is `[0, 1]` in every base `b ≥ 2`. -/
 theorem suffixClosure5_eq_Icc {b : ℕ} (hb : 2 ≤ b) :
     suffixClosure5 b = Set.Icc (0 : ℝ) 1 :=
   closure_eq_Icc_of_all_occupied hb fun k hk w hw => by
     obtain ⟨n, hpos, h5, hmod⟩ := all_occupied5 hb hk hw
     exact ⟨n, ⟨hpos, h5⟩, hmod⟩
 
-/-- Corollary 30 (base `7` part): `ℰ_7 = [0, 1]`. -/
+/-- Corollary 31 (base `7` part): `ℰ_7 = [0, 1]`. -/
 theorem suffixClosure1_base7_eq_Icc :
     suffixClosure1 7 = Set.Icc (0 : ℝ) 1 :=
   closure_eq_Icc_of_all_occupied (by norm_num) fun k hk w hw => by
@@ -2595,7 +2595,7 @@ theorem suffixDimVal_base7 : suffixDimVal 7 = 1 := by
   have hlog7 : Real.log (7 : ℝ) ≠ 0 := ne_of_gt (Real.log_pos (by norm_num))
   simp [hlog7]
 
-/-- **Corollary `cor:suffix-dimension` (Corollary 30)**:
+/-- **Corollary `cor:suffix-dimension` (Corollary 31)**:
     Exact Hausdorff and box-counting dimension of the reversed base-`b` suffix closure `ℰ_b ⊂ [0, 1]`
     of `ℬ_1`, together with the 8-decimal-place values in bases `2`, `10`, and `7`, the full-interval
     identity `ℰ_7 = [0, 1]`, and the full-interval identity `ℰ_{5,b} = [0, 1]` for `ℬ_5` in every

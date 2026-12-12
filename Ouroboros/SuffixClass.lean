@@ -10,9 +10,9 @@ public import Ouroboros.BasinOne
 @[expose] public section
 
 /-!
-# Section 7: Congruence-Class Completions (`thm:suffix-class`, Theorem 29)
+# Section 7: Congruence-Class Completions (`thm:suffix-class`, Theorem 30)
 
-Formalizes Theorem 29 (`thm:suffix-class`) of the Ouroboros paper:
+Formalizes Theorem 30 (`thm:suffix-class`) of the Ouroboros paper:
 1. **Basin of 5 (`thm_suffix_class_B5`)**: Every congruence class `a mod m` (`m ≥ 1`) contains
    infinitely many members of `B_5` (`InBasin5`).
 2. **Basin of 1 (`thm_suffix_class_B1_necessity`, `thm_suffix_class_B1_sufficiency`)**: Putting
@@ -21,7 +21,7 @@ Formalizes Theorem 29 (`thm:suffix-class`) of the Ouroboros paper:
    only if some `0 ≤ x < M` satisfies `x ≡ a (mod p)` and
    `T^[h] x % 30 ∈ {0, 1, 2, 4, 8, 15, 16, 17}`; if no such `x` exists, the congruence class
    contains NO member of `B_1`.
-3. **Combined Theorem 29 (`thm_suffix_class`)** packaging the `B_5` infinitude and `B_1`
+3. **Combined Theorem 30 (`thm_suffix_class`)** packaging the `B_5` infinitude and `B_1`
    dichotomy (necessity and sufficiency) together.
 -/
 
@@ -463,10 +463,10 @@ theorem comm_hit_prog (u b E : ℕ) (hu1 : 1 ≤ u) (hu10 : u % 10 = 1)
 /-- Exact 2-adic exponent `h = max(0, v_2(m) - 1)` via `m.factorization 2 - 1`. -/
 def suffixH (m : ℕ) : ℕ := m.factorization 2 - 1
 
-/-- Modulus `M = 30 * 2^h` of Theorem 29. -/
+/-- Modulus `M = 30 * 2^h` of Theorem 30. -/
 def suffixM (m : ℕ) : ℕ := 30 * 2 ^ suffixH m
 
-/-- Compatibility modulus `p = gcd(m, M)` of Theorem 29. -/
+/-- Compatibility modulus `p = gcd(m, M)` of Theorem 30. -/
 def suffixP (m : ℕ) : ℕ := Nat.gcd m (suffixM m)
 
 lemma suffix_odd_quot (m : ℕ) (hm : 1 ≤ m) :
@@ -630,7 +630,7 @@ private lemma suffix_lift_seed (a m x u : ℕ) (hm : 1 ≤ m) (hu1 : 1 ≤ u) (h
   have hreach_c : Reaches f n (c0 + 30 * E' * j) := ⟨k_f, hk_f.symm.trans hT_eq⟩
   exact ⟨n, hn_ge, hn_pos, hn_mod_m, reaches_trans hreach_c hreach_u⟩
 
-/-- **Theorem 29 (`thm:suffix-class`, Part 1 — Basin of 5)**:
+/-- **Theorem 30 (`thm:suffix-class`, Part 1 — Basin of 5)**:
     Every congruence class `a mod m` (`m ≥ 1`) contains infinitely many members of `B_5`. -/
 theorem thm_suffix_class_B5 (a m : ℕ) (hm : 1 ≤ m) :
     Set.Infinite {n : ℕ | 0 < n ∧ n % m = a % m ∧ InBasin5 n} := by
@@ -653,7 +653,7 @@ theorem thm_suffix_class_B5 (a m : ℕ) (hm : 1 ≤ m) :
       suffix_lift_seed a m x 21 hm (by omega) (by decide) hxa l (by simpa [r] using hr21) (N + 1)
     exact ⟨n, ⟨hn_pos, hnm, reaches_trans hru seed_21_in_B5⟩, by omega⟩
 
-/-- **Theorem 29 (`thm:suffix-class`, Part 2a — Necessity / Empty-class dichotomy for `B_1`)**:
+/-- **Theorem 30 (`thm:suffix-class`, Part 2a — Necessity / Empty-class dichotomy for `B_1`)**:
     If `a mod m` contains even a single member `n` of `B_1`, then some `0 ≤ x < M` satisfies
     `x ≡ a (mod p)` and `T^[h] x % 30 ∈ {0, 1, 2, 4, 8, 15, 16, 17}`. -/
 theorem thm_suffix_class_B1_necessity (a m : ℕ) (_hm : 1 ≤ m)
@@ -689,7 +689,7 @@ theorem thm_suffix_class_B1_necessity (a m : ℕ) (_hm : 1 ≤ m)
     rw [← h1]
     exact hTh_live
 
-/-- **Theorem 29 (`thm:suffix-class`, Part 2b — Sufficiency for `B_1`)**:
+/-- **Theorem 30 (`thm:suffix-class`, Part 2b — Sufficiency for `B_1`)**:
     If some `0 ≤ x < M` satisfies `x ≡ a (mod p)` and `T^[h] x % 30 ∈ liveMod30`, then
     `a mod m` contains infinitely many members of `B_1`. -/
 theorem thm_suffix_class_B1_sufficiency (a m : ℕ) (hm : 1 ≤ m)
@@ -704,7 +704,7 @@ theorem thm_suffix_class_B1_sufficiency (a m : ℕ) (hm : 1 ≤ m)
     suffix_lift_seed a m x 1 hm (by omega) (by decide) hxa (pathTo1 r) hl (N + 1)
   exact ⟨n, ⟨hn_pos, hnm, hru⟩, by omega⟩
 
-/-- **Theorem 29 (`thm:suffix-class`, complete statement)**:
+/-- **Theorem 30 (`thm:suffix-class`, complete statement)**:
     For every congruence class `a mod m` (`m ≥ 1`):
     1. `a mod m` contains infinitely many members of `B_5`.
     2. `a mod m` contains infinitely many members of `B_1` iff some `0 ≤ x < 30 * 2^h`

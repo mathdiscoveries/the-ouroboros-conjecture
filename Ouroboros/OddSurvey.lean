@@ -2318,7 +2318,7 @@ theorem oddAbsorption_rational_of_full {b : ℕ} (hb3 : 3 ≤ b) (hb_odd : b % 2
     exact_mod_cast (show ((qτ + qρ : ℚ) : ℝ) = (1 : ℝ) by push_cast; rw [hqτ, hqρ, hfull])
   exact ⟨qτ, qρ, hqτ, hqρ, hqsum⟩
 
-/-- Universal odd-base finite-cylinder absorption theorem (Theorem 13, general clause for every
+/-- Universal odd-base finite-cylinder absorption theorem (Theorem 29, general clause for every
     odd `b ≥ 3`): the canonical Section 6.2 masses `oddTrapMass b` (`τ_b`) and `oddRunMass b`
     (`ρ_b`) satisfy `1 / b ≤ τ_b`, `0 ≤ ρ_b`, `τ_b + ρ_b ≤ 1`, lower-density bounds for `Z_b`
     and `E_b`, and whenever `τ_b + ρ_b = 1` all three natural densities exist with
@@ -2904,7 +2904,7 @@ theorem thm_odd_base_certified_densities {b : ℕ} {isSplit : Bool}
       unfold oddRunMass
       exact div_pos (by linarith) hbpos
 
-/-! ## Section 6: Theorem 13 (`thm:odd-survey`) & Table `tab:odd` Sanity Corollary -/
+/-! ## Section 6: Theorem 29 (`thm:odd-survey`) & Table `tab:odd` Sanity Corollary -/
 
 /-- All 999 odd bases `b` with `3 ≤ b ≤ 1,999`. -/
 def allOddBases1999 : Finset ℕ := (Finset.Icc 3 1999).filter (fun b => b % 2 = 1)
@@ -2934,7 +2934,7 @@ theorem allOddBases1999_card : allOddBases1999.card = 999 := by
   rw [allOddBases1999_eq_image,
       Finset.card_image_of_injective _ (fun a b h => by omega), Finset.card_range]
 
-/-- **Theorem 13 (`thm:odd-survey`)**:
+/-- **Theorem 29 (`thm:odd-survey`)**:
     1. For EVERY odd base `b ≥ 3`, finite-cylinder absorption produces canonical Markov
        masses `τ_b = oddTrapMass b` (for `Z_b`) and `ρ_b = oddRunMass b` (for `E_b`)
        satisfying `1/b ≤ τ_b`, `0 ≤ ρ_b`, `τ_b + ρ_b ≤ 1` and lower-density bounds for

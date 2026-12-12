@@ -7,7 +7,7 @@ public import Mathlib.Tactic
 public import Ouroboros.Defs
 @[expose] public section
 
-/-! # Section 5 (Part 1): The basin of 1 (Theorem 8, Proposition 9, Theorem 10) -/
+/-! # The basin of 1 (Proposition 6, Proposition 8, Theorem 10) -/
 
 namespace Ouroboros
 
@@ -84,7 +84,7 @@ lemma f_iter_two_pow_eq_odd {k v o z : ℕ} (hz : z % 2 = 1)
     have hadd : k = (k - v) + v := by omega
     rw [hadd, Function.iterate_add_apply, f_iter_two_pow] at h; exact h
 
-/-! ## Theorem 8: Residue law modulo 30 -/
+/-! ## Proposition 6 (`prop:res`): Residue law modulo 30 -/
 /-- The three odd residue classes modulo `30` forming the basin of `1`. -/
 def InA (n : ℕ) : Prop := n % 30 = 1
 def InB (n : ℕ) : Prop := n % 30 = 15
@@ -131,7 +131,7 @@ lemma nextOdd_step_in_ABC {n v o : ℕ} (hn : n % 2 = 1) (hv : 1 ≤ v)
     · exact ⟨2, h.symm⟩
   obtain ⟨p, hp⟩ := hp; obtain ⟨q, hq⟩ := hq; rw [← hp, ← hq] at hmod
   exact residue_step_table ⟨n % 30, hr⟩ hrodd p q hmod
-/-- Theorem 8 (Residue law): every odd integer whose orbit reaches `1` lies in `A ∪ B ∪ C` (congruent to `1`, -/
+/-- Proposition 6 (`prop:res`, residue law): every odd integer whose orbit reaches `1` lies in `A ∪ B ∪ C` (congruent to `1`, -/
 theorem thm_residue_law {n : ℕ} (hn : n % 2 = 1) (h : Reaches f n 1) : InABC n := by
   rcases h with ⟨k, hk⟩
   induction k using Nat.strong_induction_on generalizing n with
@@ -150,7 +150,7 @@ theorem thm_residue_law {n : ℕ} (hn : n % 2 = 1) (h : Reaches f n 1) : InABC n
       set o := (splitTwo (d n * n + 1)).2; rw [hfac] at hk; obtain ⟨hle, hko⟩ := f_iter_two_pow_eq_odd (by decide) hk
       have hABC_o : InABC o := ih (k - v) (by omega) ho_odd hko
       exact nextOdd_step_in_ABC hn hv1 hfac hABC_o
-/-- Corollary of Theorem 8: no integer ending in decimal digit `3` or `9` reaches `1`. -/
+/-- Corollary of Proposition 6 (`prop:res`): no integer ending in decimal digit `3` or `9` reaches `1`. -/
 theorem thm_residue_no_3_or_9 {n : ℕ} (h : Reaches f n 1) : n % 10 ≠ 3 ∧ n % 10 ≠ 9 := by
   by_cases hn : n % 2 = 1
   · rcases thm_residue_law hn h with hA | hB | hC
@@ -159,7 +159,7 @@ theorem thm_residue_no_3_or_9 {n : ℕ} (h : Reaches f n 1) : n % 10 ≠ 3 ∧ n
     · unfold InC at hC; omega
   · omega
 
-/-! ## Proposition 9: Binary run-of-ones test -/
+/-! ## Proposition 8 (`prop:binary`): Binary run-of-ones test -/
 /-- `n` is odd and reaches `1` with every odd iterate along the path ending in digit `1`. -/
 def ReachesOneDigitOne (n : ℕ) : Prop :=
   n % 2 = 1 ∧ ∃ k : ℕ, f^[k] n = 1 ∧ ∀ j ≤ k, (f^[j] n) % 2 = 1 → d (f^[j] n) = 1
@@ -221,7 +221,7 @@ lemma four_dvd_of_two_pow_succ_mod_5 {r : ℕ} (h : 2 ^ (r + 1) % 5 = 2) : 4 ∣
   · norm_num at h
   · norm_num at h
   · norm_num at h
-/-- Proposition 9 (Binary run-of-ones test): an odd integer `2*b + 1` reaches `1` with every odd iterate ending -/
+/-- Proposition 8 (`prop:binary`, binary run-of-ones test): an odd integer `2*b + 1` reaches `1` with every odd iterate ending -/
 theorem prop_binary_test (b : ℕ) : ReachesOneDigitOne (2 * b + 1) ↔ AllRunsDiv4 b := by
   constructor
   · intro h

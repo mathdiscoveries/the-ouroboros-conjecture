@@ -1,7 +1,7 @@
 {
   "status": "PASS",
   "verify_file": "Ouroboros/Verify.lean",
-  "print_axioms_statements": 2031,
+  "print_axioms_statements": 2036,
   "kernel_bound": true,
   "spec_footguns": [
     {
@@ -77,7 +77,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 410,
+      "line": 409,
       "kind": "division_operator",
       "declaration": "OuroborosChallenge.HasBoxDim",
       "snippet": "Filter.Tendsto (fun ε : ℝ => Real.log (boxCoverNum s ε : ℝ) / Real.log (1 / ε))",
@@ -92,7 +92,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 410,
+      "line": 409,
       "kind": "junk_value_api",
       "declaration": "OuroborosChallenge.HasBoxDim",
       "api": "Real.log",
@@ -107,7 +107,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 358,
+      "line": 357,
       "kind": "division_operator",
       "declaration": "OuroborosChallenge.HasNaturalDensity",
       "snippet": "Filter.Tendsto (fun N : ℕ => (countUpTo S N : ℝ) / (N : ℝ)) Filter.atTop (nhds d)",
@@ -294,7 +294,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 360,
+      "line": 359,
       "kind": "nat_truncating_sub",
       "declaration": "OuroborosChallenge.SurvRes",
       "snippet": "def SurvRes (b k : ℕ) : Finset (Fin (b * 2 ^ (k - 1))) :=",
@@ -366,7 +366,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 342,
+      "line": 341,
       "kind": "division_operator",
       "declaration": "OuroborosChallenge.T_b",
       "snippet": "if n % 2 = 0 then n / 2 else ((n % b) * n + 1) / 2",
@@ -395,7 +395,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 326,
+      "line": 325,
       "kind": "division_operator",
       "declaration": "OuroborosChallenge.TypeId",
       "snippet": "abbrev TypeId (Q : ℕ) := Σ i : Fin 5, Fin (Q / digitVal i)",
@@ -424,7 +424,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 421,
+      "line": 420,
       "kind": "division_operator",
       "declaration": "OuroborosChallenge.baseDigit",
       "snippet": "def baseDigit (b j n : ℕ) : ℕ := (n / b ^ j) % b",
@@ -453,7 +453,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 406,
+      "line": 405,
       "kind": "junk_value_api",
       "declaration": "OuroborosChallenge.boxCoverNum",
       "api": "sInf",
@@ -469,7 +469,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 433,
+      "line": 432,
       "kind": "junk_value_api",
       "declaration": "OuroborosChallenge.boxCoverNumber",
       "api": "sInf",
@@ -485,7 +485,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 333,
+      "line": 332,
       "kind": "division_operator",
       "declaration": "OuroborosChallenge.childType",
       "snippet": "let r' := ((2 ^ (mv.2.val + 1) * R.val + Q - 1) % Q) / d",
@@ -514,7 +514,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 333,
+      "line": 332,
       "kind": "nat_truncating_sub",
       "declaration": "OuroborosChallenge.childType",
       "snippet": "let r' := ((2 ^ (mv.2.val + 1) * R.val + Q - 1) % Q) / d",
@@ -528,7 +528,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 231,
+      "line": 234,
       "kind": "division_operator",
       "declaration": "OuroborosChallenge.cor_basin_separation_tendsto_zero_unconditional",
       "snippet": "(N1 X : ℝ) / (N5 X : ℝ) ≤ ε ∧ (N1All X : ℝ) / (N5All X : ℝ) ≤ ε",
@@ -543,7 +543,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 226,
+      "line": 229,
       "kind": "division_operator",
       "declaration": "OuroborosChallenge.cor_basin_separation_unconditional",
       "snippet": "(N1 X : ℝ) / (N5 X : ℝ) ≤",
@@ -558,7 +558,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 244,
+      "line": 247,
       "kind": "division_operator",
       "declaration": "OuroborosChallenge.cor_drift_growth",
       "snippet": "(fun x => (1 / 2 : ℝ) * Real.log ((b : ℝ) + 2) - (7 / 2 : ℝ) * Real.log 2 ≤ x)",
@@ -573,7 +573,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 244,
+      "line": 247,
       "kind": "junk_value_api",
       "declaration": "OuroborosChallenge.cor_drift_growth",
       "api": "Real.log",
@@ -602,7 +602,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 244,
+      "line": 247,
       "kind": "nat_truncating_sub",
       "declaration": "OuroborosChallenge.cor_drift_growth",
       "snippet": "(fun x => (1 / 2 : ℝ) * Real.log ((b : ℝ) + 2) - (7 / 2 : ℝ) * Real.log 2 ≤ x)",
@@ -613,7 +613,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 528,
+      "line": 527,
       "kind": "division_operator",
       "declaration": "OuroborosChallenge.cor_suffix_dimension",
       "snippet": "(154368901 / 10 ^ 8 : ℝ) < lam ∧ lam < (1543689014 / 10 ^ 9 : ℝ) ∧",
@@ -628,7 +628,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 531,
+      "line": 530,
       "kind": "junk_value_api",
       "declaration": "OuroborosChallenge.cor_suffix_dimension",
       "api": "Real.log",
@@ -671,8 +671,22 @@
       ]
     },
     {
+      "file": "Challenge",
+      "line": null,
+      "kind": "modulo_operator",
+      "declaration": "OuroborosChallenge.cycle_m_le_8_classification",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
       "file": "Challenge.lean",
-      "line": 565,
+      "line": 564,
       "kind": "division_operator",
       "declaration": "OuroborosChallenge.cylStep",
       "snippet": "⟨(C.x * ((b + 1) / 2)) % b, (C.c / 2) % 2 ^ (C.j - 1), C.j - 1⟩",
@@ -701,7 +715,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 565,
+      "line": 564,
       "kind": "nat_truncating_sub",
       "declaration": "OuroborosChallenge.cylStep",
       "snippet": "⟨(C.x * ((b + 1) / 2)) % b, (C.c / 2) % 2 ^ (C.j - 1), C.j - 1⟩",
@@ -867,7 +881,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 403,
+      "line": 402,
       "kind": "division_operator",
       "declaration": "OuroborosChallenge.itin",
       "snippet": "decide ((T^[j] (30 * x.appr (j + 1) + r) / 30) % 2 = 1)",
@@ -910,7 +924,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 452,
+      "line": 451,
       "kind": "division_operator",
       "declaration": "OuroborosChallenge.lem_weighted_tree3",
       "snippet": "R.val % (Q / digitVal t.1) = t.2.val →",
@@ -940,7 +954,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 437,
+      "line": 436,
       "kind": "division_operator",
       "declaration": "OuroborosChallenge.lowerBoxDim",
       "snippet": "Filter.liminf (fun δ : ℝ => Real.log (boxCoverNumber E δ : ℝ) / Real.log (1 / δ))",
@@ -955,7 +969,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 437,
+      "line": 436,
       "kind": "junk_value_api",
       "declaration": "OuroborosChallenge.lowerBoxDim",
       "api": "Real.log",
@@ -1042,7 +1056,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 632,
+      "line": 631,
       "kind": "division_operator",
       "declaration": "OuroborosChallenge.oddRunMass",
       "snippet": "(∑ x ∈ Finset.Ico 1 b, oddRunStateMass b x) / (b : ℝ)",
@@ -1057,7 +1071,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 621,
+      "line": 620,
       "kind": "division_operator",
       "declaration": "OuroborosChallenge.oddRunProb",
       "snippet": "(1 / 2 : ℝ) * oddRunProb b m ((x * ((b + 1) / 2)) % b) +",
@@ -1081,7 +1095,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 609,
+      "line": 608,
       "kind": "junk_value_api",
       "declaration": "OuroborosChallenge.oddStretchOutcome",
       "api": "Classical.choose",
@@ -1096,7 +1110,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 629,
+      "line": 628,
       "kind": "division_operator",
       "declaration": "OuroborosChallenge.oddTrapMass",
       "snippet": "(1 + ∑ x ∈ Finset.Ico 1 b, oddTrapStateMass b x) / (b : ℝ)",
@@ -1111,7 +1125,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 615,
+      "line": 614,
       "kind": "division_operator",
       "declaration": "OuroborosChallenge.oddTrapProb",
       "snippet": "(1 / 2 : ℝ) * oddTrapProb b m ((x * ((b + 1) / 2)) % b) +",
@@ -1148,7 +1162,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 364,
+      "line": 363,
       "kind": "division_operator",
       "declaration": "OuroborosChallenge.p_k",
       "snippet": "((SurvRes b k).card : ℝ) / ((b * 2 ^ (k - 1) : ℕ) : ℝ)",
@@ -1163,7 +1177,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 364,
+      "line": 363,
       "kind": "nat_truncating_sub",
       "declaration": "OuroborosChallenge.p_k",
       "snippet": "((SurvRes b k).card : ℝ) / ((b * 2 ^ (k - 1) : ℕ) : ℝ)",
@@ -1191,7 +1205,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 392,
+      "line": 391,
       "kind": "nat_truncating_sub",
       "declaration": "OuroborosChallenge.prependBits",
       "snippet": "fun j => if h : j < p.length then p[j] else x (j - p.length)",
@@ -1205,7 +1219,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 237,
+      "line": 240,
       "kind": "division_operator",
       "declaration": "OuroborosChallenge.prop_near_zero_band",
       "snippet": "(HasStationaryDriftIn b (fun x => -(1 / 4 : ℝ) ≤ x ∧ x ≤ 1 / 4) ↔",
@@ -1277,7 +1291,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 424,
+      "line": 423,
       "kind": "division_operator",
       "declaration": "OuroborosChallenge.revExp",
       "snippet": "∑' j : ℕ, (baseDigit b j n : ℝ) / (b : ℝ) ^ (j + 1)",
@@ -1292,7 +1306,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 424,
+      "line": 423,
       "kind": "junk_value_api",
       "declaration": "OuroborosChallenge.revExp",
       "api": "∑'",
@@ -1308,7 +1322,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 415,
+      "line": 414,
       "kind": "nat_truncating_sub",
       "declaration": "OuroborosChallenge.suffixH",
       "snippet": "def suffixH (m : ℕ) : ℕ := m.factorization 2 - 1",
@@ -1322,7 +1336,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 220,
+      "line": 223,
       "kind": "division_operator",
       "declaration": "OuroborosChallenge.thm_basin1_density_zero",
       "snippet": "∃ X₀ : ℕ, ∀ X : ℕ, X₀ ≤ X → (N1All X : ℝ) / (X : ℝ) ≤ ε",
@@ -1337,7 +1351,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 214,
+      "line": 217,
       "kind": "division_operator",
       "declaration": "OuroborosChallenge.thm_basin1_lower",
       "snippet": "c * (X : ℝ) ^ (Real.logb 2 (1 / a₁)) ≤ (N1 X : ℝ)",
@@ -1352,7 +1366,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 214,
+      "line": 217,
       "kind": "junk_value_api",
       "declaration": "OuroborosChallenge.thm_basin1_lower",
       "api": "Real.logb",
@@ -1367,7 +1381,22 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 217,
+      "line": 731,
+      "kind": "junk_value_api",
+      "declaration": "OuroborosChallenge.thm_basin1_lower_explicit",
+      "api": "Real.logb",
+      "snippet": "let γ := -Real.logb 2 a₁",
+      "details": [
+        "Real.logb"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 220,
       "kind": "division_operator",
       "declaration": "OuroborosChallenge.thm_basin1_upper_explicit",
       "snippet": "(N1 X : ℝ) ≤ (244 / 100 : ℝ) * (X : ℝ) ^ ((626383 : ℝ) / 1000000)",
@@ -1382,7 +1411,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 463,
+      "line": 462,
       "kind": "division_operator",
       "declaration": "OuroborosChallenge.thm_basin5_sharp",
       "snippet": "((98959 : ℝ) / ((2269527 : ℝ) * (3 : ℝ) ^ ((13 : ℝ) / 20))) * (X : ℝ) ^ ((13 : ℝ) / 20) ≤",
@@ -1397,7 +1426,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 467,
+      "line": 466,
       "kind": "division_operator",
       "declaration": "OuroborosChallenge.thm_basin5_sharp_gt",
       "snippet": "(2134 / 100000 : ℝ) * (X : ℝ) ^ ((13 : ℝ) / 20) < (N5 X : ℝ)",
@@ -1412,7 +1441,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 223,
+      "line": 226,
       "kind": "division_operator",
       "declaration": "OuroborosChallenge.thm_basin5_tight",
       "snippet": "(605 / 1000000 : ℝ) * (X : ℝ) ^ ((65 : ℝ) / 100) ≤ (N5 X : ℝ)",
@@ -1427,7 +1456,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 642,
+      "line": 641,
       "kind": "division_operator",
       "declaration": "OuroborosChallenge.thm_basin_sharp",
       "snippet": "(806 / 10000 : ℝ) * (X / 31) ^ ((399 : ℝ) / 800) ≤ (N1 ⌊X⌋₊ : ℝ) ∧",
@@ -1442,7 +1471,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 646,
+      "line": 645,
       "kind": "junk_value_api",
       "declaration": "OuroborosChallenge.thm_basin_sharp",
       "api": "Real.logb",
@@ -1458,7 +1487,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 485,
+      "line": 484,
       "kind": "division_operator",
       "declaration": "OuroborosChallenge.thm_cantor",
       "snippet": "((464958 / 1000000 : ℝ) < γ ∧ γ < (464959 / 1000000 : ℝ)) ∧",
@@ -1475,7 +1504,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 483,
+      "line": 482,
       "kind": "junk_value_api",
       "declaration": "OuroborosChallenge.thm_cantor",
       "api": "Real.logb",
@@ -1484,6 +1513,36 @@
         "Real.logb",
         "sInf",
         "InfSet.sInf"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 711,
+      "kind": "division_operator",
+      "declaration": "OuroborosChallenge.thm_cantor_upper_prefactor",
+      "snippet": "(N1 ⌊X⌋₊ : ℝ) < ((1 + a) / ((1 - a) * (15 : ℝ) ^ β)) * X ^ β ∧",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 709,
+      "kind": "junk_value_api",
+      "declaration": "OuroborosChallenge.thm_cantor_upper_prefactor",
+      "api": "Real.logb",
+      "snippet": "let β := -Real.logb 2 a",
+      "details": [
+        "Real.logb"
       ],
       "sources": [
         "static",
@@ -1520,7 +1579,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 266,
+      "line": 269,
       "kind": "division_operator",
       "declaration": "OuroborosChallenge.thm_odd_densities_rootless",
       "snippet": "Filter.Tendsto (countFrac (ZSet b)) Filter.atTop (nhds (1 / (b : ℝ)))",
@@ -1549,7 +1608,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 663,
+      "line": 662,
       "kind": "division_operator",
       "declaration": "OuroborosChallenge.thm_odd_survey",
       "snippet": "(1 : ℝ) / (b : ℝ) ≤ oddTrapMass b ∧",
@@ -1578,7 +1637,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 666,
+      "line": 665,
       "kind": "nat_truncating_sub",
       "declaration": "OuroborosChallenge.thm_odd_survey",
       "snippet": "(∀ ε > 0, ∀ᶠ N in Filter.atTop, oddTrapMass b - ε ≤ countFrac (ZSet b) N) ∧",
@@ -1589,7 +1648,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 697,
+      "line": 696,
       "kind": "division_operator",
       "declaration": "OuroborosChallenge.thm_odd_table_examples",
       "snippet": "(oddTrapMass 3 = 1 / 3 ∧ oddRunMass 3 = 2 / 3) ∧",
@@ -1646,7 +1705,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 201,
+      "line": 204,
       "kind": "division_operator",
       "declaration": "OuroborosChallenge.thm_terras_bound",
       "snippet": "(countUpTo (E_k k) N : ℝ) / (N : ℝ) ≤",
@@ -1661,7 +1720,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 206,
+      "line": 209,
       "kind": "division_operator",
       "declaration": "OuroborosChallenge.thm_terras_density_one",
       "snippet": "(countUpTo NoDescent N : ℝ) / (N : ℝ) ≤ ε",
@@ -1676,7 +1735,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 441,
+      "line": 440,
       "kind": "division_operator",
       "declaration": "OuroborosChallenge.upperBoxDim",
       "snippet": "Filter.limsup (fun δ : ℝ => Real.log (boxCoverNumber E δ : ℝ) / Real.log (1 / δ))",
@@ -1691,7 +1750,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 441,
+      "line": 440,
       "kind": "junk_value_api",
       "declaration": "OuroborosChallenge.upperBoxDim",
       "api": "Real.log",
@@ -1711,38 +1770,25 @@
     "schema_version": 2,
     "strict": true,
     "kernel_bound": true,
-    "total_claims": 40,
-    "exact_lean_claims": 38,
-    "lean_coverage_pct": 95.0,
+    "total_claims": 41,
+    "exact_lean_claims": 41,
+    "lean_coverage_pct": 100.0,
     "counts_by_fidelity": {
-      "exact": 38,
-      "weaker": 2,
+      "exact": 41,
+      "weaker": 0,
       "different": 0,
       "unformalized": 0
     },
     "errors": [],
-    "unformalized_claims": [
-      {
-        "claim_id": "claim-08-thm-basin1-lower",
-        "fidelity": "weaker",
-        "outside_lean_class": null,
-        "outside_lean_barrier": "Existential constant c > 0 replaces the explicit constant a_1^9 ≈ 0.05499 of Theorem 18 part 3; the explicit-constant version is the job of thm_cantor (clause 3), not of this theorem."
-      },
-      {
-        "claim_id": "claim-22-lem-halving-budget",
-        "fidelity": "weaker",
-        "outside_lean_class": null,
-        "outside_lean_barrier": "The sharp transition term +4·t_{51} (digit-5 → digit-1 transitions) is absent: no t_{51} counter exists in the Challenge, so the Lean statement is the unsharpened budget K ≥ n1 + 2n3 + 4n7 + 3n9. The consequence 2n1+3a+e+7c ≤ 2K is fully proved."
-      }
-    ],
     "nonvacuity_counts": {
-      "witnessed": 37,
+      "witnessed": 29,
       "conditional-on-open-problem": 1,
-      "unbound": 0
+      "unbound": 0,
+      "inapplicable": 11
     },
     "conditional_claims": [
       {
-        "claim_id": "claim-23-thm-cycle-tail-64000",
+        "claim_id": "thm-cycle-tail-64000",
         "lean_theorem": "OuroborosChallenge.thm_cycle_tail_64000",
         "conditional_witness": "OuroborosSanity.thm_cycle_tail_64000_cond",
         "open_problem": "OuroborosChallenge.NoCycleAbove10Pow15",
@@ -1757,12 +1803,12 @@
   "target": "Ouroboros",
   "spec_file": "Challenge.lean",
   "sanity_file": "Ouroboros/Sanity.lean",
-  "source_files": 127,
-  "sources_sha256": "4e9124334768655f30964ae76dd11decb2a1f09e20901d7428dbc1f70597d23a",
+  "source_files": 128,
+  "sources_sha256": "0a56f56ccad6d5ba52775e315b72ee8c9194abb9148173686db3df74bbdb7e5a",
   "per_file_sha256": {
-    "Ouroboros.lean": "521bab4438c9f7466b2730fd5dd83abc693a4102121b115e7a3b181bbb71aa8f",
-    "Ouroboros/BaseFamily.lean": "1bad03e06f68713155be516fc2d916d6e0ac96fc007a80f1cf7e27294904700d",
-    "Ouroboros/BasinFive.lean": "cf4721a21d959c1356ca714d180ad3bd64b37e077957cc860fca0eb6f05e99e7",
+    "Ouroboros.lean": "d6ba2e7230138ff0f23e2a724795605858a3f55e58c4fdfc4cb56d114c192f87",
+    "Ouroboros/BaseFamily.lean": "b7eedcc006e4443ed63adfcfd7b07aa8b52dd2d9c709174d87c692a972828bb0",
+    "Ouroboros/BasinFive.lean": "8d64f4983e14453fcb6faa11c64b75e5878509a93aab2a5de07d197aef069ba9",
     "Ouroboros/BasinFiveCert.lean": "8b38d1cb386a4ac0ab00530745cdc162766dc8c143dc0e81c712260938659727",
     "Ouroboros/BasinFiveCert00.lean": "620ceb734fd74a0b0d0f20d3d37c0fc6502906490eebbb095530926c3f86ffbe",
     "Ouroboros/BasinFiveCert01.lean": "d94fd77c2db263f1f8ecf4a416640fe97d4a59a2b41bcee6ef394fa2ff9fd6d8",
@@ -1779,8 +1825,8 @@
     "Ouroboros/BasinFiveCert12.lean": "a6e3af14724b5154c1e3322da64c339d34521d1c7f161a04ce85dfb4b459bf56",
     "Ouroboros/BasinFiveCert13.lean": "d31f3fc61962d782f30f3b3c3053b4237cc423941f15699563d8f812b3a5ed90",
     "Ouroboros/BasinFiveCertData.lean": "ef8acf9351001e6bedaac693a3b34fbbf1cc384225707741c6b671b77f549098",
-    "Ouroboros/BasinFiveUncond.lean": "23ad70c99fc6873f56b31359d2543eef4d6d201fb19e0fd2f728c0b341d6ed34",
-    "Ouroboros/BasinOne.lean": "a06bf864bf736ccf44e1dce9705f89c5c8a7e8c69cfabb451eff6fc97abe7f70",
+    "Ouroboros/BasinFiveUncond.lean": "4bcb6d238c54ee3d6385939d083c9d78eb819e5e05b522976b3346084800a1e9",
+    "Ouroboros/BasinOne.lean": "fa6e76b31a95112cd882c3bbd1e25cb16734017dfac518f67657047b08b6afe6",
     "Ouroboros/BasinOneLowerCert.lean": "d9bfdf1db0c4f08edb714ebf570dd2618e436f5a4c4a4cd883fa2da92ec79da4",
     "Ouroboros/BasinOneLowerCertA00.lean": "0e36c15cbcb415e49d18b7ba58aaf1522b0bcb3c9600cd066839cd619aa39480",
     "Ouroboros/BasinOneLowerCertA01.lean": "22f27c391666967a625ecd4002fe231fb54e9e37d10d6aca023b26bc1251c8ef",
@@ -1812,7 +1858,7 @@
     "Ouroboros/BasinOneLowerCertC10.lean": "df0e541ed3ed3c3ca2cc66f082fdb03de83dc035476dd04d9d7df42316651b95",
     "Ouroboros/BasinOneLowerCertData.lean": "96d2f0e3f0656c37edeb22ec38a453b07d403290a5934477116eeec6ca42a326",
     "Ouroboros/BasinOneMoves.lean": "8db701d398289411dedd32eb746afcae9be0366c9881cdd94e46a9632df5968f",
-    "Ouroboros/BasinOneSharp.lean": "7bb3bfcf1b5f4772ec5e469ea1d051d4a4d8e7ef6a0eb5f132c17c6a0bb33cd9",
+    "Ouroboros/BasinOneSharp.lean": "9854bbe399b6f535ca81ebf0f91873f6d5109ed5d6b84c10b1e11968e144834e",
     "Ouroboros/BasinOneUpperCert.lean": "0d18731b638ab2e956cb4834d06b969acb6f8c9ac57002a81bb107cfb639671c",
     "Ouroboros/BasinOneUpperCert00.lean": "f76a7aa98724c4532b4e3225f2057fe96b397cae1d4481909cfb153e3c89aaec",
     "Ouroboros/BasinOneUpperCert01.lean": "cc52fed8ab81b6146e5b638d87f88c8312296a685ca8cb69c0692410f13803cf",
@@ -1837,17 +1883,18 @@
     "Ouroboros/BasinOneUpperCert20.lean": "731dfb351b246db5cbf51ba7a11b5f1f6eef1c41eb118812a6d2a4a58064c893",
     "Ouroboros/BasinOneUpperCertData.lean": "11e52f0a2c7c706a18cd3b9806c889580df43b0fa8d8761cd0b54b799591f9ce",
     "Ouroboros/BasinOneUpperSharp.lean": "80abd04ff6f57a1ee2b5cba0bc7b717365ff801a28c154767db02bb0fcae5a2b",
-    "Ouroboros/BasinSharpAll.lean": "f372c40883a025ca381ef6b544b36b6fcf71e2787421eb3d49d9e8c309e338fd",
-    "Ouroboros/CantorClosure.lean": "f9b4ad14757aac41633e5afd98a26e20882a8813789d83c6b851b26ec589e8fc",
+    "Ouroboros/BasinSharpAll.lean": "31d7bae1ea415f8444b43f7dff5a91a0124eb22df4008ac84e89a8b000ccc91d",
+    "Ouroboros/CantorClosure.lean": "969cb413b93043ad874d3ef45c9d0bfa94fc6c8c7e89d18240e2613b4dbfa740",
     "Ouroboros/CycleBounds.lean": "bdf599eda4ebd8d0c5808dd47271affc12f3828c70f6e36500e0f3e2f347c61d",
+    "Ouroboros/CycleShortM8.lean": "d49296c38d87049f702d122d0530f615e83c4aa7f104998eb04bf7c09ce2c6f7",
     "Ouroboros/Defs.lean": "61c4c4d101045d1ffac45c960d3566aedfaa2f5095654664193ff5770999a5b7",
-    "Ouroboros/DensityDescent.lean": "ef1846c37cd34d8e25e6c408ade8fe9ffd986ca565ac358adbc2ff704b44e1dd",
+    "Ouroboros/DensityDescent.lean": "3d765fa49e6b0d94ae802056efa004399ce39a1684d04deabfdee8de18d9919a",
     "Ouroboros/EvenBases.lean": "0d1b9669275b181d291b07e39d1e5c26d6ade68fff347cd01b8588a9169388c6",
     "Ouroboros/EvenBasesCert.lean": "bc0b95b5ee54a5e68e63b083b47b60071def5d3177de8c6a4549981ff66f184a",
     "Ouroboros/EvenCoding.lean": "454f73581dca0eedcc360270da167c868be5f1bd932885c2880aa2030cde9e2a",
-    "Ouroboros/EvenStopping.lean": "2c2310a63e0403cab33ebebe8dd1c1f843729ac4d1a4c5388c9c5a25beb7f852",
+    "Ouroboros/EvenStopping.lean": "430d2989d95644f613e4ee0caf5d5e0c1209749d2909febec3cdefaa44cc03b8",
     "Ouroboros/OddBases.lean": "33a5fe9d2688f7c9ac0fbe68f48b15de95cf89f2e337da021ae46d098e2f1991",
-    "Ouroboros/OddSurvey.lean": "513e538a0c007aca606181cb183844f6d9264e1811b70413597aa72866935f25",
+    "Ouroboros/OddSurvey.lean": "5d7d3b353dc745f5dfb787412f49c53ae029758f72dbccd1063ebe2c7c29ca39",
     "Ouroboros/OddSurveyCert.lean": "470731ce22da3392c0d170d9fb3ccf9891682fe6e0c382637381140c3bf6c46e",
     "Ouroboros/OddSurveyCert00.lean": "eca8f912d9010c4ea951d54996871603f058c0c0073513dbb99262326fd6690a",
     "Ouroboros/OddSurveyCert01.lean": "5222d6ea47ddd661ef86638115dd426e8b8786948df132fa48a6204bb9a1d3c5",
@@ -1882,17 +1929,17 @@
     "Ouroboros/OddSurveyCert30.lean": "5641a1b076d237842ae745a946ada72dd17cc0c853c03af5c65c912968d2167e",
     "Ouroboros/OddSurveyCert31.lean": "bf4d82599b47d0f7f9cb73e9a2d741b0779521378556f1f519a0a8ed1feb0d19",
     "Ouroboros/OddSurveyCertData.lean": "50914c8e757d5c5e93e56a3569ddfbeadd04eea0241a1016f3fbd90db71d1584",
-    "Ouroboros/Sanity.lean": "2b07ed75e5500a7aa534542a7bf60a6c4222ae74e26e10d2f53d9b6b4e871575",
-    "Ouroboros/SuffixClass.lean": "512ee9b3d4eab83d1df6fa2668cb156126b130d777c5b20409bbff25463685a2",
-    "Ouroboros/SuffixDimension.lean": "4283f844c30535f5ef1eda4eaf3c2de90368e1d26d4490ead5e1d9e1c19d2511",
-    "Ouroboros/Verify.lean": "edd4a1b1776226e0801a2c7090abd9361091d371ec071c02b2bf672d49a08231",
-    "Ouroboros/WeightedCharging.lean": "b7a52b495b32bf6e5c488ee0f844652ca22b04fc44d40991d2c7fa607a510833"
+    "Ouroboros/Sanity.lean": "4363a923a4c2a95fcaf926a64f4944b3564a1f7de717cc37f4dd23398299f9f1",
+    "Ouroboros/SuffixClass.lean": "5ec958dc044f058e6bb312cae99d55ee6896d72c54092e0fe7d64eac1e64848e",
+    "Ouroboros/SuffixDimension.lean": "3e9b7f6d4096e1f89fc76c84e04d85ce57dcc9ef03de8eaae6e6df871ece9c5f",
+    "Ouroboros/Verify.lean": "d855e5372c39828cbcca92b893ce2105153933fb9b69681642525d800300bbb3",
+    "Ouroboros/WeightedCharging.lean": "94a4d1433de0e67ad0a4675785f5501ac5721678428b5bfe0f4b2cc647cdcbfe"
   },
   "inputs_sha256": {
-    "Ouroboros/Verify.lean": "edd4a1b1776226e0801a2c7090abd9361091d371ec071c02b2bf672d49a08231",
-    "Ouroboros.lean": "521bab4438c9f7466b2730fd5dd83abc693a4102121b115e7a3b181bbb71aa8f",
-    "Ouroboros/BaseFamily.lean": "1bad03e06f68713155be516fc2d916d6e0ac96fc007a80f1cf7e27294904700d",
-    "Ouroboros/BasinFive.lean": "cf4721a21d959c1356ca714d180ad3bd64b37e077957cc860fca0eb6f05e99e7",
+    "Ouroboros/Verify.lean": "d855e5372c39828cbcca92b893ce2105153933fb9b69681642525d800300bbb3",
+    "Ouroboros.lean": "d6ba2e7230138ff0f23e2a724795605858a3f55e58c4fdfc4cb56d114c192f87",
+    "Ouroboros/BaseFamily.lean": "b7eedcc006e4443ed63adfcfd7b07aa8b52dd2d9c709174d87c692a972828bb0",
+    "Ouroboros/BasinFive.lean": "8d64f4983e14453fcb6faa11c64b75e5878509a93aab2a5de07d197aef069ba9",
     "Ouroboros/BasinFiveCert.lean": "8b38d1cb386a4ac0ab00530745cdc162766dc8c143dc0e81c712260938659727",
     "Ouroboros/BasinFiveCert00.lean": "620ceb734fd74a0b0d0f20d3d37c0fc6502906490eebbb095530926c3f86ffbe",
     "Ouroboros/BasinFiveCert01.lean": "d94fd77c2db263f1f8ecf4a416640fe97d4a59a2b41bcee6ef394fa2ff9fd6d8",
@@ -1909,8 +1956,8 @@
     "Ouroboros/BasinFiveCert12.lean": "a6e3af14724b5154c1e3322da64c339d34521d1c7f161a04ce85dfb4b459bf56",
     "Ouroboros/BasinFiveCert13.lean": "d31f3fc61962d782f30f3b3c3053b4237cc423941f15699563d8f812b3a5ed90",
     "Ouroboros/BasinFiveCertData.lean": "ef8acf9351001e6bedaac693a3b34fbbf1cc384225707741c6b671b77f549098",
-    "Ouroboros/BasinFiveUncond.lean": "23ad70c99fc6873f56b31359d2543eef4d6d201fb19e0fd2f728c0b341d6ed34",
-    "Ouroboros/BasinOne.lean": "a06bf864bf736ccf44e1dce9705f89c5c8a7e8c69cfabb451eff6fc97abe7f70",
+    "Ouroboros/BasinFiveUncond.lean": "4bcb6d238c54ee3d6385939d083c9d78eb819e5e05b522976b3346084800a1e9",
+    "Ouroboros/BasinOne.lean": "fa6e76b31a95112cd882c3bbd1e25cb16734017dfac518f67657047b08b6afe6",
     "Ouroboros/BasinOneLowerCert.lean": "d9bfdf1db0c4f08edb714ebf570dd2618e436f5a4c4a4cd883fa2da92ec79da4",
     "Ouroboros/BasinOneLowerCertA00.lean": "0e36c15cbcb415e49d18b7ba58aaf1522b0bcb3c9600cd066839cd619aa39480",
     "Ouroboros/BasinOneLowerCertA01.lean": "22f27c391666967a625ecd4002fe231fb54e9e37d10d6aca023b26bc1251c8ef",
@@ -1942,7 +1989,7 @@
     "Ouroboros/BasinOneLowerCertC10.lean": "df0e541ed3ed3c3ca2cc66f082fdb03de83dc035476dd04d9d7df42316651b95",
     "Ouroboros/BasinOneLowerCertData.lean": "96d2f0e3f0656c37edeb22ec38a453b07d403290a5934477116eeec6ca42a326",
     "Ouroboros/BasinOneMoves.lean": "8db701d398289411dedd32eb746afcae9be0366c9881cdd94e46a9632df5968f",
-    "Ouroboros/BasinOneSharp.lean": "7bb3bfcf1b5f4772ec5e469ea1d051d4a4d8e7ef6a0eb5f132c17c6a0bb33cd9",
+    "Ouroboros/BasinOneSharp.lean": "9854bbe399b6f535ca81ebf0f91873f6d5109ed5d6b84c10b1e11968e144834e",
     "Ouroboros/BasinOneUpperCert.lean": "0d18731b638ab2e956cb4834d06b969acb6f8c9ac57002a81bb107cfb639671c",
     "Ouroboros/BasinOneUpperCert00.lean": "f76a7aa98724c4532b4e3225f2057fe96b397cae1d4481909cfb153e3c89aaec",
     "Ouroboros/BasinOneUpperCert01.lean": "cc52fed8ab81b6146e5b638d87f88c8312296a685ca8cb69c0692410f13803cf",
@@ -1967,17 +2014,18 @@
     "Ouroboros/BasinOneUpperCert20.lean": "731dfb351b246db5cbf51ba7a11b5f1f6eef1c41eb118812a6d2a4a58064c893",
     "Ouroboros/BasinOneUpperCertData.lean": "11e52f0a2c7c706a18cd3b9806c889580df43b0fa8d8761cd0b54b799591f9ce",
     "Ouroboros/BasinOneUpperSharp.lean": "80abd04ff6f57a1ee2b5cba0bc7b717365ff801a28c154767db02bb0fcae5a2b",
-    "Ouroboros/BasinSharpAll.lean": "f372c40883a025ca381ef6b544b36b6fcf71e2787421eb3d49d9e8c309e338fd",
-    "Ouroboros/CantorClosure.lean": "f9b4ad14757aac41633e5afd98a26e20882a8813789d83c6b851b26ec589e8fc",
+    "Ouroboros/BasinSharpAll.lean": "31d7bae1ea415f8444b43f7dff5a91a0124eb22df4008ac84e89a8b000ccc91d",
+    "Ouroboros/CantorClosure.lean": "969cb413b93043ad874d3ef45c9d0bfa94fc6c8c7e89d18240e2613b4dbfa740",
     "Ouroboros/CycleBounds.lean": "bdf599eda4ebd8d0c5808dd47271affc12f3828c70f6e36500e0f3e2f347c61d",
+    "Ouroboros/CycleShortM8.lean": "d49296c38d87049f702d122d0530f615e83c4aa7f104998eb04bf7c09ce2c6f7",
     "Ouroboros/Defs.lean": "61c4c4d101045d1ffac45c960d3566aedfaa2f5095654664193ff5770999a5b7",
-    "Ouroboros/DensityDescent.lean": "ef1846c37cd34d8e25e6c408ade8fe9ffd986ca565ac358adbc2ff704b44e1dd",
+    "Ouroboros/DensityDescent.lean": "3d765fa49e6b0d94ae802056efa004399ce39a1684d04deabfdee8de18d9919a",
     "Ouroboros/EvenBases.lean": "0d1b9669275b181d291b07e39d1e5c26d6ade68fff347cd01b8588a9169388c6",
     "Ouroboros/EvenBasesCert.lean": "bc0b95b5ee54a5e68e63b083b47b60071def5d3177de8c6a4549981ff66f184a",
     "Ouroboros/EvenCoding.lean": "454f73581dca0eedcc360270da167c868be5f1bd932885c2880aa2030cde9e2a",
-    "Ouroboros/EvenStopping.lean": "2c2310a63e0403cab33ebebe8dd1c1f843729ac4d1a4c5388c9c5a25beb7f852",
+    "Ouroboros/EvenStopping.lean": "430d2989d95644f613e4ee0caf5d5e0c1209749d2909febec3cdefaa44cc03b8",
     "Ouroboros/OddBases.lean": "33a5fe9d2688f7c9ac0fbe68f48b15de95cf89f2e337da021ae46d098e2f1991",
-    "Ouroboros/OddSurvey.lean": "513e538a0c007aca606181cb183844f6d9264e1811b70413597aa72866935f25",
+    "Ouroboros/OddSurvey.lean": "5d7d3b353dc745f5dfb787412f49c53ae029758f72dbccd1063ebe2c7c29ca39",
     "Ouroboros/OddSurveyCert.lean": "470731ce22da3392c0d170d9fb3ccf9891682fe6e0c382637381140c3bf6c46e",
     "Ouroboros/OddSurveyCert00.lean": "eca8f912d9010c4ea951d54996871603f058c0c0073513dbb99262326fd6690a",
     "Ouroboros/OddSurveyCert01.lean": "5222d6ea47ddd661ef86638115dd426e8b8786948df132fa48a6204bb9a1d3c5",
@@ -2012,16 +2060,16 @@
     "Ouroboros/OddSurveyCert30.lean": "5641a1b076d237842ae745a946ada72dd17cc0c853c03af5c65c912968d2167e",
     "Ouroboros/OddSurveyCert31.lean": "bf4d82599b47d0f7f9cb73e9a2d741b0779521378556f1f519a0a8ed1feb0d19",
     "Ouroboros/OddSurveyCertData.lean": "50914c8e757d5c5e93e56a3569ddfbeadd04eea0241a1016f3fbd90db71d1584",
-    "Ouroboros/SuffixClass.lean": "512ee9b3d4eab83d1df6fa2668cb156126b130d777c5b20409bbff25463685a2",
-    "Ouroboros/SuffixDimension.lean": "4283f844c30535f5ef1eda4eaf3c2de90368e1d26d4490ead5e1d9e1c19d2511",
-    "Ouroboros/WeightedCharging.lean": "b7a52b495b32bf6e5c488ee0f844652ca22b04fc44d40991d2c7fa607a510833",
+    "Ouroboros/SuffixClass.lean": "5ec958dc044f058e6bb312cae99d55ee6896d72c54092e0fe7d64eac1e64848e",
+    "Ouroboros/SuffixDimension.lean": "3e9b7f6d4096e1f89fc76c84e04d85ce57dcc9ef03de8eaae6e6df871ece9c5f",
+    "Ouroboros/WeightedCharging.lean": "94a4d1433de0e67ad0a4675785f5501ac5721678428b5bfe0f4b2cc647cdcbfe",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
     "lake-manifest.json": "732db2b18a46020075259014e29c5785ecfc021722f3279745b6ad95eb14a670"
   },
   "per_file_code_signatures": {
     "Ouroboros.lean": {
-      "code_sha256": "1b50173d3fbab7e25e574fab061a8595c5953bd2abe085839e06521c874df114",
-      "code_lines": 30,
+      "code_sha256": "f07155568c6bda5cb6ea1c1fa7b2ad51d8a26cf1680103946490687be2fd8434",
+      "code_lines": 31,
       "doc_slots": [],
       "has_guard_msgs": false,
       "unclosed_comment": false,
@@ -3738,8 +3786,8 @@
       "unclosed_string": false
     },
     "Ouroboros/CantorClosure.lean": {
-      "code_sha256": "7d192a389bdf2155b4168a34000fa5add0c3802fdcbd1a8e33a847eeada695cd",
-      "code_lines": 3050,
+      "code_sha256": "6372bbbb9cb77e5a944bf0a6c85f2e61ee46e0aa954fdf08a105f516f82b33a1",
+      "code_lines": 3115,
       "doc_slots": [
         [
           11,
@@ -3799,20 +3847,20 @@
         [
           189,
           false,
+          "decl_doc"
+        ],
+        [
+          209,
+          false,
           "mod_doc"
         ],
         [
-          189,
+          209,
           false,
           "decl_doc"
         ],
         [
-          190,
-          false,
-          "decl_doc"
-        ],
-        [
-          224,
+          210,
           false,
           "decl_doc"
         ],
@@ -3822,232 +3870,227 @@
           "decl_doc"
         ],
         [
-          253,
+          264,
           false,
           "decl_doc"
         ],
         [
-          266,
+          273,
           false,
           "decl_doc"
         ],
         [
-          293,
+          286,
           false,
           "decl_doc"
         ],
         [
-          336,
+          313,
           false,
           "decl_doc"
         ],
         [
-          340,
+          356,
           false,
           "decl_doc"
         ],
         [
-          343,
+          360,
           false,
           "decl_doc"
         ],
         [
-          353,
+          363,
           false,
           "decl_doc"
         ],
         [
-          376,
+          373,
           false,
           "decl_doc"
         ],
         [
-          412,
+          396,
           false,
           "decl_doc"
         ],
         [
-          434,
+          432,
           false,
           "decl_doc"
         ],
         [
-          474,
+          454,
+          false,
+          "decl_doc"
+        ],
+        [
+          494,
           false,
           "mod_doc"
         ],
         [
-          474,
+          494,
           false,
           "decl_doc"
         ],
         [
-          475,
+          495,
           false,
           "decl_doc"
         ],
         [
-          476,
+          496,
           false,
           "decl_doc"
         ],
         [
-          477,
+          497,
           false,
           "decl_doc"
         ],
         [
-          528,
+          548,
           false,
           "decl_doc"
         ],
         [
-          683,
+          703,
           false,
           "mod_doc"
         ],
         [
-          690,
+          710,
           false,
           "decl_doc"
         ],
         [
-          751,
+          771,
           false,
           "decl_doc"
         ],
         [
-          776,
+          796,
           false,
           "decl_doc"
         ],
         [
-          779,
+          799,
           false,
           "decl_doc"
         ],
         [
-          833,
+          853,
           false,
           "mod_doc"
         ],
         [
-          833,
+          853,
           false,
           "decl_doc"
         ],
         [
-          834,
+          854,
           false,
           "decl_doc"
         ],
         [
-          835,
+          855,
           false,
           "decl_doc"
         ],
         [
-          836,
+          856,
           false,
           "decl_doc"
         ],
         [
-          837,
+          857,
           false,
           "decl_doc"
         ],
         [
-          838,
+          858,
           false,
           "decl_doc"
         ],
         [
-          960,
+          980,
           false,
           "decl_doc"
         ],
         [
-          1052,
+          1072,
           false,
           "decl_doc"
         ],
         [
-          1070,
+          1090,
           false,
           "decl_doc"
         ],
         [
-          1119,
+          1139,
           false,
           "decl_doc"
         ],
         [
-          1167,
+          1187,
           false,
           "decl_doc"
         ],
         [
-          1193,
+          1213,
           false,
           "mod_doc"
         ],
         [
-          1193,
+          1213,
           false,
           "decl_doc"
         ],
         [
-          1200,
+          1220,
           false,
           "decl_doc"
         ],
         [
-          1219,
+          1239,
           false,
           "decl_doc"
         ],
         [
-          1332,
+          1352,
           false,
           "decl_doc"
         ],
         [
-          1348,
+          1368,
           false,
           "decl_doc"
         ],
         [
-          1382,
+          1402,
           false,
           "decl_doc"
         ],
         [
-          1387,
+          1407,
           false,
           "decl_doc"
         ],
         [
-          1389,
+          1409,
           false,
           "decl_doc"
         ],
         [
-          1423,
+          1443,
           false,
           "mod_doc"
         ],
         [
-          1423,
-          false,
-          "decl_doc"
-        ],
-        [
-          1426,
-          false,
-          "decl_doc"
-        ],
-        [
-          1434,
+          1443,
           false,
           "decl_doc"
         ],
@@ -4057,87 +4100,82 @@
           "decl_doc"
         ],
         [
-          1473,
+          1454,
           false,
           "decl_doc"
         ],
         [
-          1498,
+          1466,
           false,
           "decl_doc"
         ],
         [
-          1630,
+          1493,
           false,
           "decl_doc"
         ],
         [
-          1675,
+          1518,
           false,
           "decl_doc"
         ],
         [
-          1780,
+          1650,
           false,
           "decl_doc"
         ],
         [
-          1782,
+          1695,
           false,
           "decl_doc"
         ],
         [
-          1856,
+          1800,
           false,
           "decl_doc"
         ],
         [
-          1912,
+          1802,
           false,
           "decl_doc"
         ],
         [
-          1931,
+          1876,
           false,
           "decl_doc"
         ],
         [
-          1949,
+          1932,
+          false,
+          "decl_doc"
+        ],
+        [
+          1951,
+          false,
+          "decl_doc"
+        ],
+        [
+          1969,
           false,
           "mod_doc"
         ],
         [
-          1949,
+          1969,
           false,
           "decl_doc"
         ],
         [
-          2000,
+          2020,
           false,
           "decl_doc"
         ],
         [
-          2153,
+          2173,
           false,
           "decl_doc"
         ],
         [
-          2422,
-          false,
-          "decl_doc"
-        ],
-        [
-          2505,
-          false,
-          "decl_doc"
-        ],
-        [
-          2522,
-          false,
-          "mod_doc"
-        ],
-        [
-          2522,
+          2442,
           false,
           "decl_doc"
         ],
@@ -4147,37 +4185,67 @@
           "decl_doc"
         ],
         [
-          2528,
-          false,
-          "decl_doc"
-        ],
-        [
-          2599,
-          false,
-          "decl_doc"
-        ],
-        [
-          2791,
+          2542,
           false,
           "mod_doc"
         ],
         [
-          2791,
+          2542,
           false,
           "decl_doc"
         ],
         [
-          2866,
+          2545,
           false,
           "decl_doc"
         ],
         [
-          3005,
+          2548,
           false,
           "decl_doc"
         ],
         [
-          3012,
+          2619,
+          false,
+          "decl_doc"
+        ],
+        [
+          2811,
+          false,
+          "mod_doc"
+        ],
+        [
+          2811,
+          false,
+          "decl_doc"
+        ],
+        [
+          2886,
+          false,
+          "decl_doc"
+        ],
+        [
+          2994,
+          false,
+          "decl_doc"
+        ],
+        [
+          3033,
+          false,
+          "decl_doc"
+        ],
+        [
+          3040,
+          false,
+          "decl_doc"
+        ],
+        [
+          3063,
+          false,
+          "decl_doc"
+        ],
+        [
+          3100,
           false,
           "decl_doc"
         ]
@@ -4527,6 +4595,65 @@
         ],
         [
           1308,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "Ouroboros/CycleShortM8.lean": {
+      "code_sha256": "3f69f7352242318b57eeb2088f8ce2f1cdc87b8c5d4a1e5b9c29fe040f38773c",
+      "code_lines": 329,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          106,
+          false,
+          "decl_doc"
+        ],
+        [
+          125,
+          false,
+          "decl_doc"
+        ],
+        [
+          126,
+          false,
+          "decl_doc"
+        ],
+        [
+          133,
+          false,
+          "decl_doc"
+        ],
+        [
+          318,
           false,
           "decl_doc"
         ]
@@ -6439,66 +6566,76 @@
       "unclosed_string": false
     },
     "Ouroboros/Sanity.lean": {
-      "code_sha256": "bf0801090a3ab5f92fdddf85ef8638dde65cdeac2d8f0da51691a78c9d84bafa",
-      "code_lines": 1035,
+      "code_sha256": "5b2a7cd22c2411edcd3fa7fd2854d059508b1117315f00598d10c94700cd3c68",
+      "code_lines": 1053,
       "doc_slots": [
         [
-          9,
+          10,
           false,
           "mod_doc"
         ],
         [
-          13,
+          14,
           false,
           "mod_doc"
         ],
         [
-          91,
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          94,
           false,
           "mod_doc"
         ],
         [
-          214,
+          217,
           false,
           "mod_doc"
         ],
         [
-          283,
+          286,
           false,
           "mod_doc"
         ],
         [
-          409,
+          412,
           false,
           "mod_doc"
         ],
         [
-          435,
+          441,
           false,
           "mod_doc"
         ],
         [
-          458,
+          464,
           false,
           "mod_doc"
         ],
         [
-          579,
+          585,
           false,
           "mod_doc"
         ],
         [
-          682,
+          688,
           false,
           "mod_doc"
         ],
         [
-          902,
+          908,
           false,
           "mod_doc"
         ],
         [
-          994,
+          1012,
           false,
           "mod_doc"
         ]
@@ -6991,8 +7128,8 @@
       "unclosed_string": false
     },
     "Ouroboros/Verify.lean": {
-      "code_sha256": "8661698b95a70f702d5ede367f85472905952aab42631cb46a3af8d004a2afe0",
-      "code_lines": 2033,
+      "code_sha256": "70401b28b8797350e39d07290be87b85f6c631179e364638a7506342bc3da565",
+      "code_lines": 2038,
       "doc_slots": [],
       "has_guard_msgs": false,
       "unclosed_comment": false,
@@ -7082,261 +7219,268 @@
     "file": "Sanity.lean",
     "spec_file": "Challenge.lean",
     "theorems": [
-      "OuroborosSanity.f_cycle_one_orbit",
-      "OuroborosSanity.f_cycle_five_orbit",
-      "OuroborosSanity.T_one_fixed",
-      "OuroborosSanity.fb3_one_orbit",
-      "OuroborosSanity.fb3_five_runaway",
-      "OuroborosSanity.f_pos",
-      "OuroborosSanity.f_neg",
-      "OuroborosSanity.f_b_pos",
-      "OuroborosSanity.f_b_neg",
-      "OuroborosSanity.d_pos",
-      "OuroborosSanity.d_neg",
-      "OuroborosSanity.T_pos",
-      "OuroborosSanity.T_neg",
-      "OuroborosSanity.T_C_pos",
-      "OuroborosSanity.T_C_neg",
-      "OuroborosSanity.T_b_pos",
-      "OuroborosSanity.T_b_neg",
-      "OuroborosSanity.Reaches_pos",
-      "OuroborosSanity.Reaches_neg",
-      "OuroborosSanity.InBasin1_pos",
-      "OuroborosSanity.InBasin1_neg",
-      "OuroborosSanity.InBasin5_pos",
-      "OuroborosSanity.InBasin5_neg",
-      "OuroborosSanity.N1_pos",
-      "OuroborosSanity.N1_neg",
-      "OuroborosSanity.N1All_pos",
-      "OuroborosSanity.N1All_neg",
-      "OuroborosSanity.N5_pos",
-      "OuroborosSanity.N5_neg",
-      "OuroborosSanity.N5All_pos",
-      "OuroborosSanity.N5All_neg",
-      "OuroborosSanity.NTree_pos",
-      "OuroborosSanity.NTree_neg",
-      "OuroborosSanity.countUpTo_pos",
-      "OuroborosSanity.countUpTo_neg",
-      "OuroborosSanity.countFrac_pos",
-      "OuroborosSanity.countFrac_neg",
-      "OuroborosSanity.E_k_pos",
-      "OuroborosSanity.E_k_neg",
-      "OuroborosSanity.NoDescent_pos",
-      "OuroborosSanity.NoDescent_neg",
-      "OuroborosSanity.D_k_pos",
-      "OuroborosSanity.D_k_neg",
-      "OuroborosSanity.DescentSet_pos",
-      "OuroborosSanity.DescentSet_neg",
-      "OuroborosSanity.HasNaturalDensity_pos",
-      "OuroborosSanity.HasNaturalDensity_neg",
-      "OuroborosSanity.affAB_pos",
-      "OuroborosSanity.affAB_neg",
-      "OuroborosSanity.SurvRes_pos",
-      "OuroborosSanity.SurvRes_neg",
-      "OuroborosSanity.p_k_pos",
-      "OuroborosSanity.p_k_neg",
-      "OuroborosSanity.p_infty_pos",
-      "OuroborosSanity.p_infty_neg",
-      "OuroborosSanity.digit4k_pos",
-      "OuroborosSanity.digit4k_neg",
-      "OuroborosSanity.next4kA_pos",
-      "OuroborosSanity.next4kA_neg",
-      "OuroborosSanity.next4kB_pos",
-      "OuroborosSanity.next4kB_neg",
-      "OuroborosSanity.P4kOp_pos",
-      "OuroborosSanity.P4kOp_neg",
-      "OuroborosSanity.IsStationary4k_pos",
-      "OuroborosSanity.IsStationary4k_neg",
-      "OuroborosSanity.drift4k_pos",
-      "OuroborosSanity.drift4k_neg",
-      "OuroborosSanity.oddDigitNat_pos",
-      "OuroborosSanity.oddDigitNat_neg",
-      "OuroborosSanity.hStepNat_pos",
-      "OuroborosSanity.hStepNat_neg",
-      "OuroborosSanity.qStepNat_pos",
-      "OuroborosSanity.qStepNat_neg",
-      "OuroborosSanity.oddDigit2M_pos",
-      "OuroborosSanity.oddDigit2M_neg",
+      "OuroborosSanity.cycle_m_le_8_classification_nonvacuous",
       "OuroborosSanity.hStep2M_pos",
+      "OuroborosSanity.InABC_pos",
+      "OuroborosSanity.cycle_m3_unique_nonvacuous",
       "OuroborosSanity.hStep2M_neg",
-      "OuroborosSanity.qStep2M_pos",
-      "OuroborosSanity.qStep2M_neg",
-      "OuroborosSanity.P2MOp_pos",
-      "OuroborosSanity.P2MOp_neg",
-      "OuroborosSanity.IsStationary2M_pos",
-      "OuroborosSanity.IsStationary2M_neg",
-      "OuroborosSanity.drift2M_pos",
+      "OuroborosSanity.Reaches_pos",
+      "OuroborosSanity.baseDigit_pos",
+      "OuroborosSanity.hStepNat_neg",
+      "OuroborosSanity.N5All_neg",
+      "OuroborosSanity.affAB_neg",
+      "OuroborosSanity.E_k_neg",
       "OuroborosSanity.drift2M_neg",
-      "OuroborosSanity.HasStationaryDriftIn_pos",
-      "OuroborosSanity.HasStationaryDriftIn_neg",
-      "OuroborosSanity.AllStationaryDriftsSatisfy_pos",
+      "OuroborosSanity.liveMod30_neg",
+      "OuroborosSanity.next4kA_pos",
+      "OuroborosSanity.IsStationary4k_pos",
+      "OuroborosSanity.countUpTo_pos",
+      "OuroborosSanity.allOddBases1999_neg",
+      "OuroborosSanity.p_infty_pos",
+      "OuroborosSanity.oddDigitNat_neg",
+      "OuroborosSanity.upperBoxDim_pos",
+      "OuroborosSanity.oddRunStateMass_pos",
+      "OuroborosSanity.thm_suffix_class_nonvacuous",
+      "OuroborosSanity.Sigma15Bits_neg",
+      "OuroborosSanity.boxCoverNumber_neg",
+      "OuroborosSanity.thm_odd_trapdoor_rootless_nonvacuous",
+      "OuroborosSanity.Survives_pos",
+      "OuroborosSanity.qStep2M_neg",
+      "OuroborosSanity.N1All_pos",
+      "OuroborosSanity.oddDigit2M_pos",
+      "OuroborosSanity.KCal_neg",
+      "OuroborosSanity.InBasin5_neg",
+      "OuroborosSanity.P4kOp_neg",
+      "OuroborosSanity.B1Padic_pos",
+      "OuroborosSanity.T_pos",
+      "OuroborosSanity.prependBits_pos",
       "OuroborosSanity.AllStationaryDriftsSatisfy_neg",
-      "OuroborosSanity.finNext_pos",
-      "OuroborosSanity.finNext_neg",
-      "OuroborosSanity.OddCycle_pos",
-      "OuroborosSanity.OddCycle_neg",
-      "OuroborosSanity.totalHalvings_pos",
-      "OuroborosSanity.totalHalvings_neg",
-      "OuroborosSanity.countDigit_pos",
-      "OuroborosSanity.countDigit_neg",
-      "OuroborosSanity.n1_pos",
-      "OuroborosSanity.n1_neg",
-      "OuroborosSanity.n3_pos",
-      "OuroborosSanity.n3_neg",
+      "OuroborosSanity.n9_neg",
       "OuroborosSanity.n5_pos",
-      "OuroborosSanity.n5_neg",
+      "OuroborosSanity.InBasin5_pos",
+      "OuroborosSanity.drift4k_neg",
+      "OuroborosSanity.prependBits_neg",
+      "OuroborosSanity.cylStep_pos",
+      "OuroborosSanity.drift4k_pos",
+      "OuroborosSanity.lem_base17_runaway_nonvacuous",
+      "OuroborosSanity.InBasin1_neg",
+      "OuroborosSanity.affAB_pos",
+      "OuroborosSanity.prop_base2_reaches_one_nonvacuous",
+      "OuroborosSanity.countDigit_pos",
+      "OuroborosSanity.prop_near_zero_band_nonvacuous",
+      "OuroborosSanity.thm_cycle_tail_64000_cond",
+      "OuroborosSanity.boxCoverNum_singleton_one",
+      "OuroborosSanity.prop_base5_reaches_one_nonvacuous",
+      "OuroborosSanity.SurvRes_neg",
+      "OuroborosSanity.childType_neg",
+      "OuroborosSanity.p_infty_neg",
+      "OuroborosSanity.RSet_pos",
+      "OuroborosSanity.T_C_pos",
+      "OuroborosSanity.thm_odd_densities_rootless_nonvacuous",
+      "OuroborosSanity.InBasin1_pos",
+      "OuroborosSanity.boxCoverNumber_pos",
+      "OuroborosSanity.drift2M_pos",
+      "OuroborosSanity.lowerBoxDim_pos",
+      "OuroborosSanity.RSet_neg",
+      "OuroborosSanity.cor_drift_growth_nonvacuous",
+      "OuroborosSanity.liveMod30_pos",
+      "OuroborosSanity.cExp_pos",
+      "OuroborosSanity.N5All_pos",
+      "OuroborosSanity.n3_neg",
+      "OuroborosSanity.NoDescent_neg",
+      "OuroborosSanity.HasNaturalDensity_pos",
+      "OuroborosSanity.itin_neg",
+      "OuroborosSanity.suffixClosure1_neg",
+      "OuroborosSanity.oddRunProb_bounds",
+      "OuroborosSanity.countFrac_neg",
+      "OuroborosSanity.n1_neg",
+      "OuroborosSanity.N1_neg",
+      "OuroborosSanity.T_neg",
+      "OuroborosSanity.f_b_pos",
+      "OuroborosSanity.countFrac_pos",
+      "OuroborosSanity.E_k_pos",
+      "OuroborosSanity.predCondBool_neg",
+      "OuroborosSanity.OddCycle_neg",
+      "OuroborosSanity.oddRunProb_neg",
+      "OuroborosSanity.finNext_neg",
+      "OuroborosSanity.thm_even_stopping_nonvacuous",
+      "OuroborosSanity.N5_pos",
+      "OuroborosSanity.IsZeroStretch_pos",
+      "OuroborosSanity.countTrans_pos_wrap",
+      "OuroborosSanity.ZSet_pos",
+      "OuroborosSanity.cExp_neg",
+      "OuroborosSanity.sanity_pos_f_cycle_one",
+      "OuroborosSanity.B1Padic_neg",
+      "OuroborosSanity.next4kB_neg",
+      "OuroborosSanity.N1_pos",
+      "OuroborosSanity.prop_base4_reaches_three_iff_nonvacuous",
+      "OuroborosSanity.CylSubset_pos",
+      "OuroborosSanity.oddTrapMass_pos",
+      "OuroborosSanity.IsStationary2M_pos",
+      "OuroborosSanity.cylStep_3_1_1",
+      "OuroborosSanity.HasStationaryDriftIn_neg",
       "OuroborosSanity.n7_pos",
+      "OuroborosSanity.countTrans_pos",
+      "OuroborosSanity.HasBoxDim_neg",
+      "OuroborosSanity.oddStretchOutcome_3_2",
+      "OuroborosSanity.totalHalvings_pos",
+      "OuroborosSanity.oddTrapProb_bounds",
+      "OuroborosSanity.HasBoxDim_pos",
+      "OuroborosSanity.P2MOp_neg",
+      "OuroborosSanity.cycle_m1_unique_nonvacuous",
+      "OuroborosSanity.cylStep_neg",
+      "OuroborosSanity.totalHalvings_neg",
+      "OuroborosSanity.T_C_neg",
+      "OuroborosSanity.T_b_neg",
+      "OuroborosSanity.oddStretchOutcome_pos",
+      "OuroborosSanity.itin_pos",
+      "OuroborosSanity.CylSubset_neg",
+      "OuroborosSanity.fb3_five_runaway",
+      "OuroborosSanity.countDigit_neg",
+      "OuroborosSanity.oddTrapStateMass_neg",
+      "OuroborosSanity.cylStep_3_2_orbit",
+      "OuroborosSanity.NoDescent_pos",
+      "OuroborosSanity.allOddBases1999_pos",
+      "OuroborosSanity.SurvRes_pos",
+      "OuroborosSanity.fb3_one_orbit",
+      "OuroborosSanity.n5_neg",
+      "OuroborosSanity.qStepNat_neg",
+      "OuroborosSanity.digit4k_neg",
+      "OuroborosSanity.n3_pos",
+      "OuroborosSanity.DivSet_neg",
+      "OuroborosSanity.IsCertifiedEscape_neg",
+      "OuroborosSanity.P2MOp_pos",
+      "OuroborosSanity.lem_halving_budget_nonvacuous",
+      "OuroborosSanity.DescentSet_pos",
+      "OuroborosSanity.TypeId_pos",
+      "OuroborosSanity.revExp_digit_eq",
+      "OuroborosSanity.digitValPos_nonvacuous",
+      "OuroborosSanity.Reaches_neg",
+      "OuroborosSanity.oddTrapProb_pos",
+      "OuroborosSanity.KrPadic_neg",
+      "OuroborosSanity.suffixP_neg",
+      "OuroborosSanity.cor_basin_separation_tendsto_zero_unconditional_nonvacuous",
+      "OuroborosSanity.aExp_pos",
+      "OuroborosSanity.thm_basin1_upper_explicit_nonvacuous",
+      "OuroborosSanity.predCondBool_pos",
+      "OuroborosSanity.sanity_pos_f_cycle_five",
+      "OuroborosSanity.movesOf_pos",
+      "OuroborosSanity.affine30_pos",
+      "OuroborosSanity.thm_terras_density_one_nonvacuous",
+      "OuroborosSanity.f_neg",
+      "OuroborosSanity.HasStationaryDriftIn_pos",
+      "OuroborosSanity.suffixM_neg",
+      "OuroborosSanity.finNext_pos",
+      "OuroborosSanity.HasNaturalDensity_neg",
+      "OuroborosSanity.digit4k_pos",
+      "OuroborosSanity.ExitsAt19Or23_pos",
+      "OuroborosSanity.N5_neg",
+      "OuroborosSanity.f_pos",
+      "OuroborosSanity.bExp_neg",
+      "OuroborosSanity.D_k_pos",
+      "OuroborosSanity.Sigma15Bits_pos",
+      "OuroborosSanity.f_b_neg",
+      "OuroborosSanity.DescentSet_neg",
+      "OuroborosSanity.countUpTo_neg",
+      "OuroborosSanity.thm_basin5_tight_nonvacuous",
+      "OuroborosSanity.IsTrapStretch_neg",
+      "OuroborosSanity.IsStationary4k_neg",
+      "OuroborosSanity.ExitsAt19Or23_neg",
+      "OuroborosSanity.baseDigit_neg",
+      "OuroborosSanity.p_k_pos",
+      "OuroborosSanity.revExp_neg",
+      "OuroborosSanity.thm_basin5_sharp_gt_nonvacuous",
+      "OuroborosSanity.childType_pos",
+      "OuroborosSanity.next4kB_pos",
+      "OuroborosSanity.TypeId_neg",
+      "OuroborosSanity.SigmaBits_neg",
+      "OuroborosSanity.OddCycle_pos",
+      "OuroborosSanity.oddStretchOutcome_neg",
+      "OuroborosSanity.oddTrapStateMass_pos",
+      "OuroborosSanity.NTree_neg",
+      "OuroborosSanity.oddDigit2M_neg",
+      "OuroborosSanity.oddTrapMass_neg",
+      "OuroborosSanity.revExp_pos",
+      "OuroborosSanity.next4kA_neg",
+      "OuroborosSanity.digitVal_neg",
+      "OuroborosSanity.T_one_fixed",
+      "OuroborosSanity.n1_pos",
+      "OuroborosSanity.IsZeroStretch_neg",
+      "OuroborosSanity.thm_cantor_upper_prefactor_nonvacuous",
+      "OuroborosSanity.Survives_neg",
+      "OuroborosSanity.oddRunProb_pos",
+      "OuroborosSanity.cycle_n5_eq_n3_add_n7_nonvacuous",
+      "OuroborosSanity.f_cycle_one_orbit",
+      "OuroborosSanity.IsTrapStretch_pos",
+      "OuroborosSanity.thm_basin1_density_zero_nonvacuous",
+      "OuroborosSanity.cor_basin_separation_unconditional_nonvacuous",
+      "OuroborosSanity.thm_residue_law_nonvacuous",
+      "OuroborosSanity.hStepNat_pos",
+      "OuroborosSanity.lem_weighted_tree3_nonvacuous",
+      "OuroborosSanity.IsCertifiedEscape_pos",
+      "OuroborosSanity.N1All_neg",
+      "OuroborosSanity.oddTrapProb_neg",
+      "OuroborosSanity.oddRunMass_pos",
+      "OuroborosSanity.thm_even_bases_nonvacuous",
+      "OuroborosSanity.qStep2M_pos",
+      "OuroborosSanity.p_k_neg",
+      "OuroborosSanity.d_pos",
+      "OuroborosSanity.T_b_pos",
+      "OuroborosSanity.qStepNat_pos",
+      "OuroborosSanity.cycle_m2_classification_nonvacuous",
+      "OuroborosSanity.suffixP_pos",
+      "OuroborosSanity.AllowedMod30_pos",
+      "OuroborosSanity.IsStationary2M_neg",
+      "OuroborosSanity.f_cycle_five_orbit",
+      "OuroborosSanity.ZSet_neg",
+      "OuroborosSanity.digitValDvd1575_nonvacuous",
+      "OuroborosSanity.d_neg",
+      "OuroborosSanity.suffixH_neg",
+      "OuroborosSanity.oddDigitNat_pos",
+      "OuroborosSanity.suffixClosure1_pos",
+      "OuroborosSanity.SigmaBits_pos",
+      "OuroborosSanity.boxCoverNum_pos",
+      "OuroborosSanity.suffixM_pos",
+      "OuroborosSanity.lowerBoxDim_neg",
+      "OuroborosSanity.upperBoxDim_neg",
+      "OuroborosSanity.suffixH_pos",
+      "OuroborosSanity.thm_terras_bound_nonvacuous",
+      "OuroborosSanity.thm_basin5_sharp_nonvacuous",
+      "OuroborosSanity.AllStationaryDriftsSatisfy_pos",
+      "OuroborosSanity.AllowedMod30_neg",
       "OuroborosSanity.n7_neg",
       "OuroborosSanity.n9_pos",
-      "OuroborosSanity.n9_neg",
-      "OuroborosSanity.aExp_pos",
-      "OuroborosSanity.aExp_neg",
-      "OuroborosSanity.bExp_pos",
-      "OuroborosSanity.bExp_neg",
-      "OuroborosSanity.cExp_pos",
-      "OuroborosSanity.cExp_neg",
-      "OuroborosSanity.digitVal_pos",
-      "OuroborosSanity.digitVal_neg",
-      "OuroborosSanity.predCondBool_pos",
-      "OuroborosSanity.predCondBool_neg",
-      "OuroborosSanity.TypeId_pos",
-      "OuroborosSanity.TypeId_neg",
-      "OuroborosSanity.movesOf_pos",
-      "OuroborosSanity.movesOf_neg",
-      "OuroborosSanity.childType_pos",
-      "OuroborosSanity.childType_neg",
-      "OuroborosSanity.InABC_pos",
-      "OuroborosSanity.InABC_neg",
-      "OuroborosSanity.AllowedMod30_pos",
-      "OuroborosSanity.AllowedMod30_neg",
-      "OuroborosSanity.Survives_pos",
-      "OuroborosSanity.Survives_neg",
-      "OuroborosSanity.ExitsAt19Or23_pos",
-      "OuroborosSanity.ExitsAt19Or23_neg",
-      "OuroborosSanity.B1Padic_pos",
-      "OuroborosSanity.B1Padic_neg",
-      "OuroborosSanity.KrPadic_pos",
-      "OuroborosSanity.KrPadic_neg",
-      "OuroborosSanity.KCal_pos",
-      "OuroborosSanity.KCal_neg",
-      "OuroborosSanity.affine30_pos",
-      "OuroborosSanity.affine30_neg",
-      "OuroborosSanity.prependBits_pos",
-      "OuroborosSanity.prependBits_neg",
-      "OuroborosSanity.SigmaBits_pos",
-      "OuroborosSanity.SigmaBits_neg",
-      "OuroborosSanity.Sigma15Bits_pos",
-      "OuroborosSanity.Sigma15Bits_neg",
-      "OuroborosSanity.itin_pos",
-      "OuroborosSanity.itin_neg",
-      "OuroborosSanity.boxCoverNum_singleton_one",
-      "OuroborosSanity.boxCoverNum_pos",
-      "OuroborosSanity.boxCoverNum_neg",
-      "OuroborosSanity.HasBoxDim_pos",
-      "OuroborosSanity.HasBoxDim_neg",
-      "OuroborosSanity.liveMod30_pos",
-      "OuroborosSanity.liveMod30_neg",
-      "OuroborosSanity.suffixH_pos",
-      "OuroborosSanity.suffixH_neg",
-      "OuroborosSanity.suffixM_pos",
-      "OuroborosSanity.suffixM_neg",
-      "OuroborosSanity.suffixP_pos",
-      "OuroborosSanity.suffixP_neg",
-      "OuroborosSanity.baseDigit_pos",
-      "OuroborosSanity.baseDigit_neg",
-      "OuroborosSanity.revExp_digit_eq",
-      "OuroborosSanity.revExp_pos",
-      "OuroborosSanity.revExp_neg",
-      "OuroborosSanity.suffixClosure1_pos",
-      "OuroborosSanity.suffixClosure1_neg",
-      "OuroborosSanity.suffixClosure5_pos",
-      "OuroborosSanity.suffixClosure5_neg",
-      "OuroborosSanity.boxCoverNumber_singleton_one",
-      "OuroborosSanity.boxCoverNumber_pos",
-      "OuroborosSanity.boxCoverNumber_neg",
-      "OuroborosSanity.lowerBoxDim_pos",
-      "OuroborosSanity.lowerBoxDim_neg",
-      "OuroborosSanity.upperBoxDim_pos",
-      "OuroborosSanity.upperBoxDim_neg",
-      "OuroborosSanity.ZSet_pos",
-      "OuroborosSanity.ZSet_neg",
-      "OuroborosSanity.RSet_pos",
-      "OuroborosSanity.RSet_neg",
-      "OuroborosSanity.DivSet_pos",
-      "OuroborosSanity.DivSet_neg",
-      "OuroborosSanity.CylSubset_pos",
-      "OuroborosSanity.CylSubset_neg",
-      "OuroborosSanity.cylStep_pos",
-      "OuroborosSanity.cylStep_neg",
-      "OuroborosSanity.cylStep_3_1_1",
-      "OuroborosSanity.cylStep_3_2_orbit",
-      "OuroborosSanity.IsTrapStretch_pos",
-      "OuroborosSanity.IsTrapStretch_neg",
-      "OuroborosSanity.IsZeroStretch_pos",
-      "OuroborosSanity.IsZeroStretch_neg",
-      "OuroborosSanity.IsCertifiedEscape_pos",
-      "OuroborosSanity.IsCertifiedEscape_neg",
-      "OuroborosSanity.oddStretchOutcome_pos",
-      "OuroborosSanity.oddStretchOutcome_neg",
-      "OuroborosSanity.oddStretchOutcome_3_2",
-      "OuroborosSanity.oddTrapProb_bounds",
-      "OuroborosSanity.oddRunProb_bounds",
-      "OuroborosSanity.oddTrapProb_pos",
-      "OuroborosSanity.oddTrapProb_neg",
-      "OuroborosSanity.oddRunProb_pos",
-      "OuroborosSanity.oddRunProb_neg",
-      "OuroborosSanity.oddTrapStateMass_pos",
-      "OuroborosSanity.oddTrapStateMass_neg",
-      "OuroborosSanity.oddRunStateMass_pos",
       "OuroborosSanity.oddRunStateMass_neg",
-      "OuroborosSanity.oddTrapMass_pos",
-      "OuroborosSanity.oddTrapMass_neg",
-      "OuroborosSanity.oddRunMass_pos",
+      "OuroborosSanity.boxCoverNumber_singleton_one",
+      "OuroborosSanity.boxCoverNum_neg",
+      "OuroborosSanity.NTree_pos",
+      "OuroborosSanity.KrPadic_pos",
+      "OuroborosSanity.digitVal_pos",
+      "OuroborosSanity.countTrans_neg",
+      "OuroborosSanity.aExp_neg",
       "OuroborosSanity.oddRunMass_neg",
-      "OuroborosSanity.allOddBases1999_pos",
-      "OuroborosSanity.allOddBases1999_neg",
-      "OuroborosSanity.cor_basin_separation_tendsto_zero_unconditional_nonvacuous",
-      "OuroborosSanity.cor_basin_separation_unconditional_nonvacuous",
-      "OuroborosSanity.cor_drift_growth_nonvacuous",
-      "OuroborosSanity.cycle_m1_unique_nonvacuous",
-      "OuroborosSanity.cycle_m2_classification_nonvacuous",
-      "OuroborosSanity.cycle_m3_unique_nonvacuous",
-      "OuroborosSanity.cycle_n5_eq_n3_add_n7_nonvacuous",
-      "OuroborosSanity.digitValDvd1575_nonvacuous",
-      "OuroborosSanity.digitValPos_nonvacuous",
-      "OuroborosSanity.lem_base17_runaway_nonvacuous",
-      "OuroborosSanity.lem_halving_budget_nonvacuous",
-      "OuroborosSanity.lem_weighted_tree3_nonvacuous",
-      "OuroborosSanity.prop_base2_reaches_one_nonvacuous",
-      "OuroborosSanity.prop_base4_reaches_three_iff_nonvacuous",
-      "OuroborosSanity.prop_base5_reaches_one_nonvacuous",
-      "OuroborosSanity.prop_near_zero_band_nonvacuous",
+      "OuroborosSanity.KCal_pos",
+      "OuroborosSanity.DivSet_pos",
+      "OuroborosSanity.suffixClosure5_pos",
+      "OuroborosSanity.InABC_neg",
       "OuroborosSanity.prop_odd_runaway_nonvacuous",
-      "OuroborosSanity.thm_basin1_density_zero_nonvacuous",
-      "OuroborosSanity.thm_basin1_upper_explicit_nonvacuous",
-      "OuroborosSanity.thm_basin5_sharp_nonvacuous",
-      "OuroborosSanity.thm_basin5_sharp_gt_nonvacuous",
-      "OuroborosSanity.thm_basin5_tight_nonvacuous",
-      "OuroborosSanity.thm_even_bases_nonvacuous",
-      "OuroborosSanity.thm_even_stopping_nonvacuous",
-      "OuroborosSanity.thm_odd_densities_rootless_nonvacuous",
-      "OuroborosSanity.thm_odd_trapdoor_rootless_nonvacuous",
-      "OuroborosSanity.thm_residue_law_nonvacuous",
-      "OuroborosSanity.thm_suffix_class_nonvacuous",
-      "OuroborosSanity.thm_terras_bound_nonvacuous",
-      "OuroborosSanity.thm_terras_density_one_nonvacuous",
-      "OuroborosSanity.thm_cycle_tail_64000_cond"
+      "OuroborosSanity.affine30_neg",
+      "OuroborosSanity.D_k_neg",
+      "OuroborosSanity.movesOf_neg",
+      "OuroborosSanity.bExp_pos",
+      "OuroborosSanity.suffixClosure5_neg",
+      "OuroborosSanity.P4kOp_pos"
     ],
-    "nonvacuous_witnesses": 30,
-    "positive_tests": 131,
-    "negative_tests": 83,
+    "nonvacuous_witnesses": 29,
+    "positive_tests": 116,
+    "negative_tests": 100,
     "errors": []
   },
   "conditional_on_open_problem": {
     "class": "conditional-on-open-problem",
     "claims": [
       {
-        "claim_id": "claim-23-thm-cycle-tail-64000",
+        "claim_id": "thm-cycle-tail-64000",
         "lean_theorem": "OuroborosChallenge.thm_cycle_tail_64000",
         "conditional_witness": "OuroborosSanity.thm_cycle_tail_64000_cond",
         "open_problem": "OuroborosChallenge.NoCycleAbove10Pow15",
@@ -7351,8 +7495,8 @@
       }
     ]
   },
-  "declarations_verified": 2031,
-  "axioms_stdout_sha256": "3f0df67ee08685dbc54cf3ce9607f74747512ff56039bf247a9e8393afbce505",
+  "declarations_verified": 2036,
+  "axioms_stdout_sha256": "fb3c8e3b7a6e2e09a1019c625140ea6a6f907201c4d9d1a258aa1d9f52d499a2",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -7762,6 +7906,7 @@
       "Ouroboros.cycle_m1_unique": "∀ (C : Ouroboros.OddCycle 1), And (Eq (C.x 0) 1) (Eq (C.k 0) 1)",
       "Ouroboros.cycle_m2_classification": "∀ (C : Ouroboros.OddCycle 2),   Or (And (Eq (C.x 0) 1) (And (Eq (C.x 1) 1) (And (Eq (C.k 0) 1) (Eq (C.k 1) 1))))     (Or (And (Eq (C.x 0) 5) (And (Eq (C.x 1) 13) (And (Eq (C.k 0) 1) (Eq (C.k 1) 3))))       (And (Eq (C.x 0) 13) (And (Eq (C.x 1) 5) (And (Eq (C.k 0) 3) (Eq (C.k 1) 1)))))",
       "Ouroboros.cycle_m3_unique": "∀ (C : Ouroboros.OddCycle 3) (i : Fin 3), And (Eq (C.x i) 1) (Eq (C.k i) 1)",
+      "Ouroboros.cycle_m_le_8_classification": "∀ {m : Nat} (C : Ouroboros.OddCycle m),   instLENat.le m 8 →     Or (∀ (i : Fin m), And (Eq (C.x i) 1) (Eq (C.k i) 1))       (And (Nat.instDvd.dvd 2 m)         (Or           (∀ (i : Fin m),             ite (Eq (instHMod.hMod i.val 2) 0) (And (Eq (C.x i) 5) (Eq (C.k i) 1)) (And (Eq (C.x i) 13) (Eq (C.k i) 3)))           (∀ (i : Fin m),             ite (Eq (instHMod.hMod i.val 2) 0) (And (Eq (C.x i) 13) (Eq (C.k i) 3))               (And (Eq (C.x i) 5) (Eq (C.k i) 1)))))",
       "Ouroboros.santi_cycleA_shared": "And (Eq (Nat.iterate Ouroboros.santiStep 6 { fst := 5, snd := Bool.true }) { fst := 5, snd := Bool.true })   (And (Eq (Nat.iterate Ouroboros.f 6 5) 5)     (∀ (j : Fin 6),       Eq (Nat.iterate Ouroboros.santiStep j.val { fst := 5, snd := Bool.true }).fst (Nat.iterate Ouroboros.f j.val 5)))",
       "Ouroboros.f4_odd_even": "∀ (y : Nat), Eq (instHMod.hMod (Ouroboros.f_b 4 (instHAdd.hAdd (instHMul.hMul 2 y) 1)) 2) 0",
       "Ouroboros.T_C_pos": "∀ {y : Nat}, instLTNat.lt 0 y → instLTNat.lt 0 (Ouroboros.T_C y)",
@@ -7983,6 +8128,7 @@
       "Ouroboros.gamma_bounds_6": "And (Real.instLT.lt (464958 / 1000000) Ouroboros.gamma) (Real.instLT.lt Ouroboros.gamma (464959 / 1000000))",
       "Ouroboros.aStar_hausdorff_ub_lt": "Real.instLT.lt (instHAdd.hAdd (instHPow.hPow (Real.instInv.inv Ouroboros.aStar) 2) Ouroboros.aStar) (3031 / 1000)",
       "Ouroboros.aStar_N1_prefactor_lt_one": "Real.instLT.lt   (instHDiv.hDiv (instHAdd.hAdd 1 Ouroboros.aStar)     (instHMul.hMul (instHSub.hSub 1 Ouroboros.aStar) (instHPow.hPow 15 Ouroboros.beta)))   1",
+      "Ouroboros.aStar_N1_prefactor_lt_0858": "Real.instLT.lt   (instHDiv.hDiv (instHAdd.hAdd 1 Ouroboros.aStar)     (instHMul.hMul (instHSub.hSub 1 Ouroboros.aStar) (instHPow.hPow 15 Ouroboros.beta)))   (858 / 1000)",
       "Ouroboros.oddMult_odd": "∀ (n : Nat), Eq (instHMod.hMod (Ouroboros.oddMult n) 2) 1",
       "Ouroboros.prodOddMult_odd": "∀ (j n : Nat), Eq (instHMod.hMod (Ouroboros.prodOddMult j n) 2) 1",
       "Ouroboros.T_iter_affine": "∀ (h j k₀ k' r : Nat),   instLENat.le j h →     Eq       (Nat.iterate Ouroboros.T j         (instHAdd.hAdd (instHMul.hMul 30 (instHAdd.hAdd (instHMul.hMul (instHPow.hPow 2 h) k') k₀)) r))       (instHAdd.hAdd         (instHMul.hMul           (instHMul.hMul (instHMul.hMul 30 (instHPow.hPow 2 (instHSub.hSub h j)))             (Ouroboros.prodOddMult j (instHAdd.hAdd (instHMul.hMul 30 k₀) r)))           k')         (Nat.iterate Ouroboros.T j (instHAdd.hAdd (instHMul.hMul 30 k₀) r)))",
@@ -8026,8 +8172,10 @@
       "Ouroboros.hasBoxDim_of_scale_bounds": "∀ {X : Type u_1} [inst : PseudoEMetricSpace X] {s : Set X} {b θ C₁ C₂ : Real},   Real.instLT.lt 1 b →     Real.instLE.le 1 θ →       Real.instLT.lt 0 C₁ →         Real.instLT.lt 0 C₂ →           (∀ (ε : Real),               Real.instLT.lt 0 ε →                 Real.instLT.lt ε (instHDiv.hDiv 1 b) →                   have k := Nat.floor (instHDiv.hDiv (Real.log (instHDiv.hDiv 1 ε)) (Real.log b));                   And (Real.instLE.le (instHMul.hMul C₁ (instHPow.hPow θ k)) (Ouroboros.boxCoverNum s ε).cast)                     (Real.instLE.le (Ouroboros.boxCoverNum s ε).cast (instHMul.hMul C₂ (instHPow.hPow θ k)))) →             Ouroboros.HasBoxDim s (instHDiv.hDiv (Real.log θ) (Real.log b))",
       "Ouroboros.hasBoxDim_closure_B1Padic": "Ouroboros.HasBoxDim (closure Ouroboros.B1Padic) Ouroboros.beta",
       "Ouroboros.thm_cantor_lower_real": "∀ (X : Real),   Real.instLE.le 1 X →     Real.instLE.le (instHMul.hMul (instHPow.hPow Ouroboros.a1 9) (instHPow.hPow X Ouroboros.gamma))       (Ouroboros.N1 (Nat.floor X)).cast",
+      "Ouroboros.thm_cantor_upper_nat_prefactor": "∀ (N : Nat),   instLENat.le 31 N →     Real.instLT.lt (Ouroboros.N1 N).cast       (instHMul.hMul         (instHDiv.hDiv (instHAdd.hAdd 1 Ouroboros.aStar)           (instHMul.hMul (instHSub.hSub 1 Ouroboros.aStar) (instHPow.hPow 15 Ouroboros.beta)))         (instHPow.hPow N.cast Ouroboros.beta))",
       "Ouroboros.thm_cantor_upper_nat": "∀ (N : Nat), instLENat.le 1 N → Real.instLE.le (Ouroboros.N1 N).cast (instHPow.hPow N.cast Ouroboros.beta)",
       "Ouroboros.thm_cantor_upper_real": "∀ (X : Real), Real.instLE.le 1 X → Real.instLE.le (Ouroboros.N1 (Nat.floor X)).cast (instHPow.hPow X Ouroboros.beta)",
+      "Ouroboros.thm_cantor_upper_prefactor": "∀ (a : Real),   Real.instLT.lt 0 a →     Real.instLT.lt a 1 →       Eq (instHAdd.hAdd a (instHMul.hMul 2 (instHPow.hPow a 4))) 1 →         have β := Real.instNeg.neg (Real.logb 2 a);         ∀ (X : Real),           Real.instLE.le 31 X →             And               (Real.instLT.lt (Ouroboros.N1 (Nat.floor X)).cast                 (instHMul.hMul                   (instHDiv.hDiv (instHAdd.hAdd 1 a) (instHMul.hMul (instHSub.hSub 1 a) (instHPow.hPow 15 β)))                   (instHPow.hPow X β)))               (Real.instLT.lt                 (instHMul.hMul                   (instHDiv.hDiv (instHAdd.hAdd 1 a) (instHMul.hMul (instHSub.hSub 1 a) (instHPow.hPow 15 β)))                   (instHPow.hPow X β))                 (instHMul.hMul (858 / 1000) (instHPow.hPow X β)))",
       "Ouroboros.thm_cantor": "And   (And (Real.instLT.lt 0 Ouroboros.a1)     (And (Real.instLT.lt Ouroboros.a1 1) (Eq (instHAdd.hAdd Ouroboros.a1 (instHPow.hPow Ouroboros.a1 4)) 1)))   (And     (ExistsUnique fun a =>       And (Real.instLT.lt 0 a) (And (Real.instLT.lt a 1) (Eq (instHAdd.hAdd a (instHPow.hPow a 4)) 1)))     (And       (And (Real.instLT.lt 0 Ouroboros.aStar)         (And (Real.instLT.lt Ouroboros.aStar 1)           (Eq (instHAdd.hAdd Ouroboros.aStar (instHMul.hMul 2 (instHPow.hPow Ouroboros.aStar 4))) 1)))       (And         (ExistsUnique fun a =>           And (Real.instLT.lt 0 a)             (And (Real.instLT.lt a 1) (Eq (instHAdd.hAdd a (instHMul.hMul 2 (instHPow.hPow a 4))) 1)))         (And           (And (Eq Ouroboros.gamma (Real.instNeg.neg (Real.logb 2 Ouroboros.a1)))             (Eq Ouroboros.beta (Real.instNeg.neg (Real.logb 2 Ouroboros.aStar))))           (And             (And (Real.instLT.lt (464958 / 1000000) Ouroboros.gamma)               (Real.instLT.lt Ouroboros.gamma (464959 / 1000000)))             (And               (And (Real.instLT.lt (626382135 / 1000000000) Ouroboros.beta)                 (Real.instLT.lt Ouroboros.beta (626382145 / 1000000000)))               (And                 (And (Real.instLT.lt (626382 / 1000000) Ouroboros.beta)                   (Real.instLT.lt Ouroboros.beta (626383 / 1000000)))                 (And                   (And                     (∀ (r : Nat),                       Or (Eq r 1) (Or (Eq r 15) (Eq r 17)) → Eq (closure (Ouroboros.KrPadic r)) (Ouroboros.KCal r))                     (And                       (Eq (closure Ouroboros.B1Padic)                         (Set.instUnion.union                           (Set.instUnion.union (Set.image (Ouroboros.affine30 1) (Ouroboros.KCal 1))                             (Set.image (Ouroboros.affine30 15) (Ouroboros.KCal 15)))                           (Set.image (Ouroboros.affine30 17) (Ouroboros.KCal 17))))                       (And                         (∀ (x : PadicInt 2) (ρ : Real),                           (Set.instInter.inter (Metric.ball x ρ) (closure Ouroboros.B1Padic)).Nonempty →                             And                               (Set.ofPred fun n =>                                   And (instLENat.le 1 n)                                     (And (Ouroboros.Reaches Ouroboros.f n 1)                                       (Set.instMembership.mem (Metric.ball x ρ) n.cast))).Infinite                               (Set.ofPred fun n =>                                   And (instLENat.le 1 n)                                     (And (Ouroboros.InABC n)                                       (And (Ouroboros.ExitsAt19Or23 n)                                         (Set.instMembership.mem (Metric.ball x ρ) n.cast)))).Infinite)                         (IsNowhereDense (closure Ouroboros.B1Padic)))))                   (And                     (And (∀ (r : Nat), Isometry (Ouroboros.psiMap r))                       (And                         (∀ (r : Nat),                           Or (Eq r 1) (Eq r 17) →                             Eq (Set.image (Ouroboros.psiMap r) (Ouroboros.KCal r)) Ouroboros.SigmaSet)                         (And (Eq (Set.image (Ouroboros.psiMap 15) (Ouroboros.KCal 15)) Ouroboros.Sigma15Set)                           (And                             (Disjoint                               (Set.image                                 (Ouroboros.prependBits                                   (List.cons Bool.false (List.cons Bool.false (List.cons Bool.false List.nil))))                                 Ouroboros.SigmaSet)                               (Set.image                                 (Ouroboros.prependBits                                   (List.cons Bool.false (List.cons Bool.false (List.cons Bool.true List.nil))))                                 Ouroboros.SigmaSet))                             (And                               (ENNReal.instLE.le (ENNReal.ofReal (1 / 2))                                 (MeasureTheory.Measure.instFunLike.coe                                   (MeasureTheory.Measure.hausdorffMeasure Ouroboros.beta) (closure Ouroboros.B1Padic)))                               (And                                 (ENNReal.instLE.le                                   (MeasureTheory.Measure.instFunLike.coe                                     (MeasureTheory.Measure.hausdorffMeasure Ouroboros.beta) (closure Ouroboros.B1Padic))                                   (ENNReal.ofReal                                     (instHAdd.hAdd (instHPow.hPow (Real.instInv.inv Ouroboros.aStar) 2)                                       Ouroboros.aStar)))                                 (And                                   (ENNReal.instPartialOrder.lt                                     (MeasureTheory.Measure.instFunLike.coe                                       (MeasureTheory.Measure.hausdorffMeasure Ouroboros.beta)                                       (closure Ouroboros.B1Padic))                                     (ENNReal.ofReal (3031 / 1000)))                                   (And (Eq (dimH (closure Ouroboros.B1Padic)) (ENNReal.ofReal Ouroboros.beta))                                     (Ouroboros.HasBoxDim (closure Ouroboros.B1Padic) Ouroboros.beta)))))))))                     (And                       (∀ (X : Real),                         Real.instLE.le 1 X →                           And                             (Real.instLE.le                               (instHMul.hMul (instHPow.hPow Ouroboros.a1 9) (instHPow.hPow X Ouroboros.gamma))                               (Ouroboros.N1 (Nat.floor X)).cast)                             (Real.instLE.le (Ouroboros.N1 (Nat.floor X)).cast (instHPow.hPow X Ouroboros.beta)))                       (∀ (ε : Real),                         Real.instLT.lt 0 ε →                           Exists fun X₀ =>                             ∀ (X : Nat),                               instLENat.le X₀ X →                                 Real.instLE.le (instHDiv.hDiv (Ouroboros.N1All X).cast X.cast) ε)))))))))))",
       "Ouroboros.suffixLambda_pos": "Real.instLT.lt 0 Ouroboros.suffixLambda",
       "Ouroboros.suffixLambda_gt_one": "Real.instLT.lt 1 Ouroboros.suffixLambda",
@@ -9386,8 +9534,10 @@
       "Ouroboros.OddSurveyCert.splitCh_27_rng": "∀ (b : Nat),   List.instMembership.mem Ouroboros.OddSurveyCert.splitCh_27 b →     And (instLENat.le 3 b) (And (instLENat.le b 1999) (Eq (instHMod.hMod b 2) 1))",
       "Ouroboros.bitSeqDist_self": "∀ (x : Ouroboros.BitSeq), Eq (Ouroboros.bitSeqDist x x) 0",
       "Ouroboros.bitSeq_exists_ne": "∀ {x y : Ouroboros.BitSeq}, Ne x y → Exists fun j => Ne (x.bit j) (y.bit j)",
-      "Ouroboros.stretch_pullback": "∀ {b : Nat},   Eq (instHMod.hMod b 2) 1 →     ∀ (s : Nat) (C : Ouroboros.OddCyl) (y : Nat),       (∀ (i : Nat),           instLTNat.lt i s →             And (instLENat.le 1 (Nat.iterate (Ouroboros.cylStep b) i C).x)               (And (instLTNat.lt (Nat.iterate (Ouroboros.cylStep b) i C).x b)                 (instLENat.le 1 (Nat.iterate (Ouroboros.cylStep b) i C).j))) →         Eq (Nat.iterate (Ouroboros.cylStep b) s C) { x := y, c := 0, j := 0 } →           ∀ (e cStar : Nat),             Exists fun c0 =>               And (instLTNat.lt c0 (instHPow.hPow 2 (instHAdd.hAdd C.j e)))                 (And (Eq (instHMod.hMod c0 (instHPow.hPow 2 C.j)) (instHMod.hMod C.c (instHPow.hPow 2 C.j)))                   (∀ (n : Nat),                     Iff                       (And (Ouroboros.MemOddCyl b C n)                         (Ouroboros.MemOddCyl b { x := y, c := cStar, j := e } (Nat.iterate (Ouroboros.f_b b) s n)))                       (Ouroboros.MemOddCyl b { x := C.x, c := c0, j := instHAdd.hAdd C.j e } n)))"
+      "Ouroboros.stretch_pullback": "∀ {b : Nat},   Eq (instHMod.hMod b 2) 1 →     ∀ (s : Nat) (C : Ouroboros.OddCyl) (y : Nat),       (∀ (i : Nat),           instLTNat.lt i s →             And (instLENat.le 1 (Nat.iterate (Ouroboros.cylStep b) i C).x)               (And (instLTNat.lt (Nat.iterate (Ouroboros.cylStep b) i C).x b)                 (instLENat.le 1 (Nat.iterate (Ouroboros.cylStep b) i C).j))) →         Eq (Nat.iterate (Ouroboros.cylStep b) s C) { x := y, c := 0, j := 0 } →           ∀ (e cStar : Nat),             Exists fun c0 =>               And (instLTNat.lt c0 (instHPow.hPow 2 (instHAdd.hAdd C.j e)))                 (And (Eq (instHMod.hMod c0 (instHPow.hPow 2 C.j)) (instHMod.hMod C.c (instHPow.hPow 2 C.j)))                   (∀ (n : Nat),                     Iff                       (And (Ouroboros.MemOddCyl b C n)                         (Ouroboros.MemOddCyl b { x := y, c := cStar, j := e } (Nat.iterate (Ouroboros.f_b b) s n)))                       (Ouroboros.MemOddCyl b { x := C.x, c := c0, j := instHAdd.hAdd C.j e } n)))",
+      "Ouroboros.thm_basin1_lower_explicit": "Exists fun a₁ =>   Exists fun a =>     And (And (Real.instLT.lt 0 a₁) (And (Real.instLT.lt a₁ 1) (Eq (instHAdd.hAdd a₁ (instHPow.hPow a₁ 4)) 1)))       (And         (ExistsUnique fun x =>           And (Real.instLT.lt 0 x) (And (Real.instLT.lt x 1) (Eq (instHAdd.hAdd x (instHPow.hPow x 4)) 1)))         (And           (And (Real.instLT.lt 0 a)             (And (Real.instLT.lt a 1) (Eq (instHAdd.hAdd a (instHMul.hMul 2 (instHPow.hPow a 4))) 1)))           (And             (ExistsUnique fun x =>               And (Real.instLT.lt 0 x)                 (And (Real.instLT.lt x 1) (Eq (instHAdd.hAdd x (instHMul.hMul 2 (instHPow.hPow x 4))) 1)))             (have γ := Real.instNeg.neg (Real.logb 2 a₁);             have β := Real.instNeg.neg (Real.logb 2 a);             ∀ (X : Real),               Real.instLE.le 1 X →                 And                   (Real.instLE.le (instHMul.hMul (instHPow.hPow a₁ 9) (instHPow.hPow X γ))                     (Ouroboros.N1 (Nat.floor X)).cast)                   (Real.instLE.le (Ouroboros.N1 (Nat.floor X)).cast (instHPow.hPow X β))))))"
     },
+    "verify_axiom_queries_count": 2036,
     "trusted_definition_surface": [
       "Ouroboros.ABCReach (Ouroboros.BasinOneMoves)",
       "Ouroboros.AllRunsDiv4 (Ouroboros.BasinOne)",
@@ -10261,7 +10411,9 @@
       "Ouroboros.wordDigitProd.match_1 (Ouroboros.BasinOneUpperSharp)"
     ],
     "custom_definition_count": 870,
-    "spec_comparator_checked": 172,
+    "spec_comparator_checked": 167,
+    "spec_comparator_theorems_checked": 41,
+    "spec_comparator_definitions_checked": 126,
     "spec_mismatches": []
   },
   "kernel_fidelity": {
@@ -10290,13 +10442,11 @@
       "OuroborosChallenge.lem_base17_runaway": "∀ {n : ℕ}, 1 ≤ n → n % 2 = 1 → n % 17 = 16 → (∀ (i : ℕ), ¬17 ∣ (OuroborosChallenge.f_b 17)^[i] n ∧ (OuroborosChallenge.f_b 17)^[i] n ≠ 1) ∧ (∀ (i : ℕ), (OuroborosChallenge.f_b 17)^[i] n < (OuroborosChallenge.f_b 17)^[i + 10] n) ∧ Filter.Tendsto (fun (i : ℕ) => (OuroborosChallenge.f_b 17)^[i] n) Filter.atTop Filter.atTop",
       "OuroborosChallenge.thm_odd_densities_rootless": "∀ {b p : ℕ}, 3 ≤ b → b % 2 = 1 → Nat.Prime p → p % 4 = 3 → p ∣ b → Filter.Tendsto (OuroborosChallenge.countFrac (OuroborosChallenge.ZSet b)) Filter.atTop (nhds (1 / ↑b))",
       "OuroborosChallenge.cycle_n5_eq_n3_add_n7": "∀ {m : ℕ} (C : OuroborosChallenge.OddCycle m), C.n5 = C.n3 + C.n7",
-      "OuroborosChallenge.lem_halving_budget": "∀ {m : ℕ} (C : OuroborosChallenge.OddCycle m), C.n1 + 2 * C.n3 + 4 * C.n7 + 3 * C.n9 ≤ C.totalHalvings ∧ 2 * C.n1 + 3 * C.aExp + C.bExp + 7 * C.cExp ≤ 2 * C.totalHalvings",
+      "OuroborosChallenge.lem_halving_budget": "∀ {m : ℕ} (C : OuroborosChallenge.OddCycle m), C.n1 + 2 * C.n3 + 4 * C.n7 + 3 * C.n9 + 4 * C.countTrans 5 1 ≤ C.totalHalvings ∧ 2 * C.n1 + 3 * C.aExp + C.bExp + 7 * C.cExp ≤ 2 * C.totalHalvings",
       "OuroborosChallenge.thm_cycle_tail_64000": "∀ {m : ℕ} (C : OuroborosChallenge.OddCycle m), (∀ (i : Fin m), 10 ^ 15 ≤ C.x i) → 64000 < C.totalHalvings → 20190 ≤ m ∧ 84191 ≤ C.totalHalvings + m",
       "OuroborosChallenge.cycle_m1_unique": "∀ (C : OuroborosChallenge.OddCycle 1), C.x 0 = 1 ∧ C.k 0 = 1",
       "OuroborosChallenge.cycle_m2_classification": "∀ (C : OuroborosChallenge.OddCycle 2), C.x 0 = 1 ∧ C.x 1 = 1 ∧ C.k 0 = 1 ∧ C.k 1 = 1 ∨ C.x 0 = 5 ∧ C.x 1 = 13 ∧ C.k 0 = 1 ∧ C.k 1 = 3 ∨ C.x 0 = 13 ∧ C.x 1 = 5 ∧ C.k 0 = 3 ∧ C.k 1 = 1",
       "OuroborosChallenge.cycle_m3_unique": "∀ (C : OuroborosChallenge.OddCycle 3) (i : Fin 3), C.x i = 1 ∧ C.k i = 1",
-      "OuroborosChallenge.f_cycle_one": "OuroborosChallenge.f^[2] 1 = 1",
-      "OuroborosChallenge.f_cycle_five": "OuroborosChallenge.f^[6] 5 = 5",
       "OuroborosChallenge.digitValPos": "∀ (i : Fin 5), 0 < OuroborosChallenge.digitVal i",
       "OuroborosChallenge.digitValDvd1575": "∀ (i : Fin 5), OuroborosChallenge.digitVal i ∣ 1575",
       "OuroborosChallenge.lem_weighted_tree3": "∀ {Q Vmax : ℕ} (hQ1575 : 1575 ∣ Q) (hQpos : 0 < Q) {s L : ℝ}, 0 < s → 0 < L → ∀ (w : OuroborosChallenge.TypeId Q → ℝ), (∀ (t : OuroborosChallenge.TypeId Q), 0 ≤ w t) → (∀ (t : OuroborosChallenge.TypeId Q) (R : Fin Q), ↑R % (Q / OuroborosChallenge.digitVal t.fst) = ↑t.snd → w t ≤ ∑ mv ∈ OuroborosChallenge.movesOf Q Vmax R, (↑(OuroborosChallenge.digitVal mv.1) / 2 ^ (↑mv.2 + 1)) ^ s * w (OuroborosChallenge.childType Q Vmax hQ1575 hQpos R mv)) → (∀ (R : Fin Q), ∑ mv ∈ OuroborosChallenge.movesOf Q Vmax R, w (OuroborosChallenge.childType Q Vmax hQ1575 hQpos R mv) ≤ L) → ∀ {o X : ℕ}, 0 < o → o % 2 = 1 → OuroborosChallenge.Reaches OuroborosChallenge.f o 3 → o ≤ X → ∀ (t : OuroborosChallenge.TypeId Q), o % (Q / OuroborosChallenge.digitVal t.fst) = ↑t.snd → (↑X / ↑o) ^ s * w t ≤ L * ↑(OuroborosChallenge.NTree o X)",
@@ -10308,7 +10458,10 @@
       "OuroborosChallenge.cor_suffix_dimension": "∃ (lam : ℝ),\n  0 < lam ∧\n    lam ^ 4 = lam ^ 3 + 2 ∧\n      154368901 / 10 ^ 8 < lam ∧\n        lam < 1543689014 / 10 ^ 9 ∧\n          (∃! l : ℝ, 0 < l ∧ l ^ 4 = l ^ 3 + 2) ∧\n            (∀ (b t u : ℕ),\n                2 ≤ b →\n                  u % 2 = 1 →\n                    b = 2 ^ t * u →\n                      have s := (Real.log ↑u + ↑t * Real.log lam) / Real.log ↑b;\n                      OuroborosChallenge.suffixClosure1 b ⊆ Set.Icc 0 1 ∧ dimH (OuroborosChallenge.suffixClosure1 b) = ENNReal.ofReal s ∧ OuroborosChallenge.lowerBoxDim (OuroborosChallenge.suffixClosure1 b) = s ∧ OuroborosChallenge.upperBoxDim (OuroborosChallenge.suffixClosure1 b) = s ∧ Filter.Tendsto (fun (δ : ℝ) => Real.log ↑(OuroborosChallenge.boxCoverNumber (OuroborosChallenge.suffixClosure1 b) δ) / Real.log (1 / δ)) (nhdsWithin 0 (Set.Ioi 0)) (nhds s) ∧ OuroborosChallenge.suffixClosure5 b = Set.Icc 0 1) ∧\n              (have s2 := Real.log lam / Real.log 2;\n                dimH (OuroborosChallenge.suffixClosure1 2) = ENNReal.ofReal s2 ∧ 626382135 / 1000000000 < s2 ∧ s2 < 626382145 / 1000000000 ∧ 6245 / 10000 < s2) ∧\n                (have s10 := (Real.log 5 + Real.log lam) / Real.log 10;\n                  dimH (OuroborosChallenge.suffixClosure1 10) = ENNReal.ofReal s10 ∧ 887529815 / 1000000000 < s10 ∧ s10 < 887529825 / 1000000000) ∧\n                  dimH (OuroborosChallenge.suffixClosure1 7) = ENNReal.ofReal 1 ∧ OuroborosChallenge.suffixClosure1 7 = Set.Icc 0 1",
       "OuroborosChallenge.thm_basin_sharp": "(∀ (X : ℝ), 1 ≤ X → 806 / 10000 * (X / 31) ^ (399 / 800) ≤ ↑(OuroborosChallenge.N1 ⌊X⌋₊) ∧ 145 / 10000 * X ^ (399 / 800) ≤ ↑(OuroborosChallenge.N1 ⌊X⌋₊)) ∧\n  (∃ (C : ℝ), 0 < C ∧ ∀ (X : ℝ), 1 ≤ X → ↑(OuroborosChallenge.N1 ⌊X⌋₊) ≤ C * X ^ (6245 / 10000)) ∧\n    (∃ (a : ℝ),\n        (0 < a ∧ a < 1 ∧ a + 2 * a ^ 4 = 1) ∧\n          have β := -Real.logb 2 a;\n          Filter.limsup (fun (X : ℝ) => Real.log ↑(OuroborosChallenge.N1 ⌊X⌋₊) / Real.log X) Filter.atTop ≤ 6245 / 10000 ∧ 6245 / 10000 < β ∧ 626382135 / 1000000000 < β ∧ β < 626382145 / 1000000000 ∧ dimH (closure OuroborosChallenge.B1Padic) = ENNReal.ofReal β ∧ ENNReal.ofReal (6245 / 10000) < dimH (closure OuroborosChallenge.B1Padic)) ∧\n      (∀ (X : ℕ), 3 ≤ X → 98959 / (2269527 * 3 ^ (13 / 20)) * ↑X ^ (13 / 20) ≤ ↑(OuroborosChallenge.N5 X) ∧ 2134 / 100000 * ↑X ^ (13 / 20) < ↑(OuroborosChallenge.N5 X)) ∧ ∃ (C : ℝ), 0 < C ∧ ∀ (X : ℕ), 3 ≤ X → ↑(OuroborosChallenge.N1 X) / ↑(OuroborosChallenge.N5 X) ≤ C * ↑X ^ (-255 / 10000)",
       "OuroborosChallenge.thm_odd_survey": "(∀ (b : ℕ), 3 ≤ b → b % 2 = 1 → 1 / ↑b ≤ OuroborosChallenge.oddTrapMass b ∧ 0 ≤ OuroborosChallenge.oddRunMass b ∧ OuroborosChallenge.oddTrapMass b + OuroborosChallenge.oddRunMass b ≤ 1 ∧ (∀ ε > 0, ∀ᶠ (N : ℕ) in Filter.atTop, OuroborosChallenge.oddTrapMass b - ε ≤ OuroborosChallenge.countFrac (OuroborosChallenge.ZSet b) N) ∧ (∀ ε > 0, ∀ᶠ (N : ℕ) in Filter.atTop, OuroborosChallenge.oddRunMass b - ε ≤ OuroborosChallenge.countFrac (OuroborosChallenge.DivSet b) N) ∧ (OuroborosChallenge.oddTrapMass b + OuroborosChallenge.oddRunMass b = 1 → Filter.Tendsto (OuroborosChallenge.countFrac (OuroborosChallenge.ZSet b)) Filter.atTop (nhds (OuroborosChallenge.oddTrapMass b)) ∧ Filter.Tendsto (OuroborosChallenge.countFrac (OuroborosChallenge.RSet b)) Filter.atTop (nhds (OuroborosChallenge.oddTrapMass b)) ∧ Filter.Tendsto (OuroborosChallenge.countFrac (OuroborosChallenge.DivSet b)) Filter.atTop (nhds (OuroborosChallenge.oddRunMass b)) ∧ ∃ (qτ : ℚ) (qρ : ℚ), ↑qτ = OuroborosChallenge.oddTrapMass b ∧ ↑qρ = OuroborosChallenge.oddRunMass b ∧ qτ + qρ = 1)) ∧ OuroborosChallenge.allOddBases1999.card = 999 ∧ ∃ (trapOnlyBases : Finset ℕ) (splitBases : Finset ℕ), trapOnlyBases ⊆ OuroborosChallenge.allOddBases1999 ∧ splitBases ⊆ OuroborosChallenge.allOddBases1999 ∧ Disjoint trapOnlyBases splitBases ∧ trapOnlyBases.card = 27 ∧ splitBases.card = 878 ∧ (trapOnlyBases ∪ splitBases).card = 905 ∧ (∀ b ∈ trapOnlyBases, OuroborosChallenge.oddTrapMass b = 1 ∧ OuroborosChallenge.oddRunMass b = 0 ∧ OuroborosChallenge.oddTrapMass b + OuroborosChallenge.oddRunMass b = 1 ∧ Filter.Tendsto (OuroborosChallenge.countFrac (OuroborosChallenge.ZSet b)) Filter.atTop (nhds 1) ∧ Filter.Tendsto (OuroborosChallenge.countFrac (OuroborosChallenge.RSet b)) Filter.atTop (nhds 1) ∧ Filter.Tendsto (OuroborosChallenge.countFrac (OuroborosChallenge.DivSet b)) Filter.atTop (nhds 0)) ∧ ∀ b ∈ splitBases, 0 < OuroborosChallenge.oddTrapMass b ∧ 0 < OuroborosChallenge.oddRunMass b ∧ OuroborosChallenge.oddTrapMass b + OuroborosChallenge.oddRunMass b = 1 ∧ (∃ (qτ : ℚ) (qρ : ℚ), ↑qτ = OuroborosChallenge.oddTrapMass b ∧ ↑qρ = OuroborosChallenge.oddRunMass b ∧ qτ + qρ = 1) ∧ Filter.Tendsto (OuroborosChallenge.countFrac (OuroborosChallenge.ZSet b)) Filter.atTop (nhds (OuroborosChallenge.oddTrapMass b)) ∧ Filter.Tendsto (OuroborosChallenge.countFrac (OuroborosChallenge.RSet b)) Filter.atTop (nhds (OuroborosChallenge.oddTrapMass b)) ∧ Filter.Tendsto (OuroborosChallenge.countFrac (OuroborosChallenge.DivSet b)) Filter.atTop (nhds (OuroborosChallenge.oddRunMass b))",
-      "OuroborosChallenge.thm_odd_table_examples": "(OuroborosChallenge.oddTrapMass 3 = 1 / 3 ∧ OuroborosChallenge.oddRunMass 3 = 2 / 3) ∧ (OuroborosChallenge.oddTrapMass 5 = 1 ∧ OuroborosChallenge.oddRunMass 5 = 0) ∧ (OuroborosChallenge.oddTrapMass 7 = 1 / 7 ∧ OuroborosChallenge.oddRunMass 7 = 0) ∧ OuroborosChallenge.oddTrapMass 13 = 13210 / 16991 ∧ OuroborosChallenge.oddRunMass 13 = 3781 / 16991 ∧ Filter.Tendsto (OuroborosChallenge.countFrac (OuroborosChallenge.ZSet 13)) Filter.atTop (nhds (13210 / 16991)) ∧ Filter.Tendsto (OuroborosChallenge.countFrac (OuroborosChallenge.RSet 13)) Filter.atTop (nhds (13210 / 16991)) ∧ Filter.Tendsto (OuroborosChallenge.countFrac (OuroborosChallenge.DivSet 13)) Filter.atTop (nhds (3781 / 16991))"
+      "OuroborosChallenge.thm_odd_table_examples": "(OuroborosChallenge.oddTrapMass 3 = 1 / 3 ∧ OuroborosChallenge.oddRunMass 3 = 2 / 3) ∧ (OuroborosChallenge.oddTrapMass 5 = 1 ∧ OuroborosChallenge.oddRunMass 5 = 0) ∧ (OuroborosChallenge.oddTrapMass 7 = 1 / 7 ∧ OuroborosChallenge.oddRunMass 7 = 0) ∧ OuroborosChallenge.oddTrapMass 13 = 13210 / 16991 ∧ OuroborosChallenge.oddRunMass 13 = 3781 / 16991 ∧ Filter.Tendsto (OuroborosChallenge.countFrac (OuroborosChallenge.ZSet 13)) Filter.atTop (nhds (13210 / 16991)) ∧ Filter.Tendsto (OuroborosChallenge.countFrac (OuroborosChallenge.RSet 13)) Filter.atTop (nhds (13210 / 16991)) ∧ Filter.Tendsto (OuroborosChallenge.countFrac (OuroborosChallenge.DivSet 13)) Filter.atTop (nhds (3781 / 16991))",
+      "OuroborosChallenge.thm_cantor_upper_prefactor": "∀ (a : ℝ),\n  0 < a →\n    a < 1 →\n      a + 2 * a ^ 4 = 1 →\n        have β := -Real.logb 2 a;\n        ∀ (X : ℝ), 31 ≤ X → ↑(OuroborosChallenge.N1 ⌊X⌋₊) < (1 + a) / ((1 - a) * 15 ^ β) * X ^ β ∧ (1 + a) / ((1 - a) * 15 ^ β) * X ^ β < 858 / 1000 * X ^ β",
+      "OuroborosChallenge.cycle_m_le_8_classification": "∀ {m : ℕ} (C : OuroborosChallenge.OddCycle m), m ≤ 8 → (∀ (i : Fin m), C.x i = 1 ∧ C.k i = 1) ∨ 2 ∣ m ∧ ((∀ (i : Fin m), if ↑i % 2 = 0 then C.x i = 5 ∧ C.k i = 1 else C.x i = 13 ∧ C.k i = 3) ∨ ∀ (i : Fin m), if ↑i % 2 = 0 then C.x i = 13 ∧ C.k i = 3 else C.x i = 5 ∧ C.k i = 1)",
+      "OuroborosChallenge.thm_basin1_lower_explicit": "∃ (a₁ : ℝ) (a : ℝ),\n  (0 < a₁ ∧ a₁ < 1 ∧ a₁ + a₁ ^ 4 = 1) ∧\n    (∃! x : ℝ, 0 < x ∧ x < 1 ∧ x + x ^ 4 = 1) ∧\n      (0 < a ∧ a < 1 ∧ a + 2 * a ^ 4 = 1) ∧\n        (∃! x : ℝ, 0 < x ∧ x < 1 ∧ x + 2 * x ^ 4 = 1) ∧\n          have γ := -Real.logb 2 a₁;\n          have β := -Real.logb 2 a;\n          ∀ (X : ℝ), 1 ≤ X → a₁ ^ 9 * X ^ γ ≤ ↑(OuroborosChallenge.N1 ⌊X⌋₊) ∧ ↑(OuroborosChallenge.N1 ⌊X⌋₊) ≤ X ^ β"
     },
     "statement_sha256": {
       "OuroborosChallenge.prop_base4_reaches_three_iff": "1db1eceb664efb7a14ee4d949f267400b6b98f4c63fe2e350b5a5030554e6367",
@@ -10332,13 +10485,11 @@
       "OuroborosChallenge.lem_base17_runaway": "c1af93a40d248c7c528cfc1d4b6de57cc0c3b78bdb1a3060dea019ac30ba2e3e",
       "OuroborosChallenge.thm_odd_densities_rootless": "b974571b113175b3ac5921f7bad40c5af85d1c8ec1c166c52662f6bbb561dffb",
       "OuroborosChallenge.cycle_n5_eq_n3_add_n7": "6bc62fc1b3c997575ed9de9b4a08fbeb156720b90d8fa550c26742c72e21d098",
-      "OuroborosChallenge.lem_halving_budget": "bd81c0819b2e2547a13af38a3668cbeacf3e082c0cc66a1e30eceba3e3daeb5c",
+      "OuroborosChallenge.lem_halving_budget": "72196d76adc3055be178a22eae272330182bc0bfea59e670a1c7d6f1ac8b2415",
       "OuroborosChallenge.thm_cycle_tail_64000": "e875125dd1943d25e874a8a591fd1bff4fe072fd3ea41e2c8edc3ca01ae6dd5b",
       "OuroborosChallenge.cycle_m1_unique": "97e5a7810bb5b479e7170e92b224bf252a92a833830dafbb6a428ce2827300ff",
       "OuroborosChallenge.cycle_m2_classification": "52eb8aa8eaa7ef7e3a79f7efd4dc3dc3aac4381db1ff4e864eb7cd41d96c2b04",
       "OuroborosChallenge.cycle_m3_unique": "578e56da8c1183097214c5b581db8a35fc94279a652f77e41574154105600a07",
-      "OuroborosChallenge.f_cycle_one": "8e9a83de53529a901e817d8f3129e7b719c663d380dfa5f64654b9b61829779e",
-      "OuroborosChallenge.f_cycle_five": "19809170c7afac750423bf4de4f89ce575c5103c99a630570a79b23aeffe172c",
       "OuroborosChallenge.digitValPos": "e5f5577b5c2d803ae4489cf8f75dde9de2c77740032b798c5a9e041941d8ce9c",
       "OuroborosChallenge.digitValDvd1575": "d55484309a14bd9ffa0df791006502bfe35da31b367a5ac4d6fda2fb92a1f2c9",
       "OuroborosChallenge.lem_weighted_tree3": "ca8ec7641204b5c7bcf134a3c86a4ee7733f15f8811fd55c28bae6331cec4430",
@@ -10350,7 +10501,10 @@
       "OuroborosChallenge.cor_suffix_dimension": "0fb166cc7a0a7a6cdab01e2e93a80a5f908f3f0cf459d9e52293ddd713448445",
       "OuroborosChallenge.thm_basin_sharp": "94763720e01e90864c3076ee63d99da60be8473644cf94b7b6d047f182c2d041",
       "OuroborosChallenge.thm_odd_survey": "f18ce7648d8f01c93daa2359129e076e4b29c8d3bc1230ca5a8548c68dced28c",
-      "OuroborosChallenge.thm_odd_table_examples": "31a5a10d31e82bf6c1186ef86686f29c23637a03dfe7e1101d58cc817959b225"
+      "OuroborosChallenge.thm_odd_table_examples": "31a5a10d31e82bf6c1186ef86686f29c23637a03dfe7e1101d58cc817959b225",
+      "OuroborosChallenge.thm_cantor_upper_prefactor": "274da56a440d33df5d03bc66ba3b975bff85ced91fb70c4949ec79f966b42e11",
+      "OuroborosChallenge.cycle_m_le_8_classification": "40280370d5d3b5caf7e6aa7dfb19ffbe61690ffcae7ae4cdbb91d8c4226b3536",
+      "OuroborosChallenge.thm_basin1_lower_explicit": "ee049420f58cc181ff2055fc1b55268497a5954f2aa040ce0d68b020832502ca"
     },
     "binders": {
       "OuroborosChallenge.prop_base4_reaches_three_iff": 1,
@@ -10379,8 +10533,6 @@
       "OuroborosChallenge.cycle_m1_unique": 1,
       "OuroborosChallenge.cycle_m2_classification": 1,
       "OuroborosChallenge.cycle_m3_unique": 2,
-      "OuroborosChallenge.f_cycle_one": 0,
-      "OuroborosChallenge.f_cycle_five": 0,
       "OuroborosChallenge.digitValPos": 1,
       "OuroborosChallenge.digitValDvd1575": 1,
       "OuroborosChallenge.lem_weighted_tree3": 20,
@@ -10392,7 +10544,53 @@
       "OuroborosChallenge.cor_suffix_dimension": 0,
       "OuroborosChallenge.thm_basin_sharp": 0,
       "OuroborosChallenge.thm_odd_survey": 0,
-      "OuroborosChallenge.thm_odd_table_examples": 0
+      "OuroborosChallenge.thm_odd_table_examples": 0,
+      "OuroborosChallenge.thm_cantor_upper_prefactor": 6,
+      "OuroborosChallenge.cycle_m_le_8_classification": 3,
+      "OuroborosChallenge.thm_basin1_lower_explicit": 0
+    },
+    "witness_coverage": {
+      "OuroborosChallenge.prop_base4_reaches_three_iff": "inapplicable",
+      "OuroborosChallenge.prop_base4_iff_collatz": "inapplicable",
+      "OuroborosChallenge.prop_base2_reaches_one": "required",
+      "OuroborosChallenge.prop_base5_reaches_one": "required",
+      "OuroborosChallenge.thm_terras_bound": "required",
+      "OuroborosChallenge.thm_terras_density_one": "required",
+      "OuroborosChallenge.thm_residue_law": "required",
+      "OuroborosChallenge.thm_basin1_lower": "inapplicable",
+      "OuroborosChallenge.thm_basin1_upper_explicit": "required",
+      "OuroborosChallenge.thm_basin1_density_zero": "required",
+      "OuroborosChallenge.thm_basin5_tight": "required",
+      "OuroborosChallenge.cor_basin_separation_unconditional": "required",
+      "OuroborosChallenge.cor_basin_separation_tendsto_zero_unconditional": "required",
+      "OuroborosChallenge.thm_even_bases": "required",
+      "OuroborosChallenge.prop_near_zero_band": "required",
+      "OuroborosChallenge.cor_drift_growth": "required",
+      "OuroborosChallenge.prop_odd_runaway": "required",
+      "OuroborosChallenge.thm_odd_trapdoor_rootless": "required",
+      "OuroborosChallenge.lem_base17_runaway": "required",
+      "OuroborosChallenge.thm_odd_densities_rootless": "required",
+      "OuroborosChallenge.cycle_n5_eq_n3_add_n7": "required",
+      "OuroborosChallenge.lem_halving_budget": "required",
+      "OuroborosChallenge.thm_cycle_tail_64000": "required",
+      "OuroborosChallenge.cycle_m1_unique": "required",
+      "OuroborosChallenge.cycle_m2_classification": "required",
+      "OuroborosChallenge.cycle_m3_unique": "required",
+      "OuroborosChallenge.digitValPos": "inapplicable",
+      "OuroborosChallenge.digitValDvd1575": "inapplicable",
+      "OuroborosChallenge.lem_weighted_tree3": "required",
+      "OuroborosChallenge.thm_basin5_sharp": "required",
+      "OuroborosChallenge.thm_basin5_sharp_gt": "required",
+      "OuroborosChallenge.thm_even_stopping": "required",
+      "OuroborosChallenge.thm_cantor": "inapplicable",
+      "OuroborosChallenge.thm_suffix_class": "required",
+      "OuroborosChallenge.cor_suffix_dimension": "inapplicable",
+      "OuroborosChallenge.thm_basin_sharp": "inapplicable",
+      "OuroborosChallenge.thm_odd_survey": "inapplicable",
+      "OuroborosChallenge.thm_odd_table_examples": "inapplicable",
+      "OuroborosChallenge.thm_cantor_upper_prefactor": "required",
+      "OuroborosChallenge.cycle_m_le_8_classification": "required",
+      "OuroborosChallenge.thm_basin1_lower_explicit": "inapplicable"
     },
     "nonvacuity": {
       "OuroborosChallenge.prop_base4_reaches_three_iff": "∃ (y : ℕ), True",
@@ -10421,8 +10619,6 @@
       "OuroborosChallenge.cycle_m1_unique": "∃ (C : OuroborosChallenge.OddCycle 1), True",
       "OuroborosChallenge.cycle_m2_classification": "∃ (C : OuroborosChallenge.OddCycle 2), True",
       "OuroborosChallenge.cycle_m3_unique": "∃ (C : OuroborosChallenge.OddCycle 3) (i : Fin 3), True",
-      "OuroborosChallenge.f_cycle_one": "True",
-      "OuroborosChallenge.f_cycle_five": "True",
       "OuroborosChallenge.digitValPos": "∃ (i : Fin 5), True",
       "OuroborosChallenge.digitValDvd1575": "∃ (i : Fin 5), True",
       "OuroborosChallenge.lem_weighted_tree3": "∃ (Q : ℕ) (Vmax : ℕ) (hQ1575 : 1575 ∣ Q) (hQpos : 0 < Q) (s : ℝ) (L : ℝ) (_ : 0 < s) (_ : 0 < L) (w : OuroborosChallenge.TypeId Q → ℝ) (_ : ∀ (t : OuroborosChallenge.TypeId Q), 0 ≤ w t) (_ : ∀ (t : OuroborosChallenge.TypeId Q) (R : Fin Q), ↑R % (Q / OuroborosChallenge.digitVal t.fst) = ↑t.snd → w t ≤ ∑ mv ∈ OuroborosChallenge.movesOf Q Vmax R, (↑(OuroborosChallenge.digitVal mv.1) / 2 ^ (↑mv.2 + 1)) ^ s * w (OuroborosChallenge.childType Q Vmax hQ1575 hQpos R mv)) (_ : ∀ (R : Fin Q), ∑ mv ∈ OuroborosChallenge.movesOf Q Vmax R, w (OuroborosChallenge.childType Q Vmax hQ1575 hQpos R mv) ≤ L) (o : ℕ) (X : ℕ) (_ : 0 < o) (_ : o % 2 = 1) (_ : OuroborosChallenge.Reaches OuroborosChallenge.f o 3) (_ : o ≤ X) (t : OuroborosChallenge.TypeId Q) (_ : o % (Q / OuroborosChallenge.digitVal t.fst) = ↑t.snd), True",
@@ -10434,7 +10630,10 @@
       "OuroborosChallenge.cor_suffix_dimension": "True",
       "OuroborosChallenge.thm_basin_sharp": "True",
       "OuroborosChallenge.thm_odd_survey": "True",
-      "OuroborosChallenge.thm_odd_table_examples": "True"
+      "OuroborosChallenge.thm_odd_table_examples": "True",
+      "OuroborosChallenge.thm_cantor_upper_prefactor": "∃ (a : ℝ) (_ : 0 < a) (_ : a < 1) (_ : a + 2 * a ^ 4 = 1) (X : ℝ) (_ : 31 ≤ X), True",
+      "OuroborosChallenge.cycle_m_le_8_classification": "∃ (m : ℕ) (C : OuroborosChallenge.OddCycle m) (_ : m ≤ 8), True",
+      "OuroborosChallenge.thm_basin1_lower_explicit": "True"
     },
     "witnesses": {
       "OuroborosChallenge.cor_basin_separation_tendsto_zero_unconditional": [
@@ -10464,20 +10663,15 @@
       "OuroborosChallenge.cycle_m3_unique": [
         "OuroborosSanity.cycle_m3_unique_nonvacuous"
       ],
+      "OuroborosChallenge.cycle_m_le_8_classification": [
+        "OuroborosSanity.cycle_m_le_8_classification_nonvacuous"
+      ],
       "OuroborosChallenge.cycle_n5_eq_n3_add_n7": [
         "OuroborosSanity.cycle_n5_eq_n3_add_n7_nonvacuous",
         "OuroborosSanity.lem_halving_budget_nonvacuous"
       ],
-      "OuroborosChallenge.digitValDvd1575": [
-        "OuroborosSanity.digitValDvd1575_nonvacuous",
-        "OuroborosSanity.digitValPos_nonvacuous"
-      ],
-      "OuroborosChallenge.digitValPos": [
-        "OuroborosSanity.digitValDvd1575_nonvacuous",
-        "OuroborosSanity.digitValPos_nonvacuous"
-      ],
-      "OuroborosChallenge.f_cycle_five": [],
-      "OuroborosChallenge.f_cycle_one": [],
+      "OuroborosChallenge.digitValDvd1575": [],
+      "OuroborosChallenge.digitValPos": [],
       "OuroborosChallenge.lem_base17_runaway": [
         "OuroborosSanity.lem_base17_runaway_nonvacuous"
       ],
@@ -10494,9 +10688,7 @@
         "OuroborosSanity.thm_basin1_upper_explicit_nonvacuous"
       ],
       "OuroborosChallenge.prop_base4_iff_collatz": [],
-      "OuroborosChallenge.prop_base4_reaches_three_iff": [
-        "OuroborosSanity.prop_base4_reaches_three_iff_nonvacuous"
-      ],
+      "OuroborosChallenge.prop_base4_reaches_three_iff": [],
       "OuroborosChallenge.prop_base5_reaches_one": [
         "OuroborosSanity.prop_base2_reaches_one_nonvacuous",
         "OuroborosSanity.prop_base5_reaches_one_nonvacuous",
@@ -10517,6 +10709,7 @@
         "OuroborosSanity.thm_terras_density_one_nonvacuous"
       ],
       "OuroborosChallenge.thm_basin1_lower": [],
+      "OuroborosChallenge.thm_basin1_lower_explicit": [],
       "OuroborosChallenge.thm_basin1_upper_explicit": [
         "OuroborosSanity.prop_base2_reaches_one_nonvacuous",
         "OuroborosSanity.prop_base5_reaches_one_nonvacuous",
@@ -10542,6 +10735,9 @@
       ],
       "OuroborosChallenge.thm_basin_sharp": [],
       "OuroborosChallenge.thm_cantor": [],
+      "OuroborosChallenge.thm_cantor_upper_prefactor": [
+        "OuroborosSanity.thm_cantor_upper_prefactor_nonvacuous"
+      ],
       "OuroborosChallenge.thm_cycle_tail_64000": [],
       "OuroborosChallenge.thm_even_bases": [
         "OuroborosSanity.cor_drift_growth_nonvacuous",
@@ -10623,6 +10819,7 @@
       "OuroborosChallenge.OddCycle.aExp",
       "OuroborosChallenge.OddCycle.n9",
       "OuroborosChallenge.OddCycle.totalHalvings",
+      "OuroborosChallenge.OddCycle.countTrans",
       "OuroborosChallenge.OddCycle.n1",
       "OuroborosChallenge.digitVal",
       "OuroborosChallenge.NTree",
@@ -10685,6 +10882,112 @@
       "OuroborosChallenge.CylSubset",
       "OuroborosChallenge.IsTrapStretch",
       "OuroborosChallenge.OddStretchOutcome.rec",
+      "OuroborosChallenge.oddTrapMass",
+      "OuroborosChallenge.oddTrapStateMass",
+      "OuroborosChallenge.oddTrapProb",
+      "OuroborosChallenge.NoCycleAbove10Pow15"
+    ],
+    "domain_model_surface": [
+      "OuroborosChallenge.T_C",
+      "OuroborosChallenge.f_b",
+      "OuroborosChallenge.Reaches",
+      "OuroborosChallenge.E_k",
+      "OuroborosChallenge.T",
+      "OuroborosChallenge.d",
+      "OuroborosChallenge.countUpTo",
+      "OuroborosChallenge.NoDescent",
+      "OuroborosChallenge.f",
+      "OuroborosChallenge.N1",
+      "OuroborosChallenge.N1All",
+      "OuroborosChallenge.N5",
+      "OuroborosChallenge.N5All",
+      "OuroborosChallenge.HasStationaryDriftIn",
+      "OuroborosChallenge.drift2M",
+      "OuroborosChallenge.oddDigit2M",
+      "OuroborosChallenge.oddDigitNat",
+      "OuroborosChallenge.IsStationary2M",
+      "OuroborosChallenge.P2MOp",
+      "OuroborosChallenge.qStep2M",
+      "OuroborosChallenge.qStepNat",
+      "OuroborosChallenge.hStep2M",
+      "OuroborosChallenge.hStepNat",
+      "OuroborosChallenge.drift4k",
+      "OuroborosChallenge.digit4k",
+      "OuroborosChallenge.IsStationary4k",
+      "OuroborosChallenge.P4kOp",
+      "OuroborosChallenge.next4kB",
+      "OuroborosChallenge.next4kA",
+      "OuroborosChallenge.AllStationaryDriftsSatisfy",
+      "OuroborosChallenge.ZSet",
+      "OuroborosChallenge.countFrac",
+      "OuroborosChallenge.OddCycle.n7",
+      "OuroborosChallenge.OddCycle.countDigit",
+      "OuroborosChallenge.OddCycle",
+      "OuroborosChallenge.finNext",
+      "OuroborosChallenge.OddCycle.n3",
+      "OuroborosChallenge.OddCycle.n5",
+      "OuroborosChallenge.OddCycle.cExp",
+      "OuroborosChallenge.OddCycle.bExp",
+      "OuroborosChallenge.OddCycle.aExp",
+      "OuroborosChallenge.OddCycle.n9",
+      "OuroborosChallenge.OddCycle.totalHalvings",
+      "OuroborosChallenge.OddCycle.countTrans",
+      "OuroborosChallenge.OddCycle.n1",
+      "OuroborosChallenge.digitVal",
+      "OuroborosChallenge.NTree",
+      "OuroborosChallenge.childType",
+      "OuroborosChallenge.TypeId",
+      "OuroborosChallenge.movesOf",
+      "OuroborosChallenge.predCondBool",
+      "OuroborosChallenge.DescentSet",
+      "OuroborosChallenge.p_infty",
+      "OuroborosChallenge.p_k",
+      "OuroborosChallenge.SurvRes",
+      "OuroborosChallenge.affAB",
+      "OuroborosChallenge.T_b",
+      "OuroborosChallenge.D_k",
+      "OuroborosChallenge.HasNaturalDensity",
+      "OuroborosChallenge.HasBoxDim",
+      "OuroborosChallenge.boxCoverNum",
+      "OuroborosChallenge.prependBits",
+      "OuroborosChallenge.Sigma15Bits",
+      "OuroborosChallenge.SigmaBits",
+      "OuroborosChallenge.itin",
+      "OuroborosChallenge.ExitsAt19Or23",
+      "OuroborosChallenge.AllowedMod30",
+      "OuroborosChallenge.InABC",
+      "OuroborosChallenge.affine30",
+      "OuroborosChallenge.B1Padic",
+      "OuroborosChallenge.KCal",
+      "OuroborosChallenge.Survives",
+      "OuroborosChallenge.KrPadic",
+      "OuroborosChallenge.suffixH",
+      "OuroborosChallenge.liveMod30",
+      "OuroborosChallenge.suffixP",
+      "OuroborosChallenge.suffixM",
+      "OuroborosChallenge.InBasin1",
+      "OuroborosChallenge.InBasin5",
+      "OuroborosChallenge.suffixClosure5",
+      "OuroborosChallenge.revExp",
+      "OuroborosChallenge.baseDigit",
+      "OuroborosChallenge.boxCoverNumber",
+      "OuroborosChallenge.upperBoxDim",
+      "OuroborosChallenge.lowerBoxDim",
+      "OuroborosChallenge.suffixClosure1",
+      "OuroborosChallenge.allOddBases1999",
+      "OuroborosChallenge.RSet",
+      "OuroborosChallenge.DivSet",
+      "OuroborosChallenge.oddRunMass",
+      "OuroborosChallenge.oddRunStateMass",
+      "OuroborosChallenge.oddRunProb",
+      "OuroborosChallenge.oddStretchOutcome",
+      "OuroborosChallenge.OddStretchOutcome",
+      "OuroborosChallenge.IsZeroStretch",
+      "OuroborosChallenge.OddCyl",
+      "OuroborosChallenge.cylStep",
+      "OuroborosChallenge.IsCertifiedEscape",
+      "OuroborosChallenge.CylSubset",
+      "OuroborosChallenge.IsTrapStretch",
       "OuroborosChallenge.oddTrapMass",
       "OuroborosChallenge.oddTrapStateMass",
       "OuroborosChallenge.oddTrapProb",
@@ -11181,6 +11484,17 @@
       {
         "file": "Challenge",
         "line": null,
+        "kind": "modulo_operator",
+        "declaration": "OuroborosChallenge.cycle_m_le_8_classification",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
         "kind": "division_operator",
         "declaration": "OuroborosChallenge.cylStep",
         "details": [
@@ -11664,6 +11978,16 @@
       {
         "file": "Challenge",
         "line": null,
+        "kind": "junk_value_api",
+        "declaration": "OuroborosChallenge.thm_basin1_lower_explicit",
+        "details": [
+          "Real.logb"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
         "kind": "division_operator",
         "declaration": "OuroborosChallenge.thm_basin1_upper_explicit",
         "details": [
@@ -11747,6 +12071,27 @@
         "declaration": "OuroborosChallenge.thm_cantor",
         "details": [
           "InfSet.sInf",
+          "Real.logb"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "OuroborosChallenge.thm_cantor_upper_prefactor",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "OuroborosChallenge.thm_cantor_upper_prefactor",
+        "details": [
           "Real.logb"
         ],
         "source": "kernel"
@@ -11908,6 +12253,20 @@
     "orphan_instances": [],
     "sanity_theorems": [
       {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OuroborosChallenge.OddCycle"
+        ],
+        "name": "OuroborosSanity.cycle_m_le_8_classification_nonvacuous",
+        "statement": "∃ (m : ℕ) (x : OuroborosChallenge.OddCycle m) (_ : m ≤ 8), True"
+      },
+      {
         "axioms": [],
         "bad_axioms": [],
         "class": "affirmative",
@@ -11918,16 +12277,6 @@
         ],
         "name": "OuroborosSanity.hStep2M_pos",
         "statement": "↑(OuroborosChallenge.hStep2M 3 OuroborosSanity.hStep2M_pos._proof_1 ⟨1, OuroborosSanity.hStep2M_pos._proof_2⟩) = 2"
-      },
-      {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "OuroborosChallenge.InABC"
-        ],
-        "name": "OuroborosChallenge.InABC.eq_1",
-        "statement": "∀ (n : ℕ), OuroborosChallenge.InABC n = (n % 30 = 1 ∨ n % 30 = 15 ∨ n % 30 = 17)"
       },
       {
         "axioms": [],
@@ -12615,25 +12964,6 @@
         "statement": "3 ∈ OuroborosChallenge.RSet 3"
       },
       {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "OuroborosChallenge.oddTrapProb",
-          "OuroborosChallenge.oddTrapProb.match_1",
-          "OuroborosChallenge.P4kOp._proof_1",
-          "OuroborosChallenge.OddStretchOutcome.casesOn",
-          "OuroborosChallenge.OddStretchOutcome",
-          "OuroborosChallenge.oddStretchOutcome"
-        ],
-        "name": "OuroborosChallenge.oddTrapProb.eq_def",
-        "statement": "∀ (b x x_1 : ℕ),\n  OuroborosChallenge.oddTrapProb b x x_1 =\n    match x, x_1 with\n    | 0, x => 0\n    | m.succ, x => 1 / 2 * OuroborosChallenge.oddTrapProb b m (x * ((b + 1) / 2) % b) + 1 / 2 * OuroborosChallenge.OddStretchOutcome.casesOn (OuroborosChallenge.oddStretchOutcome b x) 1 0 (fun (y : ℕ) => OuroborosChallenge.oddTrapProb b m y) 0"
-      },
-      {
         "axioms": [],
         "bad_axioms": [],
         "class": "affirmative",
@@ -12788,25 +13118,6 @@
         "statement": "OuroborosSanity.cycleOne.n3 ≠ 1"
       },
       {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "OuroborosChallenge.oddRunProb",
-          "OuroborosChallenge.oddTrapProb.match_1",
-          "OuroborosChallenge.P4kOp._proof_1",
-          "OuroborosChallenge.OddStretchOutcome.casesOn",
-          "OuroborosChallenge.OddStretchOutcome",
-          "OuroborosChallenge.oddStretchOutcome"
-        ],
-        "name": "OuroborosChallenge.oddRunProb.eq_def",
-        "statement": "∀ (b x x_1 : ℕ),\n  OuroborosChallenge.oddRunProb b x x_1 =\n    match x, x_1 with\n    | 0, x => 0\n    | m.succ, x => 1 / 2 * OuroborosChallenge.oddRunProb b m (x * ((b + 1) / 2) % b) + 1 / 2 * OuroborosChallenge.OddStretchOutcome.casesOn (OuroborosChallenge.oddStretchOutcome b x) 0 1 (fun (y : ℕ) => OuroborosChallenge.oddRunProb b m y) 0"
-      },
-      {
         "axioms": [],
         "bad_axioms": [],
         "class": "negative",
@@ -12888,18 +13199,6 @@
       },
       {
         "axioms": [
-          "propext"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "OuroborosChallenge.baseDigit"
-        ],
-        "name": "OuroborosChallenge.baseDigit.eq_1",
-        "statement": "∀ (b j n : ℕ), OuroborosChallenge.baseDigit b j n = n / b ^ j % b"
-      },
-      {
-        "axioms": [
           "propext",
           "Classical.choice",
           "Quot.sound"
@@ -12946,24 +13245,6 @@
         ],
         "name": "OuroborosSanity.f_b_pos",
         "statement": "OuroborosChallenge.f_b 4 3 = 10"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "OuroborosChallenge.oddRunProb",
-          "OuroborosChallenge.P4kOp._proof_1",
-          "OuroborosChallenge.OddStretchOutcome.casesOn",
-          "OuroborosChallenge.OddStretchOutcome",
-          "OuroborosChallenge.oddStretchOutcome"
-        ],
-        "name": "OuroborosChallenge.oddRunProb.eq_2",
-        "statement": "∀ (b x m : ℕ), OuroborosChallenge.oddRunProb b m.succ x = 1 / 2 * OuroborosChallenge.oddRunProb b m (x * ((b + 1) / 2) % b) + 1 / 2 * OuroborosChallenge.OddStretchOutcome.casesOn (OuroborosChallenge.oddStretchOutcome b x) 0 1 (fun (y : ℕ) => OuroborosChallenge.oddRunProb b m y) 0"
       },
       {
         "axioms": [
@@ -13050,16 +13331,6 @@
         "statement": "∃ (b : ℕ) (_ : 2 ≤ b) (_ : b % 2 = 0), True"
       },
       {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "OuroborosChallenge.qStep2M"
-        ],
-        "name": "OuroborosChallenge.qStep2M.congr_simp",
-        "statement": "∀ (M : ℕ) (hM : 1 ≤ M) (y y_1 : Fin M), y = y_1 → OuroborosChallenge.qStep2M M hM y = OuroborosChallenge.qStep2M M hM y_1"
-      },
-      {
         "axioms": [
           "propext",
           "Classical.choice",
@@ -13089,6 +13360,21 @@
       },
       {
         "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OuroborosChallenge.OddCycle.countTrans",
+          "OuroborosSanity.cycleFive"
+        ],
+        "name": "OuroborosSanity.countTrans_pos_wrap",
+        "statement": "OuroborosSanity.cycleFive.countTrans 3 5 = 1"
+      },
+      {
+        "axioms": [
           "propext"
         ],
         "bad_axioms": [],
@@ -13113,6 +13399,16 @@
         ],
         "name": "OuroborosSanity.cExp_neg",
         "statement": "OuroborosSanity.cycleFive.cExp ≠ 1"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OuroborosChallenge.f"
+        ],
+        "name": "OuroborosSanity.sanity_pos_f_cycle_one",
+        "statement": "OuroborosChallenge.f^[2] 1 = 1"
       },
       {
         "axioms": [
@@ -13252,6 +13548,21 @@
         ],
         "name": "OuroborosSanity.n7_pos",
         "statement": "OuroborosSanity.cycleFive.n7 = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OuroborosChallenge.OddCycle.countTrans",
+          "OuroborosSanity.cycleFive"
+        ],
+        "name": "OuroborosSanity.countTrans_pos",
+        "statement": "OuroborosSanity.cycleFive.countTrans 5 3 = 1"
       },
       {
         "axioms": [
@@ -13612,20 +13923,6 @@
         "bad_axioms": [],
         "class": "affirmative",
         "constants": [
-          "OuroborosChallenge.IsStationary4k"
-        ],
-        "name": "OuroborosChallenge.IsStationary4k.congr_simp",
-        "statement": "∀ (k : ℕ) (hk : 1 ≤ k) (π π_1 : Fin (2 * k) → ℝ), π = π_1 → OuroborosChallenge.IsStationary4k k hk π = OuroborosChallenge.IsStationary4k k hk π_1"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
           "OuroborosChallenge.OddCycle.n3",
           "OuroborosSanity.cycleFive"
         ],
@@ -13791,17 +14088,6 @@
         "statement": "OuroborosChallenge.suffixP 15 ≠ 1"
       },
       {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "OuroborosChallenge.AllowedMod30",
-          "OuroborosChallenge.InABC"
-        ],
-        "name": "OuroborosChallenge.AllowedMod30.eq_1",
-        "statement": "∀ (n : ℕ), OuroborosChallenge.AllowedMod30 n = (n % 2 = 0 ∨ OuroborosChallenge.InABC n)"
-      },
-      {
         "axioms": [
           "propext",
           "Classical.choice",
@@ -13846,6 +14132,16 @@
         ],
         "name": "OuroborosSanity.predCondBool_pos",
         "statement": "OuroborosChallenge.predCondBool ⟨0, OuroborosSanity.predCondBool_pos._proof_1⟩ 2 = true"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OuroborosChallenge.f"
+        ],
+        "name": "OuroborosSanity.sanity_pos_f_cycle_five",
+        "statement": "OuroborosChallenge.f^[6] 5 = 5"
       },
       {
         "axioms": [
@@ -14173,16 +14469,6 @@
         "axioms": [],
         "bad_axioms": [],
         "class": "affirmative",
-        "constants": [
-          "OuroborosChallenge.prependBits"
-        ],
-        "name": "OuroborosChallenge.prependBits.eq_1",
-        "statement": "∀ (p : List Bool) (x : ℕ → Bool) (j : ℕ), OuroborosChallenge.prependBits p x j = if h : j < p.length then p[j] else x (j - p.length)"
-      },
-      {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "affirmative",
         "constants": [],
         "name": "OuroborosSanity.thm_basin5_sharp_gt_nonvacuous",
         "statement": "∃ (X : ℕ) (_ : 3 ≤ X), True"
@@ -14416,11 +14702,9 @@
         ],
         "bad_axioms": [],
         "class": "affirmative",
-        "constants": [
-          "OuroborosChallenge.IsStationary2M"
-        ],
-        "name": "OuroborosChallenge.IsStationary2M.congr_simp",
-        "statement": "∀ (M : ℕ) (hM : 1 ≤ M) (π π_1 : Fin M → ℝ), π = π_1 → OuroborosChallenge.IsStationary2M M hM π = OuroborosChallenge.IsStationary2M M hM π_1"
+        "constants": [],
+        "name": "OuroborosSanity.thm_cantor_upper_prefactor_nonvacuous",
+        "statement": "∃ (a : ℝ) (_ : 0 < a) (_ : a < 1) (_ : a + 2 * a ^ 4 = 1) (X : ℝ) (_ : 31 ≤ X), True"
       },
       {
         "axioms": [],
@@ -14560,16 +14844,6 @@
         ],
         "name": "OuroborosSanity.IsCertifiedEscape_pos",
         "statement": "OuroborosChallenge.IsCertifiedEscape 3 2"
-      },
-      {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "OuroborosChallenge.hStep2M"
-        ],
-        "name": "OuroborosChallenge.hStep2M.congr_simp",
-        "statement": "∀ (M : ℕ) (hM : 1 ≤ M) (y y_1 : Fin M), y = y_1 → OuroborosChallenge.hStep2M M hM y = OuroborosChallenge.hStep2M M hM y_1"
       },
       {
         "axioms": [
@@ -14755,20 +15029,6 @@
         ],
         "name": "OuroborosSanity.ZSet_neg",
         "statement": "1 ∉ OuroborosChallenge.ZSet 3"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "OuroborosChallenge.oddRunProb"
-        ],
-        "name": "OuroborosChallenge.oddRunProb.eq_1",
-        "statement": "∀ (b x : ℕ), OuroborosChallenge.oddRunProb b 0 x = 0"
       },
       {
         "axioms": [
@@ -15017,20 +15277,6 @@
           "Quot.sound"
         ],
         "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "OuroborosChallenge.oddTrapProb"
-        ],
-        "name": "OuroborosChallenge.oddTrapProb.eq_1",
-        "statement": "∀ (b x : ℕ), OuroborosChallenge.oddTrapProb b 0 x = 0"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
         "class": "negative",
         "constants": [
           "OuroborosChallenge.boxCoverNum"
@@ -15061,23 +15307,6 @@
         "bad_axioms": [],
         "class": "affirmative",
         "constants": [
-          "OuroborosChallenge.P2MOp",
-          "OuroborosChallenge.P4kOp._proof_1",
-          "OuroborosChallenge.hStep2M",
-          "OuroborosChallenge.qStep2M"
-        ],
-        "name": "OuroborosChallenge.P2MOp.eq_1",
-        "statement": "∀ (M : ℕ) (hM : 1 ≤ M) (g : Fin M → ℝ) (y : Fin M), OuroborosChallenge.P2MOp M hM g y = ∑' (v : ℕ), 2 ^ (-(↑v + 1)) * g ((OuroborosChallenge.hStep2M M hM)^[v] (OuroborosChallenge.qStep2M M hM y))"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
           "OuroborosChallenge.KrPadic"
         ],
         "name": "OuroborosSanity.KrPadic_pos",
@@ -15093,6 +15322,21 @@
         ],
         "name": "OuroborosSanity.digitVal_pos",
         "statement": "OuroborosChallenge.digitVal ⟨2, OuroborosSanity.digitVal_pos._proof_1⟩ = 5"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "OuroborosChallenge.OddCycle.countTrans",
+          "OuroborosSanity.cycleFive"
+        ],
+        "name": "OuroborosSanity.countTrans_neg",
+        "statement": "OuroborosSanity.cycleFive.countTrans 5 1 ≠ 1"
       },
       {
         "axioms": [
@@ -15198,24 +15442,6 @@
         "statement": "OuroborosChallenge.affine30 1 0 ≠ 0"
       },
       {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "OuroborosChallenge.oddTrapProb",
-          "OuroborosChallenge.P4kOp._proof_1",
-          "OuroborosChallenge.OddStretchOutcome.casesOn",
-          "OuroborosChallenge.OddStretchOutcome",
-          "OuroborosChallenge.oddStretchOutcome"
-        ],
-        "name": "OuroborosChallenge.oddTrapProb.eq_2",
-        "statement": "∀ (b x m : ℕ), OuroborosChallenge.oddTrapProb b m.succ x = 1 / 2 * OuroborosChallenge.oddTrapProb b m (x * ((b + 1) / 2) % b) + 1 / 2 * OuroborosChallenge.OddStretchOutcome.casesOn (OuroborosChallenge.oddStretchOutcome b x) 1 0 (fun (y : ℕ) => OuroborosChallenge.oddTrapProb b m y) 0"
-      },
-      {
         "axioms": [],
         "bad_axioms": [],
         "class": "negative",
@@ -15287,6 +15513,228 @@
         "statement": "OuroborosChallenge.P4kOp 1 OuroborosSanity.cycleOne._proof_3 (fun (x : Fin (2 * 1)) => 1) ⟨0, OuroborosSanity.next4kA_pos._proof_1⟩ = 1"
       }
     ],
+    "definition_tests": {
+      "affirmative": [
+        "OuroborosSanity.AllStationaryDriftsSatisfy_pos",
+        "OuroborosSanity.AllowedMod30_pos",
+        "OuroborosSanity.B1Padic_pos",
+        "OuroborosSanity.CylSubset_pos",
+        "OuroborosSanity.D_k_pos",
+        "OuroborosSanity.DescentSet_pos",
+        "OuroborosSanity.DivSet_pos",
+        "OuroborosSanity.E_k_pos",
+        "OuroborosSanity.ExitsAt19Or23_pos",
+        "OuroborosSanity.HasBoxDim_pos",
+        "OuroborosSanity.HasNaturalDensity_pos",
+        "OuroborosSanity.HasStationaryDriftIn_pos",
+        "OuroborosSanity.InABC_pos",
+        "OuroborosSanity.InBasin1_pos",
+        "OuroborosSanity.InBasin5_pos",
+        "OuroborosSanity.IsCertifiedEscape_pos",
+        "OuroborosSanity.IsStationary2M_pos",
+        "OuroborosSanity.IsStationary4k_pos",
+        "OuroborosSanity.IsTrapStretch_pos",
+        "OuroborosSanity.IsZeroStretch_pos",
+        "OuroborosSanity.KCal_pos",
+        "OuroborosSanity.KrPadic_pos",
+        "OuroborosSanity.N1All_pos",
+        "OuroborosSanity.N1_pos",
+        "OuroborosSanity.N5All_pos",
+        "OuroborosSanity.N5_pos",
+        "OuroborosSanity.NTree_pos",
+        "OuroborosSanity.NoDescent_pos",
+        "OuroborosSanity.OddCycle_pos",
+        "OuroborosSanity.P2MOp_pos",
+        "OuroborosSanity.P4kOp_pos",
+        "OuroborosSanity.RSet_pos",
+        "OuroborosSanity.Reaches_pos",
+        "OuroborosSanity.Sigma15Bits_pos",
+        "OuroborosSanity.SigmaBits_pos",
+        "OuroborosSanity.SurvRes_pos",
+        "OuroborosSanity.Survives_pos",
+        "OuroborosSanity.T_C_pos",
+        "OuroborosSanity.T_b_pos",
+        "OuroborosSanity.T_one_fixed",
+        "OuroborosSanity.T_pos",
+        "OuroborosSanity.ZSet_pos",
+        "OuroborosSanity.aExp_pos",
+        "OuroborosSanity.affAB_pos",
+        "OuroborosSanity.affine30_pos",
+        "OuroborosSanity.allOddBases1999_pos",
+        "OuroborosSanity.bExp_pos",
+        "OuroborosSanity.baseDigit_pos",
+        "OuroborosSanity.boxCoverNum_pos",
+        "OuroborosSanity.boxCoverNum_singleton_one",
+        "OuroborosSanity.boxCoverNumber_pos",
+        "OuroborosSanity.boxCoverNumber_singleton_one",
+        "OuroborosSanity.cExp_pos",
+        "OuroborosSanity.childType_pos",
+        "OuroborosSanity.countDigit_pos",
+        "OuroborosSanity.countFrac_pos",
+        "OuroborosSanity.countTrans_pos",
+        "OuroborosSanity.countTrans_pos_wrap",
+        "OuroborosSanity.countUpTo_pos",
+        "OuroborosSanity.cylStep_3_1_1",
+        "OuroborosSanity.cylStep_3_2_orbit",
+        "OuroborosSanity.cylStep_pos",
+        "OuroborosSanity.d_pos",
+        "OuroborosSanity.digit4k_pos",
+        "OuroborosSanity.digitVal_pos",
+        "OuroborosSanity.drift2M_pos",
+        "OuroborosSanity.drift4k_pos",
+        "OuroborosSanity.f_b_pos",
+        "OuroborosSanity.f_cycle_five_orbit",
+        "OuroborosSanity.f_cycle_one_orbit",
+        "OuroborosSanity.f_pos",
+        "OuroborosSanity.fb3_five_runaway",
+        "OuroborosSanity.fb3_one_orbit",
+        "OuroborosSanity.finNext_pos",
+        "OuroborosSanity.hStep2M_pos",
+        "OuroborosSanity.hStepNat_pos",
+        "OuroborosSanity.itin_pos",
+        "OuroborosSanity.liveMod30_pos",
+        "OuroborosSanity.lowerBoxDim_pos",
+        "OuroborosSanity.movesOf_pos",
+        "OuroborosSanity.n1_pos",
+        "OuroborosSanity.n3_pos",
+        "OuroborosSanity.n5_pos",
+        "OuroborosSanity.n7_pos",
+        "OuroborosSanity.n9_pos",
+        "OuroborosSanity.next4kA_pos",
+        "OuroborosSanity.next4kB_pos",
+        "OuroborosSanity.oddDigit2M_pos",
+        "OuroborosSanity.oddDigitNat_pos",
+        "OuroborosSanity.oddRunMass_pos",
+        "OuroborosSanity.oddRunProb_bounds",
+        "OuroborosSanity.oddRunProb_pos",
+        "OuroborosSanity.oddRunStateMass_pos",
+        "OuroborosSanity.oddStretchOutcome_3_2",
+        "OuroborosSanity.oddStretchOutcome_pos",
+        "OuroborosSanity.oddTrapMass_pos",
+        "OuroborosSanity.oddTrapProb_bounds",
+        "OuroborosSanity.oddTrapProb_pos",
+        "OuroborosSanity.oddTrapStateMass_pos",
+        "OuroborosSanity.p_infty_pos",
+        "OuroborosSanity.p_k_pos",
+        "OuroborosSanity.predCondBool_pos",
+        "OuroborosSanity.prependBits_pos",
+        "OuroborosSanity.qStep2M_pos",
+        "OuroborosSanity.qStepNat_pos",
+        "OuroborosSanity.revExp_digit_eq",
+        "OuroborosSanity.revExp_pos",
+        "OuroborosSanity.sanity_pos_f_cycle_five",
+        "OuroborosSanity.sanity_pos_f_cycle_one",
+        "OuroborosSanity.suffixClosure1_pos",
+        "OuroborosSanity.suffixClosure5_pos",
+        "OuroborosSanity.suffixH_pos",
+        "OuroborosSanity.suffixM_pos",
+        "OuroborosSanity.suffixP_pos",
+        "OuroborosSanity.totalHalvings_pos",
+        "OuroborosSanity.upperBoxDim_pos"
+      ],
+      "negative": [
+        "OuroborosSanity.AllStationaryDriftsSatisfy_neg",
+        "OuroborosSanity.AllowedMod30_neg",
+        "OuroborosSanity.B1Padic_neg",
+        "OuroborosSanity.CylSubset_neg",
+        "OuroborosSanity.D_k_neg",
+        "OuroborosSanity.DescentSet_neg",
+        "OuroborosSanity.DivSet_neg",
+        "OuroborosSanity.E_k_neg",
+        "OuroborosSanity.ExitsAt19Or23_neg",
+        "OuroborosSanity.HasBoxDim_neg",
+        "OuroborosSanity.HasNaturalDensity_neg",
+        "OuroborosSanity.HasStationaryDriftIn_neg",
+        "OuroborosSanity.InABC_neg",
+        "OuroborosSanity.InBasin1_neg",
+        "OuroborosSanity.InBasin5_neg",
+        "OuroborosSanity.IsCertifiedEscape_neg",
+        "OuroborosSanity.IsStationary2M_neg",
+        "OuroborosSanity.IsStationary4k_neg",
+        "OuroborosSanity.IsTrapStretch_neg",
+        "OuroborosSanity.IsZeroStretch_neg",
+        "OuroborosSanity.KCal_neg",
+        "OuroborosSanity.KrPadic_neg",
+        "OuroborosSanity.N1All_neg",
+        "OuroborosSanity.N1_neg",
+        "OuroborosSanity.N5All_neg",
+        "OuroborosSanity.N5_neg",
+        "OuroborosSanity.NTree_neg",
+        "OuroborosSanity.NoDescent_neg",
+        "OuroborosSanity.OddCycle_neg",
+        "OuroborosSanity.P2MOp_neg",
+        "OuroborosSanity.P4kOp_neg",
+        "OuroborosSanity.RSet_neg",
+        "OuroborosSanity.Reaches_neg",
+        "OuroborosSanity.Sigma15Bits_neg",
+        "OuroborosSanity.SigmaBits_neg",
+        "OuroborosSanity.SurvRes_neg",
+        "OuroborosSanity.Survives_neg",
+        "OuroborosSanity.T_C_neg",
+        "OuroborosSanity.T_b_neg",
+        "OuroborosSanity.T_neg",
+        "OuroborosSanity.ZSet_neg",
+        "OuroborosSanity.aExp_neg",
+        "OuroborosSanity.affAB_neg",
+        "OuroborosSanity.affine30_neg",
+        "OuroborosSanity.allOddBases1999_neg",
+        "OuroborosSanity.bExp_neg",
+        "OuroborosSanity.baseDigit_neg",
+        "OuroborosSanity.boxCoverNum_neg",
+        "OuroborosSanity.boxCoverNumber_neg",
+        "OuroborosSanity.cExp_neg",
+        "OuroborosSanity.childType_neg",
+        "OuroborosSanity.countDigit_neg",
+        "OuroborosSanity.countFrac_neg",
+        "OuroborosSanity.countTrans_neg",
+        "OuroborosSanity.countUpTo_neg",
+        "OuroborosSanity.cylStep_neg",
+        "OuroborosSanity.d_neg",
+        "OuroborosSanity.digit4k_neg",
+        "OuroborosSanity.digitVal_neg",
+        "OuroborosSanity.drift2M_neg",
+        "OuroborosSanity.drift4k_neg",
+        "OuroborosSanity.f_b_neg",
+        "OuroborosSanity.f_neg",
+        "OuroborosSanity.finNext_neg",
+        "OuroborosSanity.hStep2M_neg",
+        "OuroborosSanity.hStepNat_neg",
+        "OuroborosSanity.itin_neg",
+        "OuroborosSanity.liveMod30_neg",
+        "OuroborosSanity.lowerBoxDim_neg",
+        "OuroborosSanity.movesOf_neg",
+        "OuroborosSanity.n1_neg",
+        "OuroborosSanity.n3_neg",
+        "OuroborosSanity.n5_neg",
+        "OuroborosSanity.n7_neg",
+        "OuroborosSanity.n9_neg",
+        "OuroborosSanity.next4kA_neg",
+        "OuroborosSanity.next4kB_neg",
+        "OuroborosSanity.oddDigit2M_neg",
+        "OuroborosSanity.oddDigitNat_neg",
+        "OuroborosSanity.oddRunMass_neg",
+        "OuroborosSanity.oddRunProb_neg",
+        "OuroborosSanity.oddRunStateMass_neg",
+        "OuroborosSanity.oddStretchOutcome_neg",
+        "OuroborosSanity.oddTrapMass_neg",
+        "OuroborosSanity.oddTrapProb_neg",
+        "OuroborosSanity.oddTrapStateMass_neg",
+        "OuroborosSanity.p_infty_neg",
+        "OuroborosSanity.p_k_neg",
+        "OuroborosSanity.predCondBool_neg",
+        "OuroborosSanity.prependBits_neg",
+        "OuroborosSanity.qStep2M_neg",
+        "OuroborosSanity.qStepNat_neg",
+        "OuroborosSanity.revExp_neg",
+        "OuroborosSanity.suffixClosure1_neg",
+        "OuroborosSanity.suffixClosure5_neg",
+        "OuroborosSanity.suffixH_neg",
+        "OuroborosSanity.suffixM_neg",
+        "OuroborosSanity.suffixP_neg",
+        "OuroborosSanity.totalHalvings_neg",
+        "OuroborosSanity.upperBoxDim_neg"
+      ]
+    },
     "open_problems": {
       "OuroborosChallenge.NoCycleAbove10Pow15": {
         "statement": "∀ (m : ℕ) (C : OuroborosChallenge.OddCycle m), ¬∀ (i : Fin m), 10 ^ 15 ≤ C.x i",
@@ -15295,7 +15743,7 @@
     },
     "conditional": {
       "OuroborosChallenge.thm_cycle_tail_64000": {
-        "claim_id": "claim-23-thm-cycle-tail-64000",
+        "claim_id": "thm-cycle-tail-64000",
         "conditional_witness": "OuroborosSanity.thm_cycle_tail_64000_cond",
         "open_problem": "OuroborosChallenge.NoCycleAbove10Pow15",
         "proposition": "∃ (m : ℕ) (C : OuroborosChallenge.OddCycle m) (_ : ∀ (i : Fin m), 10 ^ 15 ≤ C.x i) (_ : 64000 < C.totalHalvings), True"

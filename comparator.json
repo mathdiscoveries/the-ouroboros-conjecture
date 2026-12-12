@@ -28,8 +28,6 @@
     "OuroborosChallenge.cycle_m1_unique",
     "OuroborosChallenge.cycle_m2_classification",
     "OuroborosChallenge.cycle_m3_unique",
-    "OuroborosChallenge.f_cycle_one",
-    "OuroborosChallenge.f_cycle_five",
     "OuroborosChallenge.lem_weighted_tree3",
     "OuroborosChallenge.thm_basin5_sharp",
     "OuroborosChallenge.thm_basin5_sharp_gt",
@@ -39,7 +37,10 @@
     "OuroborosChallenge.cor_suffix_dimension",
     "OuroborosChallenge.thm_basin_sharp",
     "OuroborosChallenge.thm_odd_survey",
-    "OuroborosChallenge.thm_odd_table_examples"
+    "OuroborosChallenge.thm_odd_table_examples",
+    "OuroborosChallenge.thm_cantor_upper_prefactor",
+    "OuroborosChallenge.cycle_m_le_8_classification",
+    "OuroborosChallenge.thm_basin1_lower_explicit"
   ],
   "definition_names": [],
   "permitted_axioms": [

@@ -6,17 +6,21 @@ base-10 **Ouroboros map** $f = f_{10}$ and the open conjecture (`OuroborosConjec
 that every positive integer reaches either $1 \to 2 \to 1$ or
 $5 \to 26 \to 13 \to 40 \to 20 \to 10 \to 5$.
 
-**Verification Scope (Partial Lean 4):** Main results in the companion paper: 15 of 16
-proved main results in Lean 4 (94%) · 1 of 16 by external computation (exhaustive sweep
-and cycle lower bounds through $10^{15}$) · 0 by written proof · Global conjecture open.
+**Verification Scope (Partial Lean 4):** Main results in the companion paper: 7 of 8
+proved main results in Lean 4 (88%) · 1 of 8 by external computation (exhaustive sweep
+through $10^{15}$ and 4D-lattice large-cycle lower bounds) · 0 by written proof · 29 of 30 all proved
+claims (97%) · Global conjecture open.
 Across this repository, 19 library modules in `Ouroboros/` (plus `Challenge.lean` and
-`Solution.lean`) import Mathlib directly while the 104 `Init`-only certificate modules
-(including 95 numbered shards across `BasinFiveCert*`, `EvenBasesCert`, `BasinOneLowerCert*`,
-`BasinOneUpperCert*`, and `OddSurveyCert*`) verify finite integer inequalities by kernel
-reduction (`rfl`). All 38 compared theorems in `Solution.lean` and the supporting `Ouroboros/`
-library modules build with zero `sorry`, zero `native_decide`, and Lean's standard axioms
-(`propext`, `Classical.choice`, `Quot.sound`) only (while `Challenge.lean` intentionally holds
-38 `sorry` specification stubs for Comparator).
+`Solution.lean`) import Mathlib directly, 2 library modules (`BasinSharpAll.lean` and
+`CycleShortM8.lean`) import Mathlib transitively through `Ouroboros/`, and 104 `Init`-only
+certificate modules (including 95 numbered shards across `BasinFiveCert*`, `EvenBasesCert`,
+`BasinOneLowerCert*`, `BasinOneUpperCert*`, and `OddSurveyCert*`) verify finite integer
+inequalities by kernel reduction (`rfl`). All 39 compared theorems in `Solution.lean` and
+the supporting `Ouroboros/` library modules build with zero `sorry`, zero `native_decide`,
+and Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`) only (while
+`Challenge.lean` intentionally holds 39 `sorry` specification stubs for Comparator; the
+two closed single-orbit checks `f^[2] 1 = 1` and `f^[6] 5 = 5` remain as sanity checks in
+`Ouroboros/Sanity.lean` and `Ouroboros/Defs.lean`).
 
 ## Formalized Headline Results (`Challenge.lean` / `Solution.lean`)
 
@@ -24,7 +28,7 @@ library modules build with zero `sorry`, zero `native_decide`, and Lean's standa
    `prop_base4_iff_collatz`, `prop_base2_reaches_one`, `prop_base5_reaches_one`):
    under $y \mapsto 2y + 1$, the two-step first-return map $f_4^2$ on odd integers is
    conjugate to shortcut Collatz $T_C$, giving the compared reachability equivalence
-   (`prop_base4_reaches_three_iff`: $2y + 1$ reaches $3$ under $f_4$ iff $y$ reaches $1$
+   (`prop_base4_reaches_three_iff`: $2y + 1$ reaches $3$ under $f_4$ if and only if $y$ reaches $1$
    under $T_C$) and showing that universal attraction to $\{1, 3\}$ under $f_4$ is
    equivalent to the classical Collatz conjecture (while every positive integer reaches $1$
    under $f_2$ and $f_5$).
@@ -38,8 +42,8 @@ library modules build with zero `sorry`, zero `native_decide`, and Lean's standa
    descent has natural density $1$ for $b \in \{2, 4, 6, 10\}$ and $p_k(b) \ge \eta_b > 0$
    uniformly for every other even base $b \ge 2$.
 4. **Basin of 1: residue law, exact $2$-adic Cantor closure, Hausdorff & box dimension, and elementary bounds**
-   (`thm_residue_law`, `thm_basin1_lower`, `thm_basin1_upper_explicit`,
-   `thm_basin1_density_zero`, `thm_cantor`): every odd member reaching $1$ satisfies
+   (`thm_residue_law`, `thm_basin1_lower`, `thm_basin1_lower_explicit`, `thm_basin1_upper_explicit`,
+   `thm_basin1_density_zero`, `thm_cantor`, `thm_cantor_upper_prefactor`): every odd member reaching $1$ satisfies
    $n \equiv 1, 15, \text{or } 17 \pmod{30}$; the $2$-adic closure $\overline{B_1}$ of the
    odd basin of $1$ (`B1Padic`) in $\mathbb{Z}_2$ equals
    $(30\mathcal{K}_1 + 1) \cup (30\mathcal{K}_{15} + 15) \cup (30\mathcal{K}_{17} + 17)$
@@ -54,7 +58,8 @@ library modules build with zero `sorry`, zero `native_decide`, and Lean's standa
    $\frac{1}{2} \le \mathcal{H}^\beta(\overline{B_1}) \le a^{-2} + a < 3.031$,
    exact Hausdorff and box-counting dimension
    $\dim_H(\overline{B_1}) = \dim_B(\overline{B_1}) = \beta = -\log_2 a \approx 0.62638214$,
-   and elementary bounds $a_1^9 X^\gamma \le N_1(\lfloor X \rfloor) \le X^\beta$ for all real $X \ge 1$.
+   and elementary bounds $a_1^9 X^\gamma \le N_1(\lfloor X \rfloor) \le X^\beta$ for all real $X \ge 1$
+   (with the sharpened explicit prefactor bound $N_1(\lfloor X \rfloor) < \frac{1 + a}{(1 - a) 15^\beta} X^\beta < 0.858 X^\beta$ for all real $X \ge 31$).
 5. **Sharpened basin bounds, weighted charging & strict 2-adic/Archimedean separation**
    (`lem_weighted_tree3`, `thm_basin5_tight`, `thm_basin5_sharp`, `thm_basin5_sharp_gt`,
    `cor_basin_separation_unconditional`, `cor_basin_separation_tendsto_zero_unconditional`,
@@ -65,8 +70,8 @@ library modules build with zero `sorry`, zero `native_decide`, and Lean's standa
    $N_1(X)/N_5(X) \le C\,X^{-0.0255}$ for all integer $X \ge 3$ (with $N_1(X)/N_5(X) \to 0$).
 6. **All even bases drift classification** (`thm_even_bases`, `prop_near_zero_band`,
    `cor_drift_growth`): an even base $b \ge 2$ admits nonpositive stationary drift if and
-   only if $b \in \{2, 4, 6, 10\}$; stationary drift lies in $[-1/4, 1/4]$ iff
-   $b \in \{4, 8, 10, 14\}$ and in $[-1/4, 0)$ iff $b \in \{4, 10\}$; universal
+   only if $b \in \{2, 4, 6, 10\}$; stationary drift lies in $[-1/4, 1/4]$ if and only if
+   $b \in \{4, 8, 10, 14\}$ and in $[-1/4, 0)$ if and only if $b \in \{4, 10\}$; universal
    logarithmic drift growth holds for all even $b \ge 2$.
 7. **Odd-base trapdoor, universal Markov absorption & certified 905/999 odd-base survey**
    (`prop_odd_runaway`, `thm_odd_trapdoor_rootless`, `lem_base17_runaway`,
@@ -81,12 +86,16 @@ library modules build with zero `sorry`, zero `native_decide`, and Lean's standa
    base-13 natural-density limits ($\tau_{13} = 13210/16991$, $\rho_{13} = 3781/16991$; for
    $b = 7$, only the canonical masses $1/7, 0$ and the rootless trapdoor density $1/7$ are
    established, not an exact divergence density).
-8. **Base-10 cycle algebra & classification for $\le 3$ odd members**
+8. **Base-10 cycle algebra & classification for $\le 8$ odd members**
    (`cycle_n5_eq_n3_add_n7`, `lem_halving_budget`, `thm_cycle_tail_64000`,
-   `cycle_m1_unique`, `cycle_m2_classification`, `cycle_m3_unique`, `f_cycle_one`,
-   `f_cycle_five`): $n_5 = n_3 + n_7$, halving-budget bounds, high-halving tail
+   `cycle_m1_unique`, `cycle_m2_classification`, `cycle_m3_unique`,
+   `cycle_m_le_8_classification`): $n_5 = n_3 + n_7$,
+   halving-budget bounds, high-halving tail
    ($K > 64{,}000$ at minimum $\ge 10^{15}$ forces $m \ge 20{,}190$), and unconditional
-   uniqueness/classification of all cycles with $m \in \{1, 2, 3\}$ odd members.
+   uniqueness/classification of all cycles with $m \le 8$ odd members with no size cutoff
+   (only repetitions of $(1)$ and even-length alternations of $(5, 13)$; the
+   closed single-orbit evaluations `f^[2] 1 = 1` and `f^[6] 5 = 5` are retained as sanity checks
+   in `Ouroboros/Sanity.lean` and `Ouroboros/Defs.lean`).
 9. **Congruence-class completions & exact base-$b$ suffix-closure dimension**
    (`thm_suffix_class`, `cor_suffix_dimension`): every congruence class $a \pmod m$
    contains infinitely many members of $\mathcal{B}_5$ and satisfies the exact $M = 30 \cdot 2^{\max(0, v_2(m)-1)}$
@@ -125,6 +134,19 @@ Licensed under Apache-2.0.
 - **Ilia Krasikov and Jeffrey C. Lagarias**, *"Bounds for the 3x+1 problem using difference inequalities"* (`https://doi.org/10.4064/aa109-3-4`) — Read in full (pp. 237-258). Inverse-orbit difference inequalities for 3x+1 motivating our weighted backward-tree bounds for the basin of 5.
 - **John L. Simons**, *"On the (non-)existence of m-cycles for generalized Syracuse sequences"* (`https://doi.org/10.4064/aa131-3-2`) — Read in full (pp. 217-254). Logarithmic linear-form obstructions to nontrivial cycles of generalized Syracuse maps.
 - **Emre Yolcu, Scott Aaronson, and Marijn J. H. Heule**, *"An automated approach to the Collatz conjecture"* (`https://doi.org/10.1007/s10817-022-09658-8`) — Section 4.2 read. Uses the affine change of variables n = 2y + 1 to conjugate Farkas's variant to a modified shortcut; parallels our direct base-4 conjugacy proof.
-- **Augusto Santi**, *"A Collatz-type dynamical system with alternating multipliers (3 and 5): three attractors and huge excursions"* (`https://math.stackexchange.com/q/5113307`) — Original post read. Records the six-cycle 5 -> 26 -> 13 -> 40 -> 20 -> 10 -> 5 under a different rule alternating multipliers 3 and 5 without reading a decimal digit.
+- **Augusto Santi (2025)**, *"A Collatz-type dynamical system with alternating multipliers (3 and 5): three attractors and huge excursions"* (`https://math.stackexchange.com/q/5113307`) — Original post read. Records the six-cycle 5 -> 26 -> 13 -> 40 -> 20 -> 10 -> 5 under a different rule alternating multipliers 3 and 5 without reading a decimal digit.
+- **K. Monks, K. G. Monks, K. M. Monks, and M. Monks**, *"Strongly sufficient sets and the distribution of arithmetic sequences in the 3x+1 graph"* (`https://doi.org/10.1016/j.disc.2012.11.019`; arXiv:1204.3904) — Read in the arXiv version: Section 1 (overview, p. 3) and Section 3 (classification of the groups $G_b$, from p. 4, Theorem 3.1). The groups generated modulo $b$ prime to $6$ by $x/2$ and $(3x+1)/2$ parallel our commutator translation.
+- **S. Asmussen**, *"Risk theory in a Markovian environment"* (`https://doi.org/10.1080/03461238.1989.10413858`) — Full text not read. Checked via the zbMATH review only (Zbl 0684.62073, the author's summary) and the Crossref record. Background for Markov-modulated random walks, conjugate distributions, and the Cramér–Lundberg approximation.
+- **H. M. Farkas**, *"Variants of the 3N+1 conjecture and multiplicative semigroups"* (`https://doi.org/10.1090/conm/387/07238`) — Full text not read. Checked via the zbMATH review only (Zbl 1120.11014), together with entry 31 of Lagarias's annotated $3x+1$ bibliography II (arXiv:math/0608208v6, pp. 11–12). Prior work: Farkas's map $F(n) = (\delta(n) n + 1)/2^{e(n)}$ is exactly the odd-to-odd map of the base-4 map $f_4$.
+- **Terence Tao**, *"Almost all orbits of the Collatz map attain almost bounded values"* (`https://doi.org/10.1017/fmp.2022.8`; arXiv:1909.03562) — Abstract and Remark 1.16 read (arXiv:1909.03562); full text not read. Proves logarithmic-density-one almost-bounded orbits for the classical $3x+1$ map; related background distinct from our base-10 density-one descent and basin-separation bounds.
+- **Felipe Gonçalves, Rachel Greenfeld, and Jose Madrid**, *"Generalized Collatz Maps with Almost Bounded Orbits"* (`https://doi.org/10.1512/iumj.2025.74.60034`; arXiv:2111.06170) — Definition 1.2, Theorem 1.3, and Section 1.3 read (arXiv:2111.06170v2, pp. 1–4); full text not read. Proves logarithmic-density-one almost-bounded orbits for single-multiplier generalized Collatz maps under coprimality and $q < p^{p/(p-1)}$, which excludes the five-multiplier base-10 map $f_{10}$.
+- **R. K. Guy**, *"Unsolved Problems in Number Theory"* (`https://doi.org/10.1007/978-0-387-26677-0`) — Full text not read (print monograph, 3rd ed., Springer, 2004; bibliographic record checked only). Named as a prior-work search boundary (Section E16) not consulted in full.
+- **G. J. Wirsching**, *"The Dynamical System Generated by the 3n+1 Function"* (`https://doi.org/10.1007/BFb0095985`) — Full text not read (Lecture Notes in Mathematics 1681, Springer, 1998; bibliographic record and keyword list checked only). Named as a prior-work search boundary not consulted in full.
+- **Florian Luca**, *"On the non-trivial cycles in Collatz's problem"* (`https://doi.org/10.55937/sut/1126270660`) — Full text not read. Checked via the zbMATH review (Zbl 1085.11011) and entry 68 of Lagarias's annotated $3x+1$ bibliography II (arXiv:math/0608208v6). Qualitative finiteness for classical $3x+1$ cycles with bounded ascent counts; does not cover the base-10 map $f_{10}$.
+- **Anant Gupta**, *"On Cycles of Generalized Collatz Sequences"* (`https://arxiv.org/abs/2008.11103`; arXiv:2008.11103) — Abstract read only; full text not read. Studies cycles and inheritance structure for constant-multiplier $3n+k$ generalized Collatz sequences, distinct from the last-digit multiplicative map $f_{10}$.
+- **Franz Wegner**, *"The Collatz Problem generalized to 3x+k"* (`https://arxiv.org/abs/2101.08060`; arXiv:2101.08060) — Checked via the zbMATH summary (Zbl arXiv:2101.08060) only; full text not read. Studies cycles and Syracuse distributions for constant-multiplier $3x+k$ maps, distinct from the last-digit map $f_{10}$.
+- **Shouvik Ahmed Antu, Raina Shrimali, and Miranda Jones**, *"An Exploration Into the Collatz Conjecture with Changed Parameters"* (`https://arxiv.org/abs/2305.01017`; arXiv:2305.01017) — Abstract read only; full text not read. Explores single-multiplier parameter variations ($5n+1$, $3n+5$) rather than digit-dependent multipliers.
+- **Yagub N. Aliyev**, *"On integer linear combinations of terms of rational cycles for the generalized 3x+1 problem"* (`https://arxiv.org/abs/2307.11990`; arXiv:2307.11990) — Abstract read only; full text not read. Studies integer linear combinations of terms in rational cycles of generalized $3x+1$ maps, distinct from the base-10 last-digit map $f_{10}$.
+- **Abderrahman Bouhamidi**, *"An Extension of the Collatz Conjecture modulo 2^p+2^q"* (`https://arxiv.org/abs/2601.06208`; arXiv:2601.06208) — Abstract read only; full text not read. Proposes a modulo-10 variant dividing multiples of 10 by 10 and otherwise computing $(12n + 8d)/10$, using the last digit as an additive term rather than the odd-step multiplier.
 
-Note: Checksums printed in the paper or companion dossier identify the audited source files as of that document's build. `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from those digests to the copy supplied here: `source_sha256` records reader-copy edits, and `dossier_sha256` records Lean files whose comments changed after the dossier was built while their Lean code stayed identical. Verification receipts are reissued on each recertification, so their digests can differ from the printed ones.
+Note: Checksums printed in the paper or companion dossier identify the audited source files as of that document's build. `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from those digests to the copy supplied here: `reader_sha256` is the digest of the shipped file in this repository, `source_sha256` is the pre-export source digest before reader-copy edits, and `dossier_sha256` records the pre-edit dossier digest for Lean files whose comments changed after the dossier was built while their Lean code stayed identical. Verification receipts and fidelity manifests (`receipt.json`, `fidelity.json`) are reissued on recertification and do not carry `dossier_sha256` entries in `READER_CHECKSUMS.json` (and appear there only when reader-copy sanitization modifies them), so their digests can differ from the printed ones.

@@ -4,11 +4,11 @@ public import Mathlib.Tactic
 public import Ouroboros.Defs
 @[expose] public section
 
-/-! # Section 2: Why bases 4 and 10 stand out (Propositions 2 and 3) -/
+/-! # Base-family regimes and Collatz equivalence (`prop:base4`) -/
 
 namespace Ouroboros
 
-/-! ## Proposition 2: Base 4 is the Collatz problem -/
+/-! ## Proposition 1 (`prop:base4`): Base 4 is the Collatz problem -/
 lemma f4_odd_even (y : ℕ) : f_b 4 (2 * y + 1) % 2 = 0 := by
   unfold f_b; have h : (2 * y + 1) % 2 ≠ 0 := by omega
   simp only [h, ↓reduceIte]; have hm : (2 * y + 1) % 4 = 1 ∨ (2 * y + 1) % 4 = 3 := by omega
@@ -65,7 +65,7 @@ theorem prop_base4_reaches_three_iff (y : ℕ) : Reaches (f_b 4) (2 * y + 1) 3 �
   · rintro ⟨k, hk⟩
     refine ⟨2 * k, ?_⟩
     rw [prop_base4_iter, hk]
-/-- Proposition 2 (full equivalence): every positive integer reaches `1` or `3` under `f_4` if and only if every -/
+/-- Proposition 1 (`prop:base4`, full equivalence): every positive integer reaches `1` or `3` under `f_4` if and only if every -/
 theorem prop_base4_iff_collatz :
     (∀ n : ℕ, 0 < n → Reaches (f_b 4) n 1 ∨ Reaches (f_b 4) n 3) ↔
     (∀ y : ℕ, 0 < y → Reaches T_C y 1) := by
@@ -90,8 +90,8 @@ theorem prop_base4_iff_collatz :
           exact reaches_refl _ 1
         · right; rw [hodd, prop_base4_reaches_three_iff]; exact h (n / 2) (by omega)
 
-/-! ## Proposition 3(1): Trivial bases `b = 2` and `b = 5` -/
-/-- Proposition 3(1a): Under `f_2`, every positive integer reaches `1`. -/
+/-! ## Convergent bases `b = 2` and `b = 5` -/
+/-- Under `f_2`, every positive integer reaches `1`. -/
 theorem prop_base2_reaches_one (n : ℕ) (hn : 0 < n) : Reaches (f_b 2) n 1 := by
   induction n using Nat.strong_induction_on with
   | h n ih =>
@@ -118,7 +118,7 @@ lemma base5_mult5_reaches_one (n : ℕ) (hn : 0 < n) (h5 : n % 5 = 0) : Reaches 
       exact reaches_step (by rw [hf]; exact ih (n / 2) (by omega) (by omega) (by omega))
     · have hf : f_b 5 n = 1 := by unfold f_b; simp [hev, h5]
       exact ⟨1, by simpa using hf⟩
-/-- Proposition 3(1b): Under `f_5`, every positive integer reaches `1`. -/
+/-- Under `f_5`, every positive integer reaches `1`. -/
 theorem prop_base5_reaches_one (n : ℕ) (hn : 0 < n) : Reaches (f_b 5) n 1 := by
   induction n using Nat.strong_induction_on with
   | h n ih =>
@@ -147,7 +147,7 @@ theorem prop_base5_reaches_one (n : ℕ) (hn : 0 < n) : Reaches (f_b 5) n 1 := b
           exact reaches_step (reaches_step
             (by rw [hf2]; exact base5_mult5_reaches_one _ (by omega) (by omega)))
 
-/-! ## Proposition 3(2): Multiples of 4 (`b = 4k`, `k ≥ 1`) -/
+/-! ## Multiples of 4 (`b = 4k`, `k ≥ 1`) -/
 /-- Under `f_{4k}`, every odd step lands at `2 (mod 4)`, so exactly one halving follows. -/
 theorem prop_mult4_single_halving {k n : ℕ} (_hk : 1 ≤ k) (hn : n % 2 = 1) : f_b (4 * k) n % 4 = 2 := by
   have hne : n % 2 ≠ 0 := by omega
@@ -159,8 +159,8 @@ theorem prop_mult4_single_halving {k n : ℕ} (_hk : 1 ≤ k) (hn : n % 2 = 1) :
   · simp [h1]
   · simp [h3]
 
-/-! ## Proposition 3(4): Odd bases with even-digit runaway cycles -/
-/-- Proposition 3(4): If `b` is odd and `S` is a set of nonzero even residues `< b` closed under -/
+/-! ## Odd bases with even-digit runaway cycles -/
+/-- Odd-base even-digit runaway divergence: if `b` is odd and `S` is a set of nonzero even residues `< b` closed under -/
 theorem prop_odd_runaway {b : ℕ} (_hb : b % 2 = 1) (S : Set ℕ)
     (hS_even : ∀ d ∈ S, d % 2 = 0 ∧ 2 ≤ d)
     (hS_closed : ∀ d ∈ S, (d * d + 1) % b ∈ S)
@@ -185,7 +185,7 @@ theorem prop_odd_runaway {b : ℕ} (_hb : b % 2 = 1) (S : Set ℕ)
     · rw [hstep, pow_succ]; have hmul : 2 * x ≤ (x % b) * x := Nat.mul_le_mul_right x hd2
       have h2 : 2 ^ k * 2 * n = 2 * (2 ^ k * n) := by ring
       omega
-/-- Corollary of Proposition 3(4) for `b = 3`: every odd `n ≡ 2 (mod 3)` diverges strictly. -/
+/-- Runaway specialization for `b = 3`: every odd `n ≡ 2 (mod 3)` diverges strictly. -/
 theorem prop_base3_runaway {n : ℕ} (hn_odd : n % 2 = 1) (hn_mod : n % 3 = 2) :
     ∀ k : ℕ, 2 ^ k * n ≤ (f_b 3)^[k] n := fun k =>
   (prop_odd_runaway (b := 3) (by decide) {2}

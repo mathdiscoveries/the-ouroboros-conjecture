@@ -7,7 +7,7 @@ public import Ouroboros.BasinFive
 public import Ouroboros.BasinFiveCert
 @[expose] public section
 
-/-! # Pure-kernel unconditional Theorem 13 (basin of 5) and Corollary 14 (basin separation) -/
+/-! # Pure-kernel unconditional Theorem 14 (`thm:basin5-tight`) and Corollary 15 (`cor:separation`) -/
 
 namespace Ouroboros
 open BasinFiveCert
@@ -407,7 +407,7 @@ lemma certW_sub_eig (t : TypeId 14175) (R : Fin 14175)
   refine hdiv.trans (Finset.sum_le_sum fun mv _ => ?_)
   exact mul_le_mul_of_nonneg_right (coeff_le_rpow mv.1 mv.2) (certW_nonneg _)
 
-/-! ## Unconditional Theorem 13 and Corollary 14 -/
+/-! ## Unconditional Theorem 14 (`thm:basin5-tight`) and Corollary 15 (`cor:separation`) -/
 private lemma basin5_uncond_const_ge :
     (605 / 1000000 : ℝ) ≤
       (1 / ((80 : ℕ) : ℝ)) * (98959 / 1000000 : ℝ) * ((3 : ℝ) ^ ((65 : ℝ) / 100))⁻¹ := by
@@ -425,7 +425,7 @@ private lemma basin5_uncond_const_ge :
   have hnum : (605 / 1000000 : ℝ) ≤
       (1 / ((80 : ℕ) : ℝ)) * (98959 / 1000000 : ℝ) * (100000 / 204248 : ℝ) := by norm_num
   linarith
-/-- Unconditional sharper Theorem 13 (`N5(X) ≥ 6.05e-4 * X^{0.65}` for all `X ≥ 3`), verified 100% in Lean 4's -/
+/-- Unconditional Theorem 14 (`thm:basin5-tight`: `N5(X) ≥ 6.05e-4 * X^{0.65}` for all `X ≥ 3`), verified 100% in Lean 4's -/
 theorem thm_basin5_tight (X : ℕ) (hX : 3 ≤ X) : (605 / 1000000 : ℝ) * (X : ℝ) ^ ((65 : ℝ) / 100) ≤ (N5 X : ℝ) := by
   have htree := lemma_tree_weights_trunc
     h1575_dvd_14175 (by omega) (by omega) K_bound_80
@@ -451,23 +451,23 @@ theorem thm_basin5_tight (X : ℕ) (hX : 3 ≤ X) : (605 / 1000000 : ℝ) * (X :
       (((3 : ℝ) ^ ((65 : ℝ) / 100))⁻¹ * (X : ℝ) ^ ((65 : ℝ) / 100)) ≤ (NTree 3 X : ℝ) := by
     push_cast; exact htree
   exact (hstep.trans htree').trans (by exact_mod_cast hsub)
-/-- Theorem 13 (Paper 1, completely unconditional in pure Lean 4 kernel): for every `X ≥ 3`, -/
+/-- Theorem 14 (`thm:basin5-tight`, weaker bound, completely unconditional in pure Lean 4 kernel): for every `X ≥ 3`, -/
 theorem thm_basin5 (X : ℕ) (hX : 3 ≤ X) : (10766 / 100000000 : ℝ) * (X : ℝ) ^ ((65 : ℝ) / 100) ≤ (N5 X : ℝ) := by
   have h1 : (10766 / 100000000 : ℝ) * (X : ℝ) ^ ((65 : ℝ) / 100) ≤
       (605 / 1000000 : ℝ) * (X : ℝ) ^ ((65 : ℝ) / 100) :=
     mul_le_mul_of_nonneg_right (by norm_num) (by positivity)
   exact h1.trans (thm_basin5_tight X hX)
-/-- Corollary 14 (odd starts, completely unconditional): `N1(X) / N5(X) ≤ (2.44 / 1.0766e-4) * X^{-0.0236}` for -/
+/-- Corollary 15 (`cor:separation`, odd starts, completely unconditional): `N1(X) / N5(X) ≤ (2.44 / 1.0766e-4) * X^{-0.0236}` for -/
 theorem cor_basin_separation_unconditional (X : ℕ) (hX : 3 ≤ X) :
     (N1 X : ℝ) / (N5 X : ℝ) ≤
       ((244 / 100 : ℝ) / (10766 / 100000000 : ℝ)) * (X : ℝ) ^ (-(236 / 10000 : ℝ)) :=
   cor_basin_separation (by norm_num) thm_basin5 X hX
-/-- Corollary 14 (all positive starts, completely unconditional): -/
+/-- Corollary 15 (`cor:separation`, all positive starts, completely unconditional): -/
 theorem cor_basin_separation_all_unconditional (X : ℕ) (hX : 3 ≤ X) :
     (N1All X : ℝ) / (N5All X : ℝ) ≤
       ((693 / 100 : ℝ) / (10766 / 100000000 : ℝ)) * (X : ℝ) ^ (-(236 / 10000 : ℝ)) :=
   cor_basin_separation_all (by norm_num) thm_basin5 X hX
-/-- Corollary 14 (completely unconditional decay to `0`): both `N1(X) / N5(X)` and `N1All(X) / N5All(X)` tend to -/
+/-- Corollary 15 (`cor:separation`, completely unconditional decay to `0`): both `N1(X) / N5(X)` and `N1All(X) / N5All(X)` tend to -/
 theorem cor_basin_separation_tendsto_zero_unconditional (ε : ℝ) (hε : 0 < ε) :
     ∃ X₀ : ℕ, ∀ X : ℕ, X₀ ≤ X →
       (N1 X : ℝ) / (N5 X : ℝ) ≤ ε ∧ (N1All X : ℝ) / (N5All X : ℝ) ≤ ε := by

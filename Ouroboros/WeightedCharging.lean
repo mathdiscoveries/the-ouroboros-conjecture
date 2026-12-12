@@ -13,7 +13,7 @@ public import Ouroboros.BasinFiveUncond
 # Individual Child-Weight Charging (`lem:weighted`) and Sharp Basin-of-5 Bound (`thm:basin-sharp` Part 2)
 
 Formalizes:
-- **Lemma 20 (`lem:weighted`)**: `lem_weighted` and `lem_weighted_tree3` — for `1575 ∣ Q`,
+- **Lemma 13 (`lem:weighted`)**: `lem_weighted` and `lem_weighted_tree3` — for `1575 ∣ Q`,
   `Q > 0`, `s > 0`, `L > 0`, and a nonnegative weight vector `w`, under the expansion
   inequality `∑_{(d,v) ∈ M(R)} (d / 2^v)^s * w_{t'} ≥ w_t` and per-residue row-sum budget
   `∑_{(d,v) ∈ M(R)} w_{t'} ≤ L`, every odd vertex `o` in the inverse tree of `3`
@@ -40,7 +40,7 @@ lemma div_two_pow_rpow_eq (d : ℝ) (hd : 0 ≤ d) (v : ℕ) (s : ℝ) :
       ← Real.rpow_neg (by norm_num)]
   congr 2; ring
 
-/-- **Lemma 20 (`lem:weighted`, general non-periodic odd root)**:
+/-- **Lemma 13 (`lem:weighted`, general non-periodic odd root)**:
     For `1575 ∣ Q`, `Q > 0`, `s > 0`, `L > 0`, and a nonnegative weight vector `w`, if the
     expansion inequality `(eq:b5-expand)` and per-residue row-sum budget `(eq:b5-budget)`
     hold, then for every non-periodic odd `o > 0`, every integer `X ≥ o`, and every
@@ -265,7 +265,7 @@ theorem lem_weighted
       mul_le_mul_of_nonneg_left hT_ge (by positivity)
     linarith
 
-/-- **Lemma 20 (`lem:weighted`, literal statement on the inverse tree of `3`)**:
+/-- **Lemma 13 (`lem:weighted`, literal statement on the inverse tree of `3`)**:
     Under the same modulus (`1575 ∣ Q`, `Q > 0`), positivity (`s > 0`, `L > 0`, `w ≥ 0`),
     expansion `(eq:b5-expand)`, and per-residue row-sum budget `(eq:b5-budget)` hypotheses
     as `lem_weighted`, for any odd vertex `o > 0` whose forward orbit visits `3`, any integer

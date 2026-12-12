@@ -12,9 +12,9 @@ public import Ouroboros.EvenCoding
 @[expose] public section
 
 /-!
-# Theorem 11 (`thm:even-stopping`): All-Even-Base Non-Descent Dichotomy
+# Theorem 25 (`thm:even-stopping`): All-Even-Base Non-Descent Dichotomy
 
-Formalizes Theorem 11 (`thm:even-stopping`) of the Ouroboros paper in pure-kernel Lean 4:
+Formalizes Theorem 25 (`thm:even-stopping`) of the Ouroboros paper in pure-kernel Lean 4:
 1. For every even base `b ≥ 2` and every horizon `k ≥ 1`, the finite-horizon non-descent set
    `D_k(b) = {n ≥ 1 : (T_b b)^[j] n ≥ n for 1 ≤ j ≤ k}` has an exact natural density `p_k(b)`
    (`p_k_density`), and `p_infty(b) = lim_{k → ∞} p_k(b)` exists (`p_k_tendsto_p_infty`).
@@ -23,7 +23,7 @@ Formalizes Theorem 11 (`thm:even-stopping`) of the Ouroboros paper in pure-kerne
    starting value under `f_b` has natural density `1` (`descent_density_one_of_mem`).
 4. For every other even base `b ≥ 2` (`b ∉ {2, 4, 6, 10}`), there exists `η_b > 0` such that
    `p_k(b) ≥ η_b` for all `k ≥ 1` (`p_k_pos_lower_bound`).
-5. Combined Theorem 11 (`thm_even_stopping`).
+5. Combined Theorem 25 (`thm_even_stopping`).
 -/
 
 namespace Ouroboros
@@ -2414,7 +2414,7 @@ theorem pos_all_2M {M : ℕ} (hM7 : 7 ≤ M) (hModd : M % 2 = 1) :
     rw [hMeq] at hok
     exact pos_2M_of_check2M4 hM7 (by omega) hModd w3Nat hok
 
-/-! ## Section 6: Main Theorem 11 (`thm:even-stopping`) -/
+/-! ## Section 6: Main Theorem 25 (`thm:even-stopping`) -/
 
 /-- **Positive uniform lower bound (`thm:even-stopping`, positive-drift direction)**:
     for every even base `b ≥ 2` with `b ∉ {2, 4, 6, 10}`, there exists `η > 0` such that
@@ -2457,7 +2457,7 @@ theorem descent_density_one_of_mem {b : ℕ} (hb : b = 2 ∨ b = 4 ∨ b = 6 ∨
   · exact descent_density_one_of_p_infty_zero (by omega) (by decide) p_infty_base6
   · exact descent_density_one_of_p_infty_zero (by omega) (by decide) p_infty_base10
 
-/-- **Theorem 11 (`thm:even-stopping`, complete statement)**:
+/-- **Theorem 25 (`thm:even-stopping`, complete statement)**:
     For every even base `b ≥ 2`:
     1. Every finite-horizon non-descent density `p_k(b) = d(D_k(b))` (`k ≥ 1`) exists.
     2. `p_k(b) → p_infty(b)` as `k → ∞`.

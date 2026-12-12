@@ -1,0 +1,2134 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.AllStationaryDriftsSatisfy",
+      "type": "ℕ → (ℝ → Prop) → Prop",
+      "value": "fun (b : ℕ) (P : ℝ → Prop) =>\n  if 4 ∣ b then\n    ∀ (hk : 1 ≤ b / 4) (π : Fin (2 * (b / 4)) → ℝ),\n      OuroborosChallenge.IsStationary4k (b / 4) hk π → P (OuroborosChallenge.drift4k π)\n  else\n    ∀ (hM : 1 ≤ b / 2) (π : Fin (b / 2) → ℝ),\n      OuroborosChallenge.IsStationary2M (b / 2) hM π → P (OuroborosChallenge.drift2M (b / 2) π)"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.AllowedMod30",
+      "type": "ℕ → Prop",
+      "value": "fun (n : ℕ) => n % 2 = 0 ∨ OuroborosChallenge.InABC n"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ_[2]"
+      ],
+      "kind": "def",
+      "name": "OuroborosChallenge.B1Padic",
+      "type": "Set ℤ_[2]",
+      "value": "{x : ℤ_[2] | ∃ (n : ℕ), (n % 2 = 1 ∧ OuroborosChallenge.Reaches OuroborosChallenge.f n 1) ∧ ↑n = x}",
+      "value_typed": "{x : ℤ_[2] | ∃ (n : ℕ), (n % 2 = 1 ∧ OuroborosChallenge.Reaches OuroborosChallenge.f n 1) ∧ (↑n : ℤ_[2]) = x}"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.CylSubset",
+      "type": "ℕ → OuroborosChallenge.OddCyl → OuroborosChallenge.OddCyl → Prop",
+      "value": "fun (b : ℕ) (C1 C2 : OuroborosChallenge.OddCyl) => C1.x % b = C2.x % b ∧ C2.j ≤ C1.j ∧ C1.c % 2 ^ C2.j = C2.c % 2 ^ C2.j"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.D_k",
+      "type": "ℕ → ℕ → Set ℕ",
+      "value": "fun (b k : ℕ) => {n : ℕ | 1 ≤ n ∧ ∀ (j : ℕ), 1 ≤ j → j ≤ k → n ≤ (OuroborosChallenge.T_b b)^[j] n}"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.DescentSet",
+      "type": "ℕ → Set ℕ",
+      "value": "fun (b : ℕ) => {n : ℕ | 1 ≤ n ∧ ∃ (m : ℕ), 1 ≤ m ∧ (OuroborosChallenge.f_b b)^[m] n < n}"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.DivSet",
+      "type": "ℕ → Set ℕ",
+      "value": "fun (b : ℕ) =>\n  {n : ℕ | 1 ≤ n ∧ Filter.Tendsto (fun (i : ℕ) => (OuroborosChallenge.f_b b)^[i] n) Filter.atTop Filter.atTop}"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.E_k",
+      "type": "ℕ → Set ℕ",
+      "value": "fun (k : ℕ) => {n : ℕ | 2 ≤ n ∧ ∀ (j : ℕ), 1 ≤ j → j ≤ k → n ≤ OuroborosChallenge.T^[j] n}"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.ExitsAt19Or23",
+      "type": "ℕ → Prop",
+      "value": "fun (n : ℕ) =>\n  OuroborosChallenge.InABC n ∧\n    ∃ (j : ℕ),\n      1 ≤ j ∧\n        (∀ i < j, OuroborosChallenge.AllowedMod30 (OuroborosChallenge.T^[i] n)) ∧\n          (OuroborosChallenge.T^[j] n % 30 = 19 ∨ OuroborosChallenge.T^[j] n % 30 = 23)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "OuroborosChallenge.HasBoxDim",
+      "type": "{X : Type u_1} → [PseudoEMetricSpace X] → Set X → ℝ → Prop",
+      "value": "fun {X : Type u_1} [PseudoEMetricSpace X] (s : Set X) (d : ℝ) =>\n  Filter.Tendsto (fun (ε : ℝ) => Real.log ↑(OuroborosChallenge.boxCoverNum s ε) / Real.log (1 / ε))\n    (nhdsWithin 0 (Set.Ioi 0)) (nhds d)",
+      "value_typed": "fun {X : Type u_1} [PseudoEMetricSpace X] (s : Set X) (d : ℝ) =>\n  Filter.Tendsto (fun (ε : ℝ) => Real.log (↑(OuroborosChallenge.boxCoverNum s ε) : ℝ) / Real.log (1 / ε))\n    (nhdsWithin 0 (Set.Ioi 0)) (nhds d)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "OuroborosChallenge.HasNaturalDensity",
+      "type": "Set ℕ → ℝ → Prop",
+      "value": "fun (S : Set ℕ) (d : ℝ) =>\n  Filter.Tendsto (fun (N : ℕ) => ↑(OuroborosChallenge.countUpTo S N) / ↑N) Filter.atTop (nhds d)",
+      "value_typed": "fun (S : Set ℕ) (d : ℝ) =>\n  Filter.Tendsto (fun (N : ℕ) => (↑(OuroborosChallenge.countUpTo S N) : ℝ) / (↑N : ℝ)) Filter.atTop (nhds d)"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.HasStationaryDriftIn",
+      "type": "ℕ → (ℝ → Prop) → Prop",
+      "value": "fun (b : ℕ) (P : ℝ → Prop) =>\n  if 4 ∣ b then\n    ∃ (hk : 1 ≤ b / 4) (π : Fin (2 * (b / 4)) → ℝ),\n      OuroborosChallenge.IsStationary4k (b / 4) hk π ∧ P (OuroborosChallenge.drift4k π)\n  else\n    ∃ (hM : 1 ≤ b / 2) (π : Fin (b / 2) → ℝ),\n      OuroborosChallenge.IsStationary2M (b / 2) hM π ∧ P (OuroborosChallenge.drift2M (b / 2) π)"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.InABC",
+      "type": "ℕ → Prop",
+      "value": "fun (n : ℕ) => n % 30 = 1 ∨ n % 30 = 15 ∨ n % 30 = 17"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.InBasin1",
+      "type": "ℕ → Prop",
+      "value": "fun (n : ℕ) => OuroborosChallenge.Reaches OuroborosChallenge.f n 1"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.InBasin5",
+      "type": "ℕ → Prop",
+      "value": "fun (n : ℕ) => OuroborosChallenge.Reaches OuroborosChallenge.f n 5"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.IsCertifiedEscape",
+      "type": "ℕ → ℕ → Prop",
+      "value": "fun (b x : ℕ) =>\n  ∃ (s : ℕ) (p : ℕ) (C0 : OuroborosChallenge.OddCyl),\n    1 ≤ p ∧\n      (∀ i ≤ s,\n          1 ≤ ((OuroborosChallenge.cylStep b)^[i] { x := x, c := 1, j := 1 }).x ∧\n            ((OuroborosChallenge.cylStep b)^[i] { x := x, c := 1, j := 1 }).x < b ∧\n              1 ≤ ((OuroborosChallenge.cylStep b)^[i] { x := x, c := 1, j := 1 }).j) ∧\n        OuroborosChallenge.CylSubset b ((OuroborosChallenge.cylStep b)^[s] { x := x, c := 1, j := 1 }) C0 ∧\n          (∀ i ≤ p,\n              1 ≤ ((OuroborosChallenge.cylStep b)^[i] C0).x ∧\n                ((OuroborosChallenge.cylStep b)^[i] C0).x < b ∧ 1 ≤ ((OuroborosChallenge.cylStep b)^[i] C0).j) ∧\n            OuroborosChallenge.CylSubset b ((OuroborosChallenge.cylStep b)^[p] C0) C0"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.IsStationary2M",
+      "type": "(M : ℕ) → 1 ≤ M → (Fin M → ℝ) → Prop",
+      "value": "fun (M : ℕ) (hM : 1 ≤ M) (π : Fin M → ℝ) =>\n  (∀ (y : Fin M), 0 ≤ π y) ∧\n    ∑ y : Fin M, π y = 1 ∧\n      ∀ (g : Fin M → ℝ), ∑ y : Fin M, π y * OuroborosChallenge.P2MOp M hM g y = ∑ y : Fin M, π y * g y"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.IsStationary4k",
+      "type": "(k : ℕ) → 1 ≤ k → (Fin (2 * k) → ℝ) → Prop",
+      "value": "fun (k : ℕ) (hk : 1 ≤ k) (π : Fin (2 * k) → ℝ) =>\n  (∀ (i : Fin (2 * k)), 0 ≤ π i) ∧\n    ∑ i : Fin (2 * k), π i = 1 ∧\n      ∀ (g : Fin (2 * k) → ℝ), ∑ i : Fin (2 * k), π i * OuroborosChallenge.P4kOp k hk g i = ∑ i : Fin (2 * k), π i * g i"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.IsTrapStretch",
+      "type": "ℕ → ℕ → Prop",
+      "value": "fun (b x : ℕ) =>\n  ∃ (s : ℕ),\n    1 ≤ s ∧\n      (∀ i < s,\n          1 ≤ ((OuroborosChallenge.cylStep b)^[i] { x := x, c := 1, j := 1 }).x ∧\n            ((OuroborosChallenge.cylStep b)^[i] { x := x, c := 1, j := 1 }).x < b ∧\n              1 ≤ ((OuroborosChallenge.cylStep b)^[i] { x := x, c := 1, j := 1 }).j) ∧\n        ((OuroborosChallenge.cylStep b)^[s] { x := x, c := 1, j := 1 }).x = 0"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.IsZeroStretch",
+      "type": "ℕ → ℕ → ℕ → Prop",
+      "value": "fun (b x y : ℕ) =>\n  1 ≤ y ∧\n    y < b ∧\n      ∃ (s : ℕ),\n        1 ≤ s ∧\n          (∀ i < s,\n              1 ≤ ((OuroborosChallenge.cylStep b)^[i] { x := x, c := 1, j := 1 }).x ∧\n                ((OuroborosChallenge.cylStep b)^[i] { x := x, c := 1, j := 1 }).x < b ∧\n                  1 ≤ ((OuroborosChallenge.cylStep b)^[i] { x := x, c := 1, j := 1 }).j) ∧\n            (OuroborosChallenge.cylStep b)^[s] { x := x, c := 1, j := 1 } = { x := y, c := 0, j := 0 }"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.KCal",
+      "type": "ℕ → Set ℤ_[2]",
+      "value": "fun (r : ℕ) => {x : ℤ_[2] | ∀ (h : ℕ), OuroborosChallenge.Survives r h (x.appr h)}"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ_[2]"
+      ],
+      "kind": "def",
+      "name": "OuroborosChallenge.KrPadic",
+      "type": "ℕ → Set ℤ_[2]",
+      "value": "fun (r : ℕ) =>\n  {x : ℤ_[2] |\n    ∃ (k : ℕ), ((30 * k + r) % 2 = 1 ∧ OuroborosChallenge.Reaches OuroborosChallenge.f (30 * k + r) 1) ∧ ↑k = x}",
+      "value_typed": "fun (r : ℕ) =>\n  {x : ℤ_[2] |\n    ∃ (k : ℕ),\n      ((30 * k + r) % 2 = 1 ∧ OuroborosChallenge.Reaches OuroborosChallenge.f (30 * k + r) 1) ∧ (↑k : ℤ_[2]) = x}"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.N1",
+      "type": "ℕ → ℕ",
+      "value": "fun (X : ℕ) => {n ∈ Finset.Icc 1 X | n % 2 = 1 ∧ OuroborosChallenge.Reaches OuroborosChallenge.f n 1}.card"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.N1All",
+      "type": "ℕ → ℕ",
+      "value": "fun (X : ℕ) => {n ∈ Finset.Icc 1 X | OuroborosChallenge.Reaches OuroborosChallenge.f n 1}.card"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.N5",
+      "type": "ℕ → ℕ",
+      "value": "fun (X : ℕ) => {n ∈ Finset.Icc 1 X | n % 2 = 1 ∧ OuroborosChallenge.Reaches OuroborosChallenge.f n 5}.card"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.N5All",
+      "type": "ℕ → ℕ",
+      "value": "fun (X : ℕ) => {n ∈ Finset.Icc 1 X | OuroborosChallenge.Reaches OuroborosChallenge.f n 5}.card"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.NTree",
+      "type": "ℕ → ℕ → ℕ",
+      "value": "fun (o X : ℕ) => {m ∈ Finset.Icc 1 X | m % 2 = 1 ∧ OuroborosChallenge.Reaches OuroborosChallenge.f m o}.card"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.NoCycleAbove10Pow15",
+      "type": "Prop",
+      "value": "∀ (m : ℕ) (C : OuroborosChallenge.OddCycle m), ¬∀ (i : Fin m), 10 ^ 15 ≤ C.x i"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.NoDescent",
+      "type": "Set ℕ",
+      "value": "{n : ℕ | 2 ≤ n ∧ ∀ (m : ℕ), 1 ≤ m → n ≤ OuroborosChallenge.f^[m] n}"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "hm",
+              "type": "0 < m"
+            },
+            {
+              "binder": "explicit",
+              "name": "x",
+              "type": "Fin m → ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "k",
+              "type": "Fin m → ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "x_pos",
+              "type": "∀ (i : Fin m), 0 < x i"
+            },
+            {
+              "binder": "explicit",
+              "name": "x_odd",
+              "type": "∀ (i : Fin m), x i % 2 = 1"
+            },
+            {
+              "binder": "explicit",
+              "name": "k_pos",
+              "type": "∀ (i : Fin m), 1 ≤ k i"
+            },
+            {
+              "binder": "explicit",
+              "name": "step",
+              "type": "∀ (i : Fin m), OuroborosChallenge.d (x i) * x i + 1 = 2 ^ k i * x (OuroborosChallenge.finNext hm i)"
+            }
+          ],
+          "name": "OuroborosChallenge.OddCycle.mk",
+          "type": "{m : ℕ} →\n  (hm : 0 < m) →\n    (x k : Fin m → ℕ) →\n      (∀ (i : Fin m), 0 < x i) →\n        (∀ (i : Fin m), x i % 2 = 1) →\n          (∀ (i : Fin m), 1 ≤ k i) →\n            (∀ (i : Fin m), OuroborosChallenge.d (x i) * x i + 1 = 2 ^ k i * x (OuroborosChallenge.finNext hm i)) →\n              OuroborosChallenge.OddCycle m"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "hm",
+          "projection": "OuroborosChallenge.OddCycle.hm",
+          "type": "0 < m"
+        },
+        {
+          "binder": "explicit",
+          "name": "x",
+          "projection": "OuroborosChallenge.OddCycle.x",
+          "type": "Fin m → ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "k",
+          "projection": "OuroborosChallenge.OddCycle.k",
+          "type": "Fin m → ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "x_pos",
+          "projection": "OuroborosChallenge.OddCycle.x_pos",
+          "type": "∀ (i : Fin m), 0 < x i"
+        },
+        {
+          "binder": "explicit",
+          "name": "x_odd",
+          "projection": "OuroborosChallenge.OddCycle.x_odd",
+          "type": "∀ (i : Fin m), x i % 2 = 1"
+        },
+        {
+          "binder": "explicit",
+          "name": "k_pos",
+          "projection": "OuroborosChallenge.OddCycle.k_pos",
+          "type": "∀ (i : Fin m), 1 ≤ k i"
+        },
+        {
+          "binder": "explicit",
+          "name": "step",
+          "projection": "OuroborosChallenge.OddCycle.step",
+          "type": "∀ (i : Fin m), OuroborosChallenge.d (x i) * x i + 1 = 2 ^ k i * x (OuroborosChallenge.finNext hm i)"
+        }
+      ],
+      "kind": "structure",
+      "name": "OuroborosChallenge.OddCycle",
+      "type": "ℕ → Type"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.OddCycle.aExp",
+      "type": "{m : ℕ} → OuroborosChallenge.OddCycle m → ℕ",
+      "value": "fun {m : ℕ} (C : OuroborosChallenge.OddCycle m) => C.n3 + 2 * C.n9"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.OddCycle.bExp",
+      "type": "{m : ℕ} → OuroborosChallenge.OddCycle m → ℕ",
+      "value": "fun {m : ℕ} (C : OuroborosChallenge.OddCycle m) => C.n5"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.OddCycle.cExp",
+      "type": "{m : ℕ} → OuroborosChallenge.OddCycle m → ℕ",
+      "value": "fun {m : ℕ} (C : OuroborosChallenge.OddCycle m) => C.n7"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.OddCycle.countDigit",
+      "type": "{m : ℕ} → OuroborosChallenge.OddCycle m → ℕ → ℕ",
+      "value": "fun {m : ℕ} (C : OuroborosChallenge.OddCycle m) (dig : ℕ) => {i : Fin m | OuroborosChallenge.d (C.x i) = dig}.card"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.OddCycle.countTrans",
+      "type": "{m : ℕ} → OuroborosChallenge.OddCycle m → ℕ → ℕ → ℕ",
+      "value": "fun {m : ℕ} (C : OuroborosChallenge.OddCycle m) (d1 d2 : ℕ) =>\n  {i : Fin m |\n      OuroborosChallenge.d (C.x i) = d1 ∧ OuroborosChallenge.d (C.x (OuroborosChallenge.finNext ⋯ i)) = d2}.card"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.OddCycle.n1",
+      "type": "{m : ℕ} → OuroborosChallenge.OddCycle m → ℕ",
+      "value": "fun {m : ℕ} (C : OuroborosChallenge.OddCycle m) => C.countDigit 1"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.OddCycle.n3",
+      "type": "{m : ℕ} → OuroborosChallenge.OddCycle m → ℕ",
+      "value": "fun {m : ℕ} (C : OuroborosChallenge.OddCycle m) => C.countDigit 3"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.OddCycle.n5",
+      "type": "{m : ℕ} → OuroborosChallenge.OddCycle m → ℕ",
+      "value": "fun {m : ℕ} (C : OuroborosChallenge.OddCycle m) => C.countDigit 5"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.OddCycle.n7",
+      "type": "{m : ℕ} → OuroborosChallenge.OddCycle m → ℕ",
+      "value": "fun {m : ℕ} (C : OuroborosChallenge.OddCycle m) => C.countDigit 7"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.OddCycle.n9",
+      "type": "{m : ℕ} → OuroborosChallenge.OddCycle m → ℕ",
+      "value": "fun {m : ℕ} (C : OuroborosChallenge.OddCycle m) => C.countDigit 9"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.OddCycle.totalHalvings",
+      "type": "{m : ℕ} → OuroborosChallenge.OddCycle m → ℕ",
+      "value": "fun {m : ℕ} (C : OuroborosChallenge.OddCycle m) => ∑ i : Fin m, C.k i"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "x",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "c",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "j",
+              "type": "ℕ"
+            }
+          ],
+          "name": "OuroborosChallenge.OddCyl.mk",
+          "type": "ℕ → ℕ → ℕ → OuroborosChallenge.OddCyl"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "x",
+          "projection": "OuroborosChallenge.OddCyl.x",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "c",
+          "projection": "OuroborosChallenge.OddCyl.c",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "j",
+          "projection": "OuroborosChallenge.OddCyl.j",
+          "type": "ℕ"
+        }
+      ],
+      "kind": "structure",
+      "name": "OuroborosChallenge.OddCyl",
+      "type": "Type"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [],
+          "name": "OuroborosChallenge.OddStretchOutcome.trap",
+          "type": "OuroborosChallenge.OddStretchOutcome"
+        },
+        {
+          "arguments": [],
+          "name": "OuroborosChallenge.OddStretchOutcome.escape",
+          "type": "OuroborosChallenge.OddStretchOutcome"
+        },
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "y",
+              "type": "ℕ"
+            }
+          ],
+          "name": "OuroborosChallenge.OddStretchOutcome.toState",
+          "type": "ℕ → OuroborosChallenge.OddStretchOutcome"
+        },
+        {
+          "arguments": [],
+          "name": "OuroborosChallenge.OddStretchOutcome.unresolved",
+          "type": "OuroborosChallenge.OddStretchOutcome"
+        }
+      ],
+      "kind": "inductive",
+      "name": "OuroborosChallenge.OddStretchOutcome",
+      "type": "Type"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "OuroborosChallenge.P2MOp",
+      "type": "(M : ℕ) → 1 ≤ M → (Fin M → ℝ) → Fin M → ℝ",
+      "value": "fun (M : ℕ) (hM : 1 ≤ M) (g : Fin M → ℝ) (y : Fin M) =>\n  ∑' (v : ℕ), 2 ^ (-(↑v + 1)) * g ((OuroborosChallenge.hStep2M M hM)^[v] (OuroborosChallenge.qStep2M M hM y))",
+      "value_typed": "fun (M : ℕ) (hM : 1 ≤ M) (g : Fin M → ℝ) (y : Fin M) =>\n  ∑' (v : ℕ), 2 ^ (-((↑v : ℤ) + 1)) * g ((OuroborosChallenge.hStep2M M hM)^[v] (OuroborosChallenge.qStep2M M hM y))"
+    },
+    {
+      "equations": [
+        {
+          "name": "OuroborosChallenge.P4kOp.eq_1",
+          "statement": "∀ (k : ℕ) (hk : 1 ≤ k) (g : Fin (2 * k) → ℝ) (i : Fin (2 * k)), OuroborosChallenge.P4kOp k hk g i = 1 / 2 * (g (OuroborosChallenge.next4kA k hk i) + g (OuroborosChallenge.next4kB k hk i))"
+        }
+      ],
+      "kind": "def",
+      "name": "OuroborosChallenge.P4kOp",
+      "type": "(k : ℕ) → 1 ≤ k → (Fin (2 * k) → ℝ) → Fin (2 * k) → ℝ",
+      "value": "fun (k : ℕ) (hk : 1 ≤ k) (g : Fin (2 * k) → ℝ) (i : Fin (2 * k)) =>\n  1 / 2 * (g (OuroborosChallenge.next4kA k hk i) + g (OuroborosChallenge.next4kB k hk i))"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.RSet",
+      "type": "ℕ → Set ℕ",
+      "value": "fun (b : ℕ) => {n : ℕ | 1 ≤ n ∧ OuroborosChallenge.Reaches (OuroborosChallenge.f_b b) n 1}"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.Reaches",
+      "type": "(ℕ → ℕ) → ℕ → ℕ → Prop",
+      "value": "fun (g : ℕ → ℕ) (n m : ℕ) => ∃ (k : ℕ), g^[k] n = m"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.Sigma15Bits",
+      "type": "Set (ℕ → Bool)",
+      "value": "OuroborosChallenge.prependBits [false, false, false] '' OuroborosChallenge.SigmaBits ∪\n  OuroborosChallenge.prependBits [false, false, true] '' OuroborosChallenge.SigmaBits"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.SigmaBits",
+      "type": "Set (ℕ → Bool)",
+      "value": "{x : ℕ → Bool |\n  ∃ (pos : ℕ → ℕ),\n    pos 0 = 0 ∧\n      ∀ (i : ℕ),\n        pos (i + 1) = pos i + 1 ∧ x (pos i) = false ∨\n          pos (i + 1) = pos i + 4 ∧ x (pos i) = true ∧ x (pos i + 1) = false ∧ x (pos i + 2) = false}"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.SurvRes",
+      "type": "(b k : ℕ) → Finset (Fin (b * 2 ^ (k - 1)))",
+      "value": "fun (b k : ℕ) =>\n  {r : Fin (b * 2 ^ (k - 1)) | ∀ (j : Fin k), 2 ^ (↑j + 1) < (OuroborosChallenge.affAB b (↑r) (↑j + 1)).1}",
+      "value_typed": "fun (b k : ℕ) =>\n  {r : Fin (b * 2 ^ (k - 1)) |\n    ∀ (j : Fin k), 2 ^ ((↑j : ℕ) + 1) < (OuroborosChallenge.affAB b (↑r : ℕ) ((↑j : ℕ) + 1)).1}"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.Survives",
+      "type": "ℕ → ℕ → ℕ → Prop",
+      "value": "fun (r h k : ℕ) => ∀ j ≤ h, OuroborosChallenge.AllowedMod30 (OuroborosChallenge.T^[j] (30 * k + r))"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.T",
+      "type": "ℕ → ℕ",
+      "value": "fun (n : ℕ) => if n % 2 = 0 then n / 2 else (OuroborosChallenge.d n * n + 1) / 2"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.T_C",
+      "type": "ℕ → ℕ",
+      "value": "fun (y : ℕ) => if y % 2 = 0 then y / 2 else (3 * y + 1) / 2"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.T_b",
+      "type": "ℕ → ℕ → ℕ",
+      "value": "fun (b n : ℕ) => if n % 2 = 0 then n / 2 else (n % b * n + 1) / 2"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.TypeId",
+      "type": "ℕ → Type",
+      "value": "fun (Q : ℕ) => (i : Fin 5) × Fin (Q / OuroborosChallenge.digitVal i)"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.ZSet",
+      "type": "ℕ → Set ℕ",
+      "value": "fun (b : ℕ) => {n : ℕ | 1 ≤ n ∧ ∃ (j : ℕ), b ∣ (OuroborosChallenge.f_b b)^[j] n}"
+    },
+    {
+      "equations": [
+        {
+          "name": "OuroborosChallenge.affAB.eq_1",
+          "statement": "∀ (b n : ℕ), OuroborosChallenge.affAB b n 0 = (1, 0)"
+        },
+        {
+          "name": "OuroborosChallenge.affAB.eq_2",
+          "statement": "∀ (b n j : ℕ),\n  OuroborosChallenge.affAB b n j.succ =\n    match OuroborosChallenge.affAB b n j with\n    | (A, B) =>\n      have x := (OuroborosChallenge.T_b b)^[j] n;\n      if x % 2 = 0 then (A, B) else (x % b * A, x % b * B + 2 ^ j)"
+        }
+      ],
+      "kind": "def",
+      "name": "OuroborosChallenge.affAB",
+      "type": "ℕ → ℕ → ℕ → ℕ × ℕ",
+      "value": "fun (b n x : ℕ) => Nat.brecOn x (OuroborosChallenge.affAB._f b n)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ_[2]"
+      ],
+      "equations": [
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℤ_[2]"
+          ],
+          "name": "OuroborosChallenge.affine30.eq_1",
+          "statement": "∀ (r : ℕ) (x : ℤ_[2]), OuroborosChallenge.affine30 r x = 30 * x + (↑r : ℤ_[2])"
+        }
+      ],
+      "kind": "def",
+      "name": "OuroborosChallenge.affine30",
+      "type": "ℕ → ℤ_[2] → ℤ_[2]",
+      "value": "fun (r : ℕ) (x : ℤ_[2]) => 30 * x + ↑r",
+      "value_typed": "fun (r : ℕ) (x : ℤ_[2]) => 30 * x + (↑r : ℤ_[2])"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.allOddBases1999",
+      "type": "Finset ℕ",
+      "value": "{b ∈ Finset.Icc 3 1999 | b % 2 = 1}"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.baseDigit",
+      "type": "ℕ → ℕ → ℕ → ℕ",
+      "value": "fun (b j n : ℕ) => n / b ^ j % b"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.boxCoverNum",
+      "type": "{X : Type u_1} → [PseudoEMetricSpace X] → Set X → ℝ → ℕ",
+      "value": "fun {X : Type u_1} [PseudoEMetricSpace X] (s : Set X) (ε : ℝ) =>\n  sInf {N : ℕ | ∃ (F : Finset (Set X)), F.card = N ∧ s ⊆ ⋃ U ∈ F, U ∧ ∀ U ∈ F, Metric.ediam U ≤ ENNReal.ofReal ε}"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.boxCoverNumber",
+      "type": "Set ℝ → ℝ → ℕ",
+      "value": "fun (E : Set ℝ) (δ : ℝ) =>\n  sInf {m : ℕ | ∃ (F : Finset (Set ℝ)), F.card = m ∧ (∀ U ∈ F, Metric.ediam U ≤ ENNReal.ofReal δ) ∧ E ⊆ ⋃ U ∈ F, U}"
+    },
+    {
+      "equations": [
+        {
+          "name": "OuroborosChallenge.childType.eq_1",
+          "statement": "∀ (Q P : ℕ) (hQ : 1575 ∣ Q) (hQpos : 0 < Q) (R : Fin Q) (mv : Fin 5 × Fin P), OuroborosChallenge.childType Q P hQ hQpos R mv = ⟨mv.1, ⟨(2 ^ ((↑mv.2 : ℕ) + 1) * (↑R : ℕ) + Q - 1) % Q / OuroborosChallenge.digitVal mv.1, ⋯⟩⟩"
+        }
+      ],
+      "kind": "def",
+      "name": "OuroborosChallenge.childType",
+      "type": "(Q P : ℕ) → 1575 ∣ Q → 0 < Q → Fin Q → Fin 5 × Fin P → OuroborosChallenge.TypeId Q",
+      "value": "fun (Q P : ℕ) (hQ : 1575 ∣ Q) (hQpos : 0 < Q) (R : Fin Q) (mv : Fin 5 × Fin P) =>\n  let d := OuroborosChallenge.digitVal mv.1;\n  let r' := (2 ^ (↑mv.2 + 1) * ↑R + Q - 1) % Q / d;\n  ⟨mv.1, ⟨r', ⋯⟩⟩",
+      "value_typed": "fun (Q P : ℕ) (hQ : 1575 ∣ Q) (hQpos : 0 < Q) (R : Fin Q) (mv : Fin 5 × Fin P) =>\n  let d := OuroborosChallenge.digitVal mv.1;\n  let r' := (2 ^ ((↑mv.2 : ℕ) + 1) * (↑R : ℕ) + Q - 1) % Q / d;\n  ⟨mv.1, ⟨r', ⋯⟩⟩"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "OuroborosChallenge.countFrac",
+      "type": "Set ℕ → ℕ → ℝ",
+      "value": "fun (S : Set ℕ) (N : ℕ) => ↑{x ∈ Finset.Icc 1 N | x ∈ S}.card / ↑N",
+      "value_typed": "fun (S : Set ℕ) (N : ℕ) => (↑{x ∈ Finset.Icc 1 N | x ∈ S}.card : ℝ) / (↑N : ℝ)"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.countUpTo",
+      "type": "Set ℕ → ℕ → ℕ",
+      "value": "fun (S : Set ℕ) (N : ℕ) => {n ∈ Finset.Icc 1 N | n ∈ S}.card"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.cylStep",
+      "type": "ℕ → OuroborosChallenge.OddCyl → OuroborosChallenge.OddCyl",
+      "value": "fun (b : ℕ) (C : OuroborosChallenge.OddCyl) =>\n  if C.c % 2 = 0 then { x := C.x * ((b + 1) / 2) % b, c := C.c / 2 % 2 ^ (C.j - 1), j := C.j - 1 }\n  else\n    have a := padicValNat 2 C.x;\n    { x := (C.x * C.x + 1) % b, c := (C.x * C.c + 1) % 2 ^ (C.j + a), j := C.j + a }"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.d",
+      "type": "ℕ → ℕ",
+      "value": "fun (n : ℕ) => n % 10"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.digit4k",
+      "type": "{k : ℕ} → Fin (2 * k) → ℕ",
+      "value": "fun {k : ℕ} (i : Fin (2 * k)) => 2 * ↑i + 1",
+      "value_typed": "fun {k : ℕ} (i : Fin (2 * k)) => 2 * (↑i : ℕ) + 1"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.digitVal",
+      "type": "Fin 5 → ℕ",
+      "value": "fun (i : Fin 5) =>\n  match ↑i with\n  | 0 => 1\n  | 1 => 3\n  | 2 => 5\n  | 3 => 7\n  | x => 9",
+      "value_typed": "fun (i : Fin 5) =>\n  match (↑i : ℕ) with\n  | 0 => 1\n  | 1 => 3\n  | 2 => 5\n  | 3 => 7\n  | x => 9"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "OuroborosChallenge.drift2M",
+      "type": "(M : ℕ) → (Fin M → ℝ) → ℝ",
+      "value": "fun (M : ℕ) (π : Fin M → ℝ) => ∑ y : Fin M, π y * (Real.log ↑(OuroborosChallenge.oddDigit2M M y) - 2 * Real.log 2)",
+      "value_typed": "fun (M : ℕ) (π : Fin M → ℝ) => ∑ y : Fin M, π y * (Real.log (↑(OuroborosChallenge.oddDigit2M M y) : ℝ) - 2 * Real.log 2)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "OuroborosChallenge.drift4k",
+      "type": "{k : ℕ} → (Fin (2 * k) → ℝ) → ℝ",
+      "value": "fun {k : ℕ} (π : Fin (2 * k) → ℝ) => ∑ i : Fin (2 * k), π i * (Real.log ↑(OuroborosChallenge.digit4k i) - Real.log 2)",
+      "value_typed": "fun {k : ℕ} (π : Fin (2 * k) → ℝ) =>\n  ∑ i : Fin (2 * k), π i * (Real.log (↑(OuroborosChallenge.digit4k i) : ℝ) - Real.log 2)"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.f",
+      "type": "ℕ → ℕ",
+      "value": "fun (n : ℕ) => OuroborosChallenge.f_b 10 n"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.f_b",
+      "type": "ℕ → ℕ → ℕ",
+      "value": "fun (b n : ℕ) => if n % 2 = 0 then n / 2 else n % b * n + 1"
+    },
+    {
+      "equations": [
+        {
+          "name": "OuroborosChallenge.finNext.eq_1",
+          "statement": "∀ {m : ℕ} (hm : 0 < m) (i : Fin m), OuroborosChallenge.finNext hm i = ⟨((↑i : ℕ) + 1) % m, ⋯⟩"
+        }
+      ],
+      "kind": "def",
+      "name": "OuroborosChallenge.finNext",
+      "type": "{m : ℕ} → 0 < m → Fin m → Fin m",
+      "value": "fun {m : ℕ} (hm : 0 < m) (i : Fin m) => ⟨(↑i + 1) % m, ⋯⟩",
+      "value_typed": "fun {m : ℕ} (hm : 0 < m) (i : Fin m) => ⟨((↑i : ℕ) + 1) % m, ⋯⟩"
+    },
+    {
+      "equations": [
+        {
+          "name": "OuroborosChallenge.hStep2M.eq_1",
+          "statement": "∀ (M : ℕ) (hM : 1 ≤ M) (y : Fin M), OuroborosChallenge.hStep2M M hM y = ⟨OuroborosChallenge.hStepNat M (↑y : ℕ), ⋯⟩"
+        }
+      ],
+      "kind": "def",
+      "name": "OuroborosChallenge.hStep2M",
+      "type": "(M : ℕ) → 1 ≤ M → Fin M → Fin M",
+      "value": "fun (M : ℕ) (hM : 1 ≤ M) (y : Fin M) => ⟨OuroborosChallenge.hStepNat M ↑y, ⋯⟩",
+      "value_typed": "fun (M : ℕ) (hM : 1 ≤ M) (y : Fin M) => ⟨OuroborosChallenge.hStepNat M (↑y : ℕ), ⋯⟩"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.hStepNat",
+      "type": "ℕ → ℕ → ℕ",
+      "value": "fun (M y : ℕ) => y * ((M + 1) / 2) % M"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.itin",
+      "type": "ℕ → ℤ_[2] → ℕ → Bool",
+      "value": "fun (r : ℕ) (x : ℤ_[2]) (j : ℕ) => decide (OuroborosChallenge.T^[j] (30 * x.appr (j + 1) + r) / 30 % 2 = 1)"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.liveMod30",
+      "type": "Finset ℕ",
+      "value": "{0, 1, 2, 4, 8, 15, 16, 17}"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "OuroborosChallenge.lowerBoxDim",
+      "type": "Set ℝ → ℝ",
+      "value": "fun (E : Set ℝ) =>\n  Filter.liminf (fun (δ : ℝ) => Real.log ↑(OuroborosChallenge.boxCoverNumber E δ) / Real.log (1 / δ))\n    (nhdsWithin 0 (Set.Ioi 0))",
+      "value_typed": "fun (E : Set ℝ) =>\n  Filter.liminf (fun (δ : ℝ) => Real.log (↑(OuroborosChallenge.boxCoverNumber E δ) : ℝ) / Real.log (1 / δ))\n    (nhdsWithin 0 (Set.Ioi 0))"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.movesOf",
+      "type": "(Q P : ℕ) → Fin Q → Finset (Fin 5 × Fin P)",
+      "value": "fun (Q P : ℕ) (R : Fin Q) => {mv : Fin 5 × Fin P | OuroborosChallenge.predCondBool mv.1 (2 ^ (↑mv.2 + 1) * ↑R) = true}",
+      "value_typed": "fun (Q P : ℕ) (R : Fin Q) =>\n  {mv : Fin 5 × Fin P | OuroborosChallenge.predCondBool mv.1 (2 ^ ((↑mv.2 : ℕ) + 1) * (↑R : ℕ)) = true}"
+    },
+    {
+      "equations": [
+        {
+          "name": "OuroborosChallenge.next4kA.eq_1",
+          "statement": "∀ (k : ℕ) (hk : 1 ≤ k) (i : Fin (2 * k)), OuroborosChallenge.next4kA k hk i = ⟨(OuroborosChallenge.digit4k i * OuroborosChallenge.digit4k i + 1) / 2 % (4 * k) / 2, ⋯⟩"
+        }
+      ],
+      "kind": "def",
+      "name": "OuroborosChallenge.next4kA",
+      "type": "(k : ℕ) → 1 ≤ k → Fin (2 * k) → Fin (2 * k)",
+      "value": "fun (k : ℕ) (hk : 1 ≤ k) (i : Fin (2 * k)) =>\n  let r := OuroborosChallenge.digit4k i;\n  let c := (r * r + 1) / 2 % (4 * k);\n  ⟨c / 2, ⋯⟩"
+    },
+    {
+      "equations": [
+        {
+          "name": "OuroborosChallenge.next4kB.eq_1",
+          "statement": "∀ (k : ℕ) (hk : 1 ≤ k) (i : Fin (2 * k)), OuroborosChallenge.next4kB k hk i = ⟨((OuroborosChallenge.digit4k i * OuroborosChallenge.digit4k i + 1) / 2 + 2 * k) % (4 * k) / 2, ⋯⟩"
+        }
+      ],
+      "kind": "def",
+      "name": "OuroborosChallenge.next4kB",
+      "type": "(k : ℕ) → 1 ≤ k → Fin (2 * k) → Fin (2 * k)",
+      "value": "fun (k : ℕ) (hk : 1 ≤ k) (i : Fin (2 * k)) =>\n  let r := OuroborosChallenge.digit4k i;\n  let c := ((r * r + 1) / 2 + 2 * k) % (4 * k);\n  ⟨c / 2, ⋯⟩"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.oddDigit2M",
+      "type": "(M : ℕ) → Fin M → ℕ",
+      "value": "fun (M : ℕ) (y : Fin M) => OuroborosChallenge.oddDigitNat M ↑y",
+      "value_typed": "fun (M : ℕ) (y : Fin M) => OuroborosChallenge.oddDigitNat M (↑y : ℕ)"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.oddDigitNat",
+      "type": "ℕ → ℕ → ℕ",
+      "value": "fun (M y : ℕ) =>\n  match (y % 2).beq 1 with\n  | true => y\n  | false => y + M"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "OuroborosChallenge.oddRunMass",
+      "type": "ℕ → ℝ",
+      "value": "fun (b : ℕ) => (∑ x ∈ Finset.Ico 1 b, OuroborosChallenge.oddRunStateMass b x) / ↑b",
+      "value_typed": "fun (b : ℕ) => (∑ x ∈ Finset.Ico 1 b, OuroborosChallenge.oddRunStateMass b x) / (↑b : ℝ)"
+    },
+    {
+      "equations": [
+        {
+          "name": "OuroborosChallenge.oddRunProb.eq_1",
+          "statement": "∀ (b x : ℕ), OuroborosChallenge.oddRunProb b 0 x = 0"
+        },
+        {
+          "name": "OuroborosChallenge.oddRunProb.eq_2",
+          "statement": "∀ (b x m : ℕ), OuroborosChallenge.oddRunProb b m.succ x = 1 / 2 * OuroborosChallenge.oddRunProb b m (x * ((b + 1) / 2) % b) + 1 / 2 * OuroborosChallenge.OddStretchOutcome.casesOn (OuroborosChallenge.oddStretchOutcome b x) 0 1 (fun (y : ℕ) => OuroborosChallenge.oddRunProb b m y) 0"
+        }
+      ],
+      "kind": "def",
+      "name": "OuroborosChallenge.oddRunProb",
+      "type": "ℕ → ℕ → ℕ → ℝ",
+      "value": "fun (b x x_1 : ℕ) => Nat.brecOn (motive := fun (x : ℕ) => ℕ → ℝ) x (OuroborosChallenge.oddRunProb._f b) x_1"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.oddRunStateMass",
+      "type": "ℕ → ℕ → ℝ",
+      "value": "fun (b x : ℕ) => ⨆ (m : ℕ), OuroborosChallenge.oddRunProb b m x"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.oddStretchOutcome",
+      "type": "ℕ → ℕ → OuroborosChallenge.OddStretchOutcome",
+      "value": "fun (b x : ℕ) =>\n  if OuroborosChallenge.IsTrapStretch b x then OuroborosChallenge.OddStretchOutcome.trap\n  else\n    if OuroborosChallenge.IsCertifiedEscape b x then OuroborosChallenge.OddStretchOutcome.escape\n    else\n      if h : ∃ (y : ℕ), OuroborosChallenge.IsZeroStretch b x y then\n        OuroborosChallenge.OddStretchOutcome.toState (Classical.choose h)\n      else OuroborosChallenge.OddStretchOutcome.unresolved"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "OuroborosChallenge.oddTrapMass",
+      "type": "ℕ → ℝ",
+      "value": "fun (b : ℕ) => (1 + ∑ x ∈ Finset.Ico 1 b, OuroborosChallenge.oddTrapStateMass b x) / ↑b",
+      "value_typed": "fun (b : ℕ) => (1 + ∑ x ∈ Finset.Ico 1 b, OuroborosChallenge.oddTrapStateMass b x) / (↑b : ℝ)"
+    },
+    {
+      "equations": [
+        {
+          "name": "OuroborosChallenge.oddTrapProb.eq_1",
+          "statement": "∀ (b x : ℕ), OuroborosChallenge.oddTrapProb b 0 x = 0"
+        },
+        {
+          "name": "OuroborosChallenge.oddTrapProb.eq_2",
+          "statement": "∀ (b x m : ℕ), OuroborosChallenge.oddTrapProb b m.succ x = 1 / 2 * OuroborosChallenge.oddTrapProb b m (x * ((b + 1) / 2) % b) + 1 / 2 * OuroborosChallenge.OddStretchOutcome.casesOn (OuroborosChallenge.oddStretchOutcome b x) 1 0 (fun (y : ℕ) => OuroborosChallenge.oddTrapProb b m y) 0"
+        }
+      ],
+      "kind": "def",
+      "name": "OuroborosChallenge.oddTrapProb",
+      "type": "ℕ → ℕ → ℕ → ℝ",
+      "value": "fun (b x x_1 : ℕ) => Nat.brecOn (motive := fun (x : ℕ) => ℕ → ℝ) x (OuroborosChallenge.oddTrapProb._f b) x_1"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.oddTrapStateMass",
+      "type": "ℕ → ℕ → ℝ",
+      "value": "fun (b x : ℕ) => ⨆ (m : ℕ), OuroborosChallenge.oddTrapProb b m x"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.p_infty",
+      "type": "ℕ → ℝ",
+      "value": "fun (b : ℕ) => ⨅ (k : ℕ), OuroborosChallenge.p_k b (k + 1)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "OuroborosChallenge.p_k",
+      "type": "ℕ → ℕ → ℝ",
+      "value": "fun (b k : ℕ) => ↑(OuroborosChallenge.SurvRes b k).card / ↑(b * 2 ^ (k - 1))",
+      "value_typed": "fun (b k : ℕ) => (↑(OuroborosChallenge.SurvRes b k).card : ℝ) / (↑(b * 2 ^ (k - 1)) : ℝ)"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.predCondBool",
+      "type": "Fin 5 → ℕ → Bool",
+      "value": "fun (i : Fin 5) (x : ℕ) =>\n  match ↑i with\n  | 0 => x % 5 == 2\n  | 1 => x % 5 == 0 && x % 3 == 1\n  | 2 => x % 25 == 1\n  | 3 => x % 5 == 0 && x % 7 == 1\n  | x_1 => x % 5 == 2 && x % 9 == 1",
+      "value_typed": "fun (i : Fin 5) (x : ℕ) =>\n  match (↑i : ℕ) with\n  | 0 => x % 5 == 2\n  | 1 => x % 5 == 0 && x % 3 == 1\n  | 2 => x % 25 == 1\n  | 3 => x % 5 == 0 && x % 7 == 1\n  | x_1 => x % 5 == 2 && x % 9 == 1"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.prependBits",
+      "type": "List Bool → (ℕ → Bool) → ℕ → Bool",
+      "value": "fun (p : List Bool) (x : ℕ → Bool) (j : ℕ) => if h : j < p.length then p[j] else x (j - p.length)"
+    },
+    {
+      "equations": [
+        {
+          "name": "OuroborosChallenge.qStep2M.eq_1",
+          "statement": "∀ (M : ℕ) (hM : 1 ≤ M) (y : Fin M), OuroborosChallenge.qStep2M M hM y = ⟨OuroborosChallenge.qStepNat M (↑y : ℕ), ⋯⟩"
+        }
+      ],
+      "kind": "def",
+      "name": "OuroborosChallenge.qStep2M",
+      "type": "(M : ℕ) → 1 ≤ M → Fin M → Fin M",
+      "value": "fun (M : ℕ) (hM : 1 ≤ M) (y : Fin M) => ⟨OuroborosChallenge.qStepNat M ↑y, ⋯⟩",
+      "value_typed": "fun (M : ℕ) (hM : 1 ≤ M) (y : Fin M) => ⟨OuroborosChallenge.qStepNat M (↑y : ℕ), ⋯⟩"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.qStepNat",
+      "type": "ℕ → ℕ → ℕ",
+      "value": "fun (M y : ℕ) =>\n  have d := OuroborosChallenge.oddDigitNat M y;\n  (d * d + 1) / 2 % M"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "OuroborosChallenge.revExp",
+      "type": "ℕ → ℕ → ℝ",
+      "value": "fun (b n : ℕ) => ∑' (j : ℕ), ↑(OuroborosChallenge.baseDigit b j n) / ↑b ^ (j + 1)",
+      "value_typed": "fun (b n : ℕ) => ∑' (j : ℕ), (↑(OuroborosChallenge.baseDigit b j n) : ℝ) / (↑b : ℝ) ^ (j + 1)"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.suffixClosure1",
+      "type": "ℕ → Set ℝ",
+      "value": "fun (b : ℕ) => closure (OuroborosChallenge.revExp b '' {n : ℕ | 0 < n ∧ OuroborosChallenge.InBasin1 n})"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.suffixClosure5",
+      "type": "ℕ → Set ℝ",
+      "value": "fun (b : ℕ) => closure (OuroborosChallenge.revExp b '' {n : ℕ | 0 < n ∧ OuroborosChallenge.InBasin5 n})"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.suffixH",
+      "type": "ℕ → ℕ",
+      "value": "fun (m : ℕ) => m.factorization 2 - 1",
+      "value_typed": "fun (m : ℕ) => (m.factorization : ℕ → ℕ) 2 - 1"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.suffixM",
+      "type": "ℕ → ℕ",
+      "value": "fun (m : ℕ) => 30 * 2 ^ OuroborosChallenge.suffixH m"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosChallenge.suffixP",
+      "type": "ℕ → ℕ",
+      "value": "fun (m : ℕ) => m.gcd (OuroborosChallenge.suffixM m)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "OuroborosChallenge.upperBoxDim",
+      "type": "Set ℝ → ℝ",
+      "value": "fun (E : Set ℝ) =>\n  Filter.limsup (fun (δ : ℝ) => Real.log ↑(OuroborosChallenge.boxCoverNumber E δ) / Real.log (1 / δ))\n    (nhdsWithin 0 (Set.Ioi 0))",
+      "value_typed": "fun (E : Set ℝ) =>\n  Filter.limsup (fun (δ : ℝ) => Real.log (↑(OuroborosChallenge.boxCoverNumber E δ) : ℝ) / Real.log (1 / δ))\n    (nhdsWithin 0 (Set.Ioi 0))"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "OuroborosChallenge.AllStationaryDriftsSatisfy",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.AllowedMod30",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.B1Padic",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.CylSubset",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.ExitsAt19Or23",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.HasBoxDim",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.HasBoxDim",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OuroborosChallenge.HasNaturalDensity",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.HasStationaryDriftIn",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.InABC",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.KrPadic",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.N1",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.N5",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.NTree",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.OddCycle.mk",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.OddCycle.mk.inj",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.OddCycle.mk.injEq",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.OddCycle.rec",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.P2MOp",
+      "details": [
+        "tsum"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OuroborosChallenge.P4kOp",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.SurvRes",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "OuroborosChallenge.T",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.T",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.T_C",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.T_C",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.T_b",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.T_b",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.TypeId",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.allOddBases1999",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.baseDigit",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.baseDigit",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.boxCoverNum",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OuroborosChallenge.boxCoverNumber",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OuroborosChallenge.childType",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.childType",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.childType",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "OuroborosChallenge.cor_basin_separation_tendsto_zero_unconditional",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.cor_basin_separation_unconditional",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.cor_drift_growth",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.cor_drift_growth",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OuroborosChallenge.cor_drift_growth",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.cor_suffix_dimension",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.cor_suffix_dimension",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OuroborosChallenge.cor_suffix_dimension",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.countFrac",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.cycle_m_le_8_classification",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.cylStep",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.cylStep",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.cylStep",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "OuroborosChallenge.d",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.d_b",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.drift2M",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OuroborosChallenge.drift4k",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OuroborosChallenge.f_b",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.f_b",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.finNext",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.hStepNat",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.hStepNat",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.itin",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.itin",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.lem_base17_runaway",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.lem_weighted_tree3",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.lem_weighted_tree3",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.lowerBoxDim",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.lowerBoxDim",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OuroborosChallenge.next4kA",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.next4kA",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.next4kB",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.next4kB",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.oddDigitNat",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.oddRunMass",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.oddRunStateMass",
+      "details": [
+        "iSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OuroborosChallenge.oddStretchOutcome",
+      "details": [
+        "Classical.choose"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OuroborosChallenge.oddTrapMass",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.oddTrapStateMass",
+      "details": [
+        "iSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OuroborosChallenge.p_infty",
+      "details": [
+        "iInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OuroborosChallenge.p_k",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.p_k",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "OuroborosChallenge.predCondBool",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.prependBits",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "OuroborosChallenge.prop_near_zero_band",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.prop_near_zero_band",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.prop_odd_runaway",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.qStepNat",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.qStepNat",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.revExp",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.revExp",
+      "details": [
+        "tsum"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OuroborosChallenge.suffixH",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "OuroborosChallenge.thm_basin1_density_zero",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.thm_basin1_lower",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.thm_basin1_lower",
+      "details": [
+        "Real.logb"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OuroborosChallenge.thm_basin1_lower_explicit",
+      "details": [
+        "Real.logb"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OuroborosChallenge.thm_basin1_upper_explicit",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.thm_basin5_sharp",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.thm_basin5_sharp_gt",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.thm_basin5_tight",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.thm_basin_sharp",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.thm_basin_sharp",
+      "details": [
+        "Real.log",
+        "Real.logb"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OuroborosChallenge.thm_cantor",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real",
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.thm_cantor",
+      "details": [
+        "InfSet.sInf",
+        "Real.logb"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OuroborosChallenge.thm_cantor_upper_prefactor",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.thm_cantor_upper_prefactor",
+      "details": [
+        "Real.logb"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OuroborosChallenge.thm_even_bases",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.thm_even_stopping",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.thm_odd_densities_rootless",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.thm_odd_densities_rootless",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.thm_odd_survey",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.thm_odd_survey",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.thm_odd_table_examples",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.thm_odd_trapdoor_rootless",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.thm_residue_law",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.thm_suffix_class",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.thm_terras_bound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.thm_terras_density_one",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.upperBoxDim",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosChallenge.upperBoxDim",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "OuroborosChallenge.cor_basin_separation_tendsto_zero_unconditional",
+      "statement": "∀ (ε : ℝ), 0 < ε → ∃ (X₀ : ℕ), ∀ (X : ℕ), X₀ ≤ X → ↑(OuroborosChallenge.N1 X) / ↑(OuroborosChallenge.N5 X) ≤ ε ∧ ↑(OuroborosChallenge.N1All X) / ↑(OuroborosChallenge.N5All X) ≤ ε",
+      "statement_sha256": "0c58a58e8c0a1feac429e4ef99994fdc6f042e46ae733ef978dfed06284be92c",
+      "statement_typed": "∀ (ε : ℝ), 0 < ε → ∃ (X₀ : ℕ), ∀ (X : ℕ), X₀ ≤ X → (↑(OuroborosChallenge.N1 X) : ℝ) / (↑(OuroborosChallenge.N5 X) : ℝ) ≤ ε ∧ (↑(OuroborosChallenge.N1All X) : ℝ) / (↑(OuroborosChallenge.N5All X) : ℝ) ≤ ε"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "OuroborosChallenge.cor_basin_separation_unconditional",
+      "statement": "∀ (X : ℕ), 3 ≤ X → ↑(OuroborosChallenge.N1 X) / ↑(OuroborosChallenge.N5 X) ≤ 244 / 100 / (10766 / 100000000) * ↑X ^ (-(236 / 10000))",
+      "statement_sha256": "31137e232d3f00982b1e967254a5ade7af48046f58ca5112361e54e598ec0054",
+      "statement_typed": "∀ (X : ℕ), 3 ≤ X → (↑(OuroborosChallenge.N1 X) : ℝ) / (↑(OuroborosChallenge.N5 X) : ℝ) ≤ 244 / 100 / (10766 / 100000000) * (↑X : ℝ) ^ (-(236 / 10000))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "OuroborosChallenge.cor_drift_growth",
+      "statement": "∀ {b : ℕ}, 2 ≤ b → b % 2 = 0 → OuroborosChallenge.AllStationaryDriftsSatisfy b fun (x : ℝ) => 1 / 2 * Real.log (↑b + 2) - 7 / 2 * Real.log 2 ≤ x",
+      "statement_sha256": "29c86ad576e662dc890b50d5c5e70bdc3ad5d647fcd02eb2498a9456e78d2f71",
+      "statement_typed": "∀ {b : ℕ}, 2 ≤ b → b % 2 = 0 → OuroborosChallenge.AllStationaryDriftsSatisfy b fun (x : ℝ) => 1 / 2 * Real.log ((↑b : ℝ) + 2) - 7 / 2 * Real.log 2 ≤ x"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "OuroborosChallenge.cor_suffix_dimension",
+      "statement": "∃ (lam : ℝ),\n  0 < lam ∧\n    lam ^ 4 = lam ^ 3 + 2 ∧\n      154368901 / 10 ^ 8 < lam ∧\n        lam < 1543689014 / 10 ^ 9 ∧\n          (∃! l : ℝ, 0 < l ∧ l ^ 4 = l ^ 3 + 2) ∧\n            (∀ (b t u : ℕ),\n                2 ≤ b →\n                  u % 2 = 1 →\n                    b = 2 ^ t * u →\n                      have s := (Real.log ↑u + ↑t * Real.log lam) / Real.log ↑b;\n                      OuroborosChallenge.suffixClosure1 b ⊆ Set.Icc 0 1 ∧ dimH (OuroborosChallenge.suffixClosure1 b) = ENNReal.ofReal s ∧ OuroborosChallenge.lowerBoxDim (OuroborosChallenge.suffixClosure1 b) = s ∧ OuroborosChallenge.upperBoxDim (OuroborosChallenge.suffixClosure1 b) = s ∧ Filter.Tendsto (fun (δ : ℝ) => Real.log ↑(OuroborosChallenge.boxCoverNumber (OuroborosChallenge.suffixClosure1 b) δ) / Real.log (1 / δ)) (nhdsWithin 0 (Set.Ioi 0)) (nhds s) ∧ OuroborosChallenge.suffixClosure5 b = Set.Icc 0 1) ∧\n              (have s2 := Real.log lam / Real.log 2;\n                dimH (OuroborosChallenge.suffixClosure1 2) = ENNReal.ofReal s2 ∧ 626382135 / 1000000000 < s2 ∧ s2 < 626382145 / 1000000000 ∧ 6245 / 10000 < s2) ∧\n                (have s10 := (Real.log 5 + Real.log lam) / Real.log 10;\n                  dimH (OuroborosChallenge.suffixClosure1 10) = ENNReal.ofReal s10 ∧ 887529815 / 1000000000 < s10 ∧ s10 < 887529825 / 1000000000) ∧\n                  dimH (OuroborosChallenge.suffixClosure1 7) = ENNReal.ofReal 1 ∧ OuroborosChallenge.suffixClosure1 7 = Set.Icc 0 1",
+      "statement_sha256": "0fb166cc7a0a7a6cdab01e2e93a80a5f908f3f0cf459d9e52293ddd713448445",
+      "statement_typed": "∃ (lam : ℝ),\n  0 < lam ∧\n    lam ^ 4 = lam ^ 3 + 2 ∧\n      154368901 / 10 ^ 8 < lam ∧\n        lam < 1543689014 / 10 ^ 9 ∧\n          (∃! l : ℝ, 0 < l ∧ l ^ 4 = l ^ 3 + 2) ∧\n            (∀ (b t u : ℕ),\n                2 ≤ b →\n                  u % 2 = 1 →\n                    b = 2 ^ t * u →\n                      have s := (Real.log (↑u : ℝ) + (↑t : ℝ) * Real.log lam) / Real.log (↑b : ℝ);\n                      OuroborosChallenge.suffixClosure1 b ⊆ Set.Icc 0 1 ∧ dimH (OuroborosChallenge.suffixClosure1 b) = ENNReal.ofReal s ∧ OuroborosChallenge.lowerBoxDim (OuroborosChallenge.suffixClosure1 b) = s ∧ OuroborosChallenge.upperBoxDim (OuroborosChallenge.suffixClosure1 b) = s ∧ Filter.Tendsto (fun (δ : ℝ) => Real.log (↑(OuroborosChallenge.boxCoverNumber (OuroborosChallenge.suffixClosure1 b) δ) : ℝ) / Real.log (1 / δ)) (nhdsWithin 0 (Set.Ioi 0)) (nhds s) ∧ OuroborosChallenge.suffixClosure5 b = Set.Icc 0 1) ∧\n              (have s2 := Real.log lam / Real.log 2;\n                dimH (OuroborosChallenge.suffixClosure1 2) = ENNReal.ofReal s2 ∧ 626382135 / 1000000000 < s2 ∧ s2 < 626382145 / 1000000000 ∧ 6245 / 10000 < s2) ∧\n                (have s10 := (Real.log 5 + Real.log lam) / Real.log 10;\n                  dimH (OuroborosChallenge.suffixClosure1 10) = ENNReal.ofReal s10 ∧ 887529815 / 1000000000 < s10 ∧ s10 < 887529825 / 1000000000) ∧\n                  dimH (OuroborosChallenge.suffixClosure1 7) = ENNReal.ofReal 1 ∧ OuroborosChallenge.suffixClosure1 7 = Set.Icc 0 1"
+    },
+    {
+      "name": "OuroborosChallenge.cycle_m1_unique",
+      "statement": "∀ (C : OuroborosChallenge.OddCycle 1), C.x 0 = 1 ∧ C.k 0 = 1",
+      "statement_sha256": "97e5a7810bb5b479e7170e92b224bf252a92a833830dafbb6a428ce2827300ff"
+    },
+    {
+      "name": "OuroborosChallenge.cycle_m2_classification",
+      "statement": "∀ (C : OuroborosChallenge.OddCycle 2), C.x 0 = 1 ∧ C.x 1 = 1 ∧ C.k 0 = 1 ∧ C.k 1 = 1 ∨ C.x 0 = 5 ∧ C.x 1 = 13 ∧ C.k 0 = 1 ∧ C.k 1 = 3 ∨ C.x 0 = 13 ∧ C.x 1 = 5 ∧ C.k 0 = 3 ∧ C.k 1 = 1",
+      "statement_sha256": "52eb8aa8eaa7ef7e3a79f7efd4dc3dc3aac4381db1ff4e864eb7cd41d96c2b04"
+    },
+    {
+      "name": "OuroborosChallenge.cycle_m3_unique",
+      "statement": "∀ (C : OuroborosChallenge.OddCycle 3) (i : Fin 3), C.x i = 1 ∧ C.k i = 1",
+      "statement_sha256": "578e56da8c1183097214c5b581db8a35fc94279a652f77e41574154105600a07"
+    },
+    {
+      "name": "OuroborosChallenge.cycle_m_le_8_classification",
+      "statement": "∀ {m : ℕ} (C : OuroborosChallenge.OddCycle m), m ≤ 8 → (∀ (i : Fin m), C.x i = 1 ∧ C.k i = 1) ∨ 2 ∣ m ∧ ((∀ (i : Fin m), if ↑i % 2 = 0 then C.x i = 5 ∧ C.k i = 1 else C.x i = 13 ∧ C.k i = 3) ∨ ∀ (i : Fin m), if ↑i % 2 = 0 then C.x i = 13 ∧ C.k i = 3 else C.x i = 5 ∧ C.k i = 1)",
+      "statement_sha256": "40280370d5d3b5caf7e6aa7dfb19ffbe61690ffcae7ae4cdbb91d8c4226b3536",
+      "statement_typed": "∀ {m : ℕ} (C : OuroborosChallenge.OddCycle m), m ≤ 8 → (∀ (i : Fin m), C.x i = 1 ∧ C.k i = 1) ∨ 2 ∣ m ∧ ((∀ (i : Fin m), if (↑i : ℕ) % 2 = 0 then C.x i = 5 ∧ C.k i = 1 else C.x i = 13 ∧ C.k i = 3) ∨ ∀ (i : Fin m), if (↑i : ℕ) % 2 = 0 then C.x i = 13 ∧ C.k i = 3 else C.x i = 5 ∧ C.k i = 1)"
+    },
+    {
+      "name": "OuroborosChallenge.cycle_n5_eq_n3_add_n7",
+      "statement": "∀ {m : ℕ} (C : OuroborosChallenge.OddCycle m), C.n5 = C.n3 + C.n7",
+      "statement_sha256": "6bc62fc1b3c997575ed9de9b4a08fbeb156720b90d8fa550c26742c72e21d098"
+    },
+    {
+      "name": "OuroborosChallenge.digitValDvd1575",
+      "statement": "∀ (i : Fin 5), OuroborosChallenge.digitVal i ∣ 1575",
+      "statement_sha256": "d55484309a14bd9ffa0df791006502bfe35da31b367a5ac4d6fda2fb92a1f2c9"
+    },
+    {
+      "name": "OuroborosChallenge.digitValPos",
+      "statement": "∀ (i : Fin 5), 0 < OuroborosChallenge.digitVal i",
+      "statement_sha256": "e5f5577b5c2d803ae4489cf8f75dde9de2c77740032b798c5a9e041941d8ce9c"
+    },
+    {
+      "name": "OuroborosChallenge.lem_base17_runaway",
+      "statement": "∀ {n : ℕ}, 1 ≤ n → n % 2 = 1 → n % 17 = 16 → (∀ (i : ℕ), ¬17 ∣ (OuroborosChallenge.f_b 17)^[i] n ∧ (OuroborosChallenge.f_b 17)^[i] n ≠ 1) ∧ (∀ (i : ℕ), (OuroborosChallenge.f_b 17)^[i] n < (OuroborosChallenge.f_b 17)^[i + 10] n) ∧ Filter.Tendsto (fun (i : ℕ) => (OuroborosChallenge.f_b 17)^[i] n) Filter.atTop Filter.atTop",
+      "statement_sha256": "c1af93a40d248c7c528cfc1d4b6de57cc0c3b78bdb1a3060dea019ac30ba2e3e"
+    },
+    {
+      "name": "OuroborosChallenge.lem_halving_budget",
+      "statement": "∀ {m : ℕ} (C : OuroborosChallenge.OddCycle m), C.n1 + 2 * C.n3 + 4 * C.n7 + 3 * C.n9 + 4 * C.countTrans 5 1 ≤ C.totalHalvings ∧ 2 * C.n1 + 3 * C.aExp + C.bExp + 7 * C.cExp ≤ 2 * C.totalHalvings",
+      "statement_sha256": "72196d76adc3055be178a22eae272330182bc0bfea59e670a1c7d6f1ac8b2415"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "OuroborosChallenge.lem_weighted_tree3",
+      "statement": "∀ {Q Vmax : ℕ} (hQ1575 : 1575 ∣ Q) (hQpos : 0 < Q) {s L : ℝ}, 0 < s → 0 < L → ∀ (w : OuroborosChallenge.TypeId Q → ℝ), (∀ (t : OuroborosChallenge.TypeId Q), 0 ≤ w t) → (∀ (t : OuroborosChallenge.TypeId Q) (R : Fin Q), ↑R % (Q / OuroborosChallenge.digitVal t.fst) = ↑t.snd → w t ≤ ∑ mv ∈ OuroborosChallenge.movesOf Q Vmax R, (↑(OuroborosChallenge.digitVal mv.1) / 2 ^ (↑mv.2 + 1)) ^ s * w (OuroborosChallenge.childType Q Vmax hQ1575 hQpos R mv)) → (∀ (R : Fin Q), ∑ mv ∈ OuroborosChallenge.movesOf Q Vmax R, w (OuroborosChallenge.childType Q Vmax hQ1575 hQpos R mv) ≤ L) → ∀ {o X : ℕ}, 0 < o → o % 2 = 1 → OuroborosChallenge.Reaches OuroborosChallenge.f o 3 → o ≤ X → ∀ (t : OuroborosChallenge.TypeId Q), o % (Q / OuroborosChallenge.digitVal t.fst) = ↑t.snd → (↑X / ↑o) ^ s * w t ≤ L * ↑(OuroborosChallenge.NTree o X)",
+      "statement_sha256": "ca8ec7641204b5c7bcf134a3c86a4ee7733f15f8811fd55c28bae6331cec4430",
+      "statement_typed": "∀ {Q Vmax : ℕ} (hQ1575 : 1575 ∣ Q) (hQpos : 0 < Q) {s L : ℝ}, 0 < s → 0 < L → ∀ (w : OuroborosChallenge.TypeId Q → ℝ), (∀ (t : OuroborosChallenge.TypeId Q), 0 ≤ w t) → (∀ (t : OuroborosChallenge.TypeId Q) (R : Fin Q), (↑R : ℕ) % (Q / OuroborosChallenge.digitVal t.fst) = (↑t.snd : ℕ) → w t ≤ ∑ mv ∈ OuroborosChallenge.movesOf Q Vmax R, ((↑(OuroborosChallenge.digitVal mv.1) : ℝ) / 2 ^ ((↑mv.2 : ℕ) + 1)) ^ s * w (OuroborosChallenge.childType Q Vmax hQ1575 hQpos R mv)) → (∀ (R : Fin Q), ∑ mv ∈ OuroborosChallenge.movesOf Q Vmax R, w (OuroborosChallenge.childType Q Vmax hQ1575 hQpos R mv) ≤ L) → ∀ {o X : ℕ}, 0 < o → o % 2 = 1 → OuroborosChallenge.Reaches OuroborosChallenge.f o 3 → o ≤ X → ∀ (t : OuroborosChallenge.TypeId Q), o % (Q / OuroborosChallenge.digitVal t.fst) = (↑t.snd : ℕ) → ((↑X : ℝ) / (↑o : ℝ)) ^ s * w t ≤ L * (↑(OuroborosChallenge.NTree o X) : ℝ)"
+    },
+    {
+      "name": "OuroborosChallenge.prop_base2_reaches_one",
+      "statement": "∀ (n : ℕ), 0 < n → OuroborosChallenge.Reaches (OuroborosChallenge.f_b 2) n 1",
+      "statement_sha256": "401c95fc099b700cba3a1d28e33408a21be5a747c78e3f2ec9750cc87c0f1b6a"
+    },
+    {
+      "name": "OuroborosChallenge.prop_base4_iff_collatz",
+      "statement": "(∀ (n : ℕ), 0 < n → OuroborosChallenge.Reaches (OuroborosChallenge.f_b 4) n 1 ∨ OuroborosChallenge.Reaches (OuroborosChallenge.f_b 4) n 3) ↔ ∀ (y : ℕ), 0 < y → OuroborosChallenge.Reaches OuroborosChallenge.T_C y 1",
+      "statement_sha256": "1d8ed6f389244ef415632c9a4c2e3b1f176710b96d7540ba53b1247eade2e48a"
+    },
+    {
+      "name": "OuroborosChallenge.prop_base4_reaches_three_iff",
+      "statement": "∀ (y : ℕ), OuroborosChallenge.Reaches (OuroborosChallenge.f_b 4) (2 * y + 1) 3 ↔ OuroborosChallenge.Reaches OuroborosChallenge.T_C y 1",
+      "statement_sha256": "1db1eceb664efb7a14ee4d949f267400b6b98f4c63fe2e350b5a5030554e6367"
+    },
+    {
+      "name": "OuroborosChallenge.prop_base5_reaches_one",
+      "statement": "∀ (n : ℕ), 0 < n → OuroborosChallenge.Reaches (OuroborosChallenge.f_b 5) n 1",
+      "statement_sha256": "9ee8509680860f603f039814b2c2559e205ac93162273ea476d9e295a7ca6514"
+    },
+    {
+      "name": "OuroborosChallenge.prop_near_zero_band",
+      "statement": "∀ {b : ℕ}, 2 ≤ b → b % 2 = 0 → ((OuroborosChallenge.HasStationaryDriftIn b fun (x : ℝ) => -(1 / 4) ≤ x ∧ x ≤ 1 / 4) ↔ b = 4 ∨ b = 8 ∨ b = 10 ∨ b = 14) ∧ ((OuroborosChallenge.HasStationaryDriftIn b fun (x : ℝ) => -(1 / 4) ≤ x ∧ x < 0) ↔ b = 4 ∨ b = 10)",
+      "statement_sha256": "56e085db823e3c0d03d7a8e35368cb263ebc42ab285fea19f71c7739244524db"
+    },
+    {
+      "name": "OuroborosChallenge.prop_odd_runaway",
+      "statement": "∀ {b : ℕ}, b % 2 = 1 → ∀ (S : Set ℕ), (∀ d ∈ S, d % 2 = 0 ∧ 2 ≤ d) → (∀ d ∈ S, (d * d + 1) % b ∈ S) → ∀ {n : ℕ}, n % 2 = 1 → n % b ∈ S → ∀ (k : ℕ), (OuroborosChallenge.f_b b)^[k] n % 2 = 1 ∧ (OuroborosChallenge.f_b b)^[k] n % b ∈ S ∧ 2 ^ k * n ≤ (OuroborosChallenge.f_b b)^[k] n",
+      "statement_sha256": "c59f88b038c7fb97f8cd947061221ced8a72b9c46c7b6f4eb56988b83ff9b25f"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "OuroborosChallenge.thm_basin1_density_zero",
+      "statement": "∀ (ε : ℝ), 0 < ε → ∃ (X₀ : ℕ), ∀ (X : ℕ), X₀ ≤ X → ↑(OuroborosChallenge.N1All X) / ↑X ≤ ε",
+      "statement_sha256": "457d06d6a245ea5fef1b790e3ce9d7be5f40733a13cd6babfba8d427dcd89aec",
+      "statement_typed": "∀ (ε : ℝ), 0 < ε → ∃ (X₀ : ℕ), ∀ (X : ℕ), X₀ ≤ X → (↑(OuroborosChallenge.N1All X) : ℝ) / (↑X : ℝ) ≤ ε"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "OuroborosChallenge.thm_basin1_lower",
+      "statement": "∃ (a₁ : ℝ), 0 < a₁ ∧ a₁ < 1 ∧ a₁ + a₁ ^ 4 = 1 ∧ ∃ (c : ℝ), 0 < c ∧ ∀ (X : ℕ), 1 ≤ X → c * ↑X ^ Real.logb 2 (1 / a₁) ≤ ↑(OuroborosChallenge.N1 X)",
+      "statement_sha256": "504abc448a3e4220579458925b0e0b36e5a82ac5fa774ae5de2a93e57fbb0c22",
+      "statement_typed": "∃ (a₁ : ℝ), 0 < a₁ ∧ a₁ < 1 ∧ a₁ + a₁ ^ 4 = 1 ∧ ∃ (c : ℝ), 0 < c ∧ ∀ (X : ℕ), 1 ≤ X → c * (↑X : ℝ) ^ Real.logb 2 (1 / a₁) ≤ (↑(OuroborosChallenge.N1 X) : ℝ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "OuroborosChallenge.thm_basin1_lower_explicit",
+      "statement": "∃ (a₁ : ℝ) (a : ℝ),\n  (0 < a₁ ∧ a₁ < 1 ∧ a₁ + a₁ ^ 4 = 1) ∧\n    (∃! x : ℝ, 0 < x ∧ x < 1 ∧ x + x ^ 4 = 1) ∧\n      (0 < a ∧ a < 1 ∧ a + 2 * a ^ 4 = 1) ∧\n        (∃! x : ℝ, 0 < x ∧ x < 1 ∧ x + 2 * x ^ 4 = 1) ∧\n          have γ := -Real.logb 2 a₁;\n          have β := -Real.logb 2 a;\n          ∀ (X : ℝ), 1 ≤ X → a₁ ^ 9 * X ^ γ ≤ ↑(OuroborosChallenge.N1 ⌊X⌋₊) ∧ ↑(OuroborosChallenge.N1 ⌊X⌋₊) ≤ X ^ β",
+      "statement_sha256": "ee049420f58cc181ff2055fc1b55268497a5954f2aa040ce0d68b020832502ca",
+      "statement_typed": "∃ (a₁ : ℝ) (a : ℝ),\n  (0 < a₁ ∧ a₁ < 1 ∧ a₁ + a₁ ^ 4 = 1) ∧\n    (∃! x : ℝ, 0 < x ∧ x < 1 ∧ x + x ^ 4 = 1) ∧\n      (0 < a ∧ a < 1 ∧ a + 2 * a ^ 4 = 1) ∧\n        (∃! x : ℝ, 0 < x ∧ x < 1 ∧ x + 2 * x ^ 4 = 1) ∧\n          have γ := -Real.logb 2 a₁;\n          have β := -Real.logb 2 a;\n          ∀ (X : ℝ), 1 ≤ X → a₁ ^ 9 * X ^ γ ≤ (↑(OuroborosChallenge.N1 ⌊X⌋₊) : ℝ) ∧ (↑(OuroborosChallenge.N1 ⌊X⌋₊) : ℝ) ≤ X ^ β"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "OuroborosChallenge.thm_basin1_upper_explicit",
+      "statement": "∀ (X : ℕ), 1 ≤ X → ↑(OuroborosChallenge.N1 X) ≤ 244 / 100 * ↑X ^ (626383 / 1000000)",
+      "statement_sha256": "370593240aa183c03736a77323e6a8675d9d5954ef91d9da7c881ff83561fc6a",
+      "statement_typed": "∀ (X : ℕ), 1 ≤ X → (↑(OuroborosChallenge.N1 X) : ℝ) ≤ 244 / 100 * (↑X : ℝ) ^ (626383 / 1000000)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "OuroborosChallenge.thm_basin5_sharp",
+      "statement": "∀ (X : ℕ), 3 ≤ X → 98959 / (2269527 * 3 ^ (13 / 20)) * ↑X ^ (13 / 20) ≤ ↑(OuroborosChallenge.N5 X)",
+      "statement_sha256": "edf2c9fb31deaa47c77710b9e6ba469a733f68f8e6dcd96efbd0f67118ddcffc",
+      "statement_typed": "∀ (X : ℕ), 3 ≤ X → 98959 / (2269527 * 3 ^ (13 / 20)) * (↑X : ℝ) ^ (13 / 20) ≤ (↑(OuroborosChallenge.N5 X) : ℝ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "OuroborosChallenge.thm_basin5_sharp_gt",
+      "statement": "∀ (X : ℕ), 3 ≤ X → 2134 / 100000 * ↑X ^ (13 / 20) < ↑(OuroborosChallenge.N5 X)",
+      "statement_sha256": "cfc121bd0071804d7fd35811c8c0a5412d35afdbb524954c0d6f48df3e3b47a4",
+      "statement_typed": "∀ (X : ℕ), 3 ≤ X → 2134 / 100000 * (↑X : ℝ) ^ (13 / 20) < (↑(OuroborosChallenge.N5 X) : ℝ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "OuroborosChallenge.thm_basin5_tight",
+      "statement": "∀ (X : ℕ), 3 ≤ X → 605 / 1000000 * ↑X ^ (65 / 100) ≤ ↑(OuroborosChallenge.N5 X)",
+      "statement_sha256": "c04e4518b9d609cbc7a01ceaae647b85d2d9284bcadc9676341369c2b8b54d9a",
+      "statement_typed": "∀ (X : ℕ), 3 ≤ X → 605 / 1000000 * (↑X : ℝ) ^ (65 / 100) ≤ (↑(OuroborosChallenge.N5 X) : ℝ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "OuroborosChallenge.thm_basin_sharp",
+      "statement": "(∀ (X : ℝ), 1 ≤ X → 806 / 10000 * (X / 31) ^ (399 / 800) ≤ ↑(OuroborosChallenge.N1 ⌊X⌋₊) ∧ 145 / 10000 * X ^ (399 / 800) ≤ ↑(OuroborosChallenge.N1 ⌊X⌋₊)) ∧\n  (∃ (C : ℝ), 0 < C ∧ ∀ (X : ℝ), 1 ≤ X → ↑(OuroborosChallenge.N1 ⌊X⌋₊) ≤ C * X ^ (6245 / 10000)) ∧\n    (∃ (a : ℝ),\n        (0 < a ∧ a < 1 ∧ a + 2 * a ^ 4 = 1) ∧\n          have β := -Real.logb 2 a;\n          Filter.limsup (fun (X : ℝ) => Real.log ↑(OuroborosChallenge.N1 ⌊X⌋₊) / Real.log X) Filter.atTop ≤ 6245 / 10000 ∧ 6245 / 10000 < β ∧ 626382135 / 1000000000 < β ∧ β < 626382145 / 1000000000 ∧ dimH (closure OuroborosChallenge.B1Padic) = ENNReal.ofReal β ∧ ENNReal.ofReal (6245 / 10000) < dimH (closure OuroborosChallenge.B1Padic)) ∧\n      (∀ (X : ℕ), 3 ≤ X → 98959 / (2269527 * 3 ^ (13 / 20)) * ↑X ^ (13 / 20) ≤ ↑(OuroborosChallenge.N5 X) ∧ 2134 / 100000 * ↑X ^ (13 / 20) < ↑(OuroborosChallenge.N5 X)) ∧ ∃ (C : ℝ), 0 < C ∧ ∀ (X : ℕ), 3 ≤ X → ↑(OuroborosChallenge.N1 X) / ↑(OuroborosChallenge.N5 X) ≤ C * ↑X ^ (-255 / 10000)",
+      "statement_sha256": "94763720e01e90864c3076ee63d99da60be8473644cf94b7b6d047f182c2d041",
+      "statement_typed": "(∀ (X : ℝ), 1 ≤ X → 806 / 10000 * (X / 31) ^ (399 / 800) ≤ (↑(OuroborosChallenge.N1 ⌊X⌋₊) : ℝ) ∧ 145 / 10000 * X ^ (399 / 800) ≤ (↑(OuroborosChallenge.N1 ⌊X⌋₊) : ℝ)) ∧\n  (∃ (C : ℝ), 0 < C ∧ ∀ (X : ℝ), 1 ≤ X → (↑(OuroborosChallenge.N1 ⌊X⌋₊) : ℝ) ≤ C * X ^ (6245 / 10000)) ∧\n    (∃ (a : ℝ),\n        (0 < a ∧ a < 1 ∧ a + 2 * a ^ 4 = 1) ∧\n          have β := -Real.logb 2 a;\n          Filter.limsup (fun (X : ℝ) => Real.log (↑(OuroborosChallenge.N1 ⌊X⌋₊) : ℝ) / Real.log X) Filter.atTop ≤ 6245 / 10000 ∧ 6245 / 10000 < β ∧ 626382135 / 1000000000 < β ∧ β < 626382145 / 1000000000 ∧ dimH (closure OuroborosChallenge.B1Padic) = ENNReal.ofReal β ∧ ENNReal.ofReal (6245 / 10000) < dimH (closure OuroborosChallenge.B1Padic)) ∧\n      (∀ (X : ℕ), 3 ≤ X → 98959 / (2269527 * 3 ^ (13 / 20)) * (↑X : ℝ) ^ (13 / 20) ≤ (↑(OuroborosChallenge.N5 X) : ℝ) ∧ 2134 / 100000 * (↑X : ℝ) ^ (13 / 20) < (↑(OuroborosChallenge.N5 X) : ℝ)) ∧ ∃ (C : ℝ), 0 < C ∧ ∀ (X : ℕ), 3 ≤ X → (↑(OuroborosChallenge.N1 X) : ℝ) / (↑(OuroborosChallenge.N5 X) : ℝ) ≤ C * (↑X : ℝ) ^ (-255 / 10000)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ",
+        "Nat.cast : ℕ → ℤ",
+        "Nat.cast : ℕ → ℤ_[2]"
+      ],
+      "name": "OuroborosChallenge.thm_cantor",
+      "statement": "∃ (a₁ : ℝ) (a : ℝ),\n  (0 < a₁ ∧ a₁ < 1 ∧ a₁ + a₁ ^ 4 = 1) ∧\n    (∃! x : ℝ, 0 < x ∧ x < 1 ∧ x + x ^ 4 = 1) ∧\n      (0 < a ∧ a < 1 ∧ a + 2 * a ^ 4 = 1) ∧\n        (∃! x : ℝ, 0 < x ∧ x < 1 ∧ x + 2 * x ^ 4 = 1) ∧\n          have γ := -Real.logb 2 a₁;\n          have β := -Real.logb 2 a;\n          (464958 / 1000000 < γ ∧ γ < 464959 / 1000000) ∧ (626382135 / 1000000000 < β ∧ β < 626382145 / 1000000000) ∧ (626382 / 1000000 < β ∧ β < 626383 / 1000000) ∧ ((∀ (r : ℕ), r = 1 ∨ r = 15 ∨ r = 17 → closure (OuroborosChallenge.KrPadic r) = OuroborosChallenge.KCal r) ∧ closure OuroborosChallenge.B1Padic = OuroborosChallenge.affine30 1 '' OuroborosChallenge.KCal 1 ∪ OuroborosChallenge.affine30 15 '' OuroborosChallenge.KCal 15 ∪ OuroborosChallenge.affine30 17 '' OuroborosChallenge.KCal 17 ∧ (∀ (x : ℤ_[2]) (ρ : ℝ), (Metric.ball x ρ ∩ closure OuroborosChallenge.B1Padic).Nonempty → {n : ℕ | 1 ≤ n ∧ OuroborosChallenge.Reaches OuroborosChallenge.f n 1 ∧ ↑n ∈ Metric.ball x ρ}.Infinite ∧ {n : ℕ | 1 ≤ n ∧ OuroborosChallenge.InABC n ∧ OuroborosChallenge.ExitsAt19Or23 n ∧ ↑n ∈ Metric.ball x ρ}.Infinite) ∧ IsNowhereDense (closure OuroborosChallenge.B1Padic)) ∧ (((∀ (r : ℕ) (x y : ℤ_[2]), x = y ↔ OuroborosChallenge.itin r x = OuroborosChallenge.itin r y) ∧ (∀ (r : ℕ) (x y : ℤ_[2]), x ≠ y → dist x y = 2 ^ (-↑(sInf {j : ℕ | OuroborosChallenge.itin r x j ≠ OuroborosChallenge.itin r y j}))) ∧ (∀ (r : ℕ), r = 1 ∨ r = 17 → OuroborosChallenge.itin r '' OuroborosChallenge.KCal r = OuroborosChallenge.SigmaBits) ∧ OuroborosChallenge.itin 15 '' OuroborosChallenge.KCal 15 = OuroborosChallenge.Sigma15Bits) ∧ Disjoint (OuroborosChallenge.prependBits [false, false, false] '' OuroborosChallenge.SigmaBits) (OuroborosChallenge.prependBits [false, false, true] '' OuroborosChallenge.SigmaBits) ∧ ENNReal.ofReal (1 / 2) ≤ (MeasureTheory.Measure.hausdorffMeasure β) (closure OuroborosChallenge.B1Padic) ∧ (MeasureTheory.Measure.hausdorffMeasure β) (closure OuroborosChallenge.B1Padic) ≤ ENNReal.ofReal (a⁻¹ ^ 2 + a) ∧ (MeasureTheory.Measure.hausdorffMeasure β) (closure OuroborosChallenge.B1Padic) < ENNReal.ofReal (3031 / 1000) ∧ dimH (closure OuroborosChallenge.B1Padic) = ENNReal.ofReal β ∧ OuroborosChallenge.HasBoxDim (closure OuroborosChallenge.B1Padic) β) ∧ (∀ (X : ℝ), 1 ≤ X → a₁ ^ 9 * X ^ γ ≤ ↑(OuroborosChallenge.N1 ⌊X⌋₊) ∧ ↑(OuroborosChallenge.N1 ⌊X⌋₊) ≤ X ^ β) ∧ ∀ (ε : ℝ), 0 < ε → ∃ (X₀ : ℕ), ∀ (X : ℕ), X₀ ≤ X → ↑(OuroborosChallenge.N1All X) / ↑X ≤ ε",
+      "statement_sha256": "bd30a51ba509758b4cd459fc1ef43adb0a0c7b90898f6cd0cc0148026ec1a32f",
+      "statement_typed": "∃ (a₁ : ℝ) (a : ℝ),\n  (0 < a₁ ∧ a₁ < 1 ∧ a₁ + a₁ ^ 4 = 1) ∧\n    (∃! x : ℝ, 0 < x ∧ x < 1 ∧ x + x ^ 4 = 1) ∧\n      (0 < a ∧ a < 1 ∧ a + 2 * a ^ 4 = 1) ∧\n        (∃! x : ℝ, 0 < x ∧ x < 1 ∧ x + 2 * x ^ 4 = 1) ∧\n          have γ := -Real.logb 2 a₁;\n          have β := -Real.logb 2 a;\n          (464958 / 1000000 < γ ∧ γ < 464959 / 1000000) ∧ (626382135 / 1000000000 < β ∧ β < 626382145 / 1000000000) ∧ (626382 / 1000000 < β ∧ β < 626383 / 1000000) ∧ ((∀ (r : ℕ), r = 1 ∨ r = 15 ∨ r = 17 → closure (OuroborosChallenge.KrPadic r) = OuroborosChallenge.KCal r) ∧ closure OuroborosChallenge.B1Padic = OuroborosChallenge.affine30 1 '' OuroborosChallenge.KCal 1 ∪ OuroborosChallenge.affine30 15 '' OuroborosChallenge.KCal 15 ∪ OuroborosChallenge.affine30 17 '' OuroborosChallenge.KCal 17 ∧ (∀ (x : ℤ_[2]) (ρ : ℝ), (Metric.ball x ρ ∩ closure OuroborosChallenge.B1Padic).Nonempty → {n : ℕ | 1 ≤ n ∧ OuroborosChallenge.Reaches OuroborosChallenge.f n 1 ∧ (↑n : ℤ_[2]) ∈ Metric.ball x ρ}.Infinite ∧ {n : ℕ | 1 ≤ n ∧ OuroborosChallenge.InABC n ∧ OuroborosChallenge.ExitsAt19Or23 n ∧ (↑n : ℤ_[2]) ∈ Metric.ball x ρ}.Infinite) ∧ IsNowhereDense (closure OuroborosChallenge.B1Padic)) ∧ (((∀ (r : ℕ) (x y : ℤ_[2]), x = y ↔ OuroborosChallenge.itin r x = OuroborosChallenge.itin r y) ∧ (∀ (r : ℕ) (x y : ℤ_[2]), x ≠ y → dist x y = 2 ^ (-(↑(sInf {j : ℕ | OuroborosChallenge.itin r x j ≠ OuroborosChallenge.itin r y j}) : ℤ))) ∧ (∀ (r : ℕ), r = 1 ∨ r = 17 → OuroborosChallenge.itin r '' OuroborosChallenge.KCal r = OuroborosChallenge.SigmaBits) ∧ OuroborosChallenge.itin 15 '' OuroborosChallenge.KCal 15 = OuroborosChallenge.Sigma15Bits) ∧ Disjoint (OuroborosChallenge.prependBits [false, false, false] '' OuroborosChallenge.SigmaBits) (OuroborosChallenge.prependBits [false, false, true] '' OuroborosChallenge.SigmaBits) ∧ ENNReal.ofReal (1 / 2) ≤ (MeasureTheory.Measure.hausdorffMeasure β : Set ℤ_[2] → ENNReal) (closure OuroborosChallenge.B1Padic) ∧ (MeasureTheory.Measure.hausdorffMeasure β : Set ℤ_[2] → ENNReal) (closure OuroborosChallenge.B1Padic) ≤ ENNReal.ofReal (a⁻¹ ^ 2 + a) ∧ (MeasureTheory.Measure.hausdorffMeasure β : Set ℤ_[2] → ENNReal) (closure OuroborosChallenge.B1Padic) < ENNReal.ofReal (3031 / 1000) ∧ dimH (closure OuroborosChallenge.B1Padic) = ENNReal.ofReal β ∧ OuroborosChallenge.HasBoxDim (closure OuroborosChallenge.B1Padic) β) ∧ (∀ (X : ℝ), 1 ≤ X → a₁ ^ 9 * X ^ γ ≤ (↑(OuroborosChallenge.N1 ⌊X⌋₊) : ℝ) ∧ (↑(OuroborosChallenge.N1 ⌊X⌋₊) : ℝ) ≤ X ^ β) ∧ ∀ (ε : ℝ), 0 < ε → ∃ (X₀ : ℕ), ∀ (X : ℕ), X₀ ≤ X → (↑(OuroborosChallenge.N1All X) : ℝ) / (↑X : ℝ) ≤ ε"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "OuroborosChallenge.thm_cantor_upper_prefactor",
+      "statement": "∀ (a : ℝ),\n  0 < a →\n    a < 1 →\n      a + 2 * a ^ 4 = 1 →\n        have β := -Real.logb 2 a;\n        ∀ (X : ℝ), 31 ≤ X → ↑(OuroborosChallenge.N1 ⌊X⌋₊) < (1 + a) / ((1 - a) * 15 ^ β) * X ^ β ∧ (1 + a) / ((1 - a) * 15 ^ β) * X ^ β < 858 / 1000 * X ^ β",
+      "statement_sha256": "274da56a440d33df5d03bc66ba3b975bff85ced91fb70c4949ec79f966b42e11",
+      "statement_typed": "∀ (a : ℝ),\n  0 < a →\n    a < 1 →\n      a + 2 * a ^ 4 = 1 →\n        have β := -Real.logb 2 a;\n        ∀ (X : ℝ), 31 ≤ X → (↑(OuroborosChallenge.N1 ⌊X⌋₊) : ℝ) < (1 + a) / ((1 - a) * 15 ^ β) * X ^ β ∧ (1 + a) / ((1 - a) * 15 ^ β) * X ^ β < 858 / 1000 * X ^ β"
+    },
+    {
+      "name": "OuroborosChallenge.thm_cycle_tail_64000",
+      "statement": "∀ {m : ℕ} (C : OuroborosChallenge.OddCycle m), (∀ (i : Fin m), 10 ^ 15 ≤ C.x i) → 64000 < C.totalHalvings → 20190 ≤ m ∧ 84191 ≤ C.totalHalvings + m",
+      "statement_sha256": "e875125dd1943d25e874a8a591fd1bff4fe072fd3ea41e2c8edc3ca01ae6dd5b"
+    },
+    {
+      "name": "OuroborosChallenge.thm_even_bases",
+      "statement": "∀ {b : ℕ}, 2 ≤ b → b % 2 = 0 → ((OuroborosChallenge.HasStationaryDriftIn b fun (x : ℝ) => x ≤ 0) ↔ b = 2 ∨ b = 4 ∨ b = 6 ∨ b = 10)",
+      "statement_sha256": "a530479b21f4342ed317e61079519288f25163fbbef621fa353cf5efd1242f47"
+    },
+    {
+      "name": "OuroborosChallenge.thm_even_stopping",
+      "statement": "∀ {b : ℕ}, 2 ≤ b → b % 2 = 0 → (∀ (k : ℕ), 1 ≤ k → OuroborosChallenge.HasNaturalDensity (OuroborosChallenge.D_k b k) (OuroborosChallenge.p_k b k)) ∧ Filter.Tendsto (fun (k : ℕ) => OuroborosChallenge.p_k b (k + 1)) Filter.atTop (nhds (OuroborosChallenge.p_infty b)) ∧ (OuroborosChallenge.p_infty b = 0 ↔ b = 2 ∨ b = 4 ∨ b = 6 ∨ b = 10) ∧ (b = 2 ∨ b = 4 ∨ b = 6 ∨ b = 10 → OuroborosChallenge.HasNaturalDensity (OuroborosChallenge.DescentSet b) 1) ∧ (b ≠ 2 ∧ b ≠ 4 ∧ b ≠ 6 ∧ b ≠ 10 → ∃ (η : ℝ), 0 < η ∧ ∀ (k : ℕ), 1 ≤ k → η ≤ OuroborosChallenge.p_k b k)",
+      "statement_sha256": "d3d5047ad7929c5cb71ff51229ab7ab6ef4f54fcfa6d547080fce97837b53241"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "OuroborosChallenge.thm_odd_densities_rootless",
+      "statement": "∀ {b p : ℕ}, 3 ≤ b → b % 2 = 1 → Nat.Prime p → p % 4 = 3 → p ∣ b → Filter.Tendsto (OuroborosChallenge.countFrac (OuroborosChallenge.ZSet b)) Filter.atTop (nhds (1 / ↑b))",
+      "statement_sha256": "b974571b113175b3ac5921f7bad40c5af85d1c8ec1c166c52662f6bbb561dffb",
+      "statement_typed": "∀ {b p : ℕ}, 3 ≤ b → b % 2 = 1 → Nat.Prime p → p % 4 = 3 → p ∣ b → Filter.Tendsto (OuroborosChallenge.countFrac (OuroborosChallenge.ZSet b)) Filter.atTop (nhds (1 / (↑b : ℝ)))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ",
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "name": "OuroborosChallenge.thm_odd_survey",
+      "statement": "(∀ (b : ℕ), 3 ≤ b → b % 2 = 1 → 1 / ↑b ≤ OuroborosChallenge.oddTrapMass b ∧ 0 ≤ OuroborosChallenge.oddRunMass b ∧ OuroborosChallenge.oddTrapMass b + OuroborosChallenge.oddRunMass b ≤ 1 ∧ (∀ ε > 0, ∀ᶠ (N : ℕ) in Filter.atTop, OuroborosChallenge.oddTrapMass b - ε ≤ OuroborosChallenge.countFrac (OuroborosChallenge.ZSet b) N) ∧ (∀ ε > 0, ∀ᶠ (N : ℕ) in Filter.atTop, OuroborosChallenge.oddRunMass b - ε ≤ OuroborosChallenge.countFrac (OuroborosChallenge.DivSet b) N) ∧ (OuroborosChallenge.oddTrapMass b + OuroborosChallenge.oddRunMass b = 1 → Filter.Tendsto (OuroborosChallenge.countFrac (OuroborosChallenge.ZSet b)) Filter.atTop (nhds (OuroborosChallenge.oddTrapMass b)) ∧ Filter.Tendsto (OuroborosChallenge.countFrac (OuroborosChallenge.RSet b)) Filter.atTop (nhds (OuroborosChallenge.oddTrapMass b)) ∧ Filter.Tendsto (OuroborosChallenge.countFrac (OuroborosChallenge.DivSet b)) Filter.atTop (nhds (OuroborosChallenge.oddRunMass b)) ∧ ∃ (qτ : ℚ) (qρ : ℚ), ↑qτ = OuroborosChallenge.oddTrapMass b ∧ ↑qρ = OuroborosChallenge.oddRunMass b ∧ qτ + qρ = 1)) ∧ OuroborosChallenge.allOddBases1999.card = 999 ∧ ∃ (trapOnlyBases : Finset ℕ) (splitBases : Finset ℕ), trapOnlyBases ⊆ OuroborosChallenge.allOddBases1999 ∧ splitBases ⊆ OuroborosChallenge.allOddBases1999 ∧ Disjoint trapOnlyBases splitBases ∧ trapOnlyBases.card = 27 ∧ splitBases.card = 878 ∧ (trapOnlyBases ∪ splitBases).card = 905 ∧ (∀ b ∈ trapOnlyBases, OuroborosChallenge.oddTrapMass b = 1 ∧ OuroborosChallenge.oddRunMass b = 0 ∧ OuroborosChallenge.oddTrapMass b + OuroborosChallenge.oddRunMass b = 1 ∧ Filter.Tendsto (OuroborosChallenge.countFrac (OuroborosChallenge.ZSet b)) Filter.atTop (nhds 1) ∧ Filter.Tendsto (OuroborosChallenge.countFrac (OuroborosChallenge.RSet b)) Filter.atTop (nhds 1) ∧ Filter.Tendsto (OuroborosChallenge.countFrac (OuroborosChallenge.DivSet b)) Filter.atTop (nhds 0)) ∧ ∀ b ∈ splitBases, 0 < OuroborosChallenge.oddTrapMass b ∧ 0 < OuroborosChallenge.oddRunMass b ∧ OuroborosChallenge.oddTrapMass b + OuroborosChallenge.oddRunMass b = 1 ∧ (∃ (qτ : ℚ) (qρ : ℚ), ↑qτ = OuroborosChallenge.oddTrapMass b ∧ ↑qρ = OuroborosChallenge.oddRunMass b ∧ qτ + qρ = 1) ∧ Filter.Tendsto (OuroborosChallenge.countFrac (OuroborosChallenge.ZSet b)) Filter.atTop (nhds (OuroborosChallenge.oddTrapMass b)) ∧ Filter.Tendsto (OuroborosChallenge.countFrac (OuroborosChallenge.RSet b)) Filter.atTop (nhds (OuroborosChallenge.oddTrapMass b)) ∧ Filter.Tendsto (OuroborosChallenge.countFrac (OuroborosChallenge.DivSet b)) Filter.atTop (nhds (OuroborosChallenge.oddRunMass b))",
+      "statement_sha256": "f18ce7648d8f01c93daa2359129e076e4b29c8d3bc1230ca5a8548c68dced28c",
+      "statement_typed": "(∀ (b : ℕ), 3 ≤ b → b % 2 = 1 → 1 / (↑b : ℝ) ≤ OuroborosChallenge.oddTrapMass b ∧ 0 ≤ OuroborosChallenge.oddRunMass b ∧ OuroborosChallenge.oddTrapMass b + OuroborosChallenge.oddRunMass b ≤ 1 ∧ (∀ ε > 0, ∀ᶠ (N : ℕ) in Filter.atTop, OuroborosChallenge.oddTrapMass b - ε ≤ OuroborosChallenge.countFrac (OuroborosChallenge.ZSet b) N) ∧ (∀ ε > 0, ∀ᶠ (N : ℕ) in Filter.atTop, OuroborosChallenge.oddRunMass b - ε ≤ OuroborosChallenge.countFrac (OuroborosChallenge.DivSet b) N) ∧ (OuroborosChallenge.oddTrapMass b + OuroborosChallenge.oddRunMass b = 1 → Filter.Tendsto (OuroborosChallenge.countFrac (OuroborosChallenge.ZSet b)) Filter.atTop (nhds (OuroborosChallenge.oddTrapMass b)) ∧ Filter.Tendsto (OuroborosChallenge.countFrac (OuroborosChallenge.RSet b)) Filter.atTop (nhds (OuroborosChallenge.oddTrapMass b)) ∧ Filter.Tendsto (OuroborosChallenge.countFrac (OuroborosChallenge.DivSet b)) Filter.atTop (nhds (OuroborosChallenge.oddRunMass b)) ∧ ∃ (qτ : ℚ) (qρ : ℚ), (↑qτ : ℝ) = OuroborosChallenge.oddTrapMass b ∧ (↑qρ : ℝ) = OuroborosChallenge.oddRunMass b ∧ qτ + qρ = 1)) ∧ OuroborosChallenge.allOddBases1999.card = 999 ∧ ∃ (trapOnlyBases : Finset ℕ) (splitBases : Finset ℕ), trapOnlyBases ⊆ OuroborosChallenge.allOddBases1999 ∧ splitBases ⊆ OuroborosChallenge.allOddBases1999 ∧ Disjoint trapOnlyBases splitBases ∧ trapOnlyBases.card = 27 ∧ splitBases.card = 878 ∧ (trapOnlyBases ∪ splitBases).card = 905 ∧ (∀ b ∈ trapOnlyBases, OuroborosChallenge.oddTrapMass b = 1 ∧ OuroborosChallenge.oddRunMass b = 0 ∧ OuroborosChallenge.oddTrapMass b + OuroborosChallenge.oddRunMass b = 1 ∧ Filter.Tendsto (OuroborosChallenge.countFrac (OuroborosChallenge.ZSet b)) Filter.atTop (nhds 1) ∧ Filter.Tendsto (OuroborosChallenge.countFrac (OuroborosChallenge.RSet b)) Filter.atTop (nhds 1) ∧ Filter.Tendsto (OuroborosChallenge.countFrac (OuroborosChallenge.DivSet b)) Filter.atTop (nhds 0)) ∧ ∀ b ∈ splitBases, 0 < OuroborosChallenge.oddTrapMass b ∧ 0 < OuroborosChallenge.oddRunMass b ∧ OuroborosChallenge.oddTrapMass b + OuroborosChallenge.oddRunMass b = 1 ∧ (∃ (qτ : ℚ) (qρ : ℚ), (↑qτ : ℝ) = OuroborosChallenge.oddTrapMass b ∧ (↑qρ : ℝ) = OuroborosChallenge.oddRunMass b ∧ qτ + qρ = 1) ∧ Filter.Tendsto (OuroborosChallenge.countFrac (OuroborosChallenge.ZSet b)) Filter.atTop (nhds (OuroborosChallenge.oddTrapMass b)) ∧ Filter.Tendsto (OuroborosChallenge.countFrac (OuroborosChallenge.RSet b)) Filter.atTop (nhds (OuroborosChallenge.oddTrapMass b)) ∧ Filter.Tendsto (OuroborosChallenge.countFrac (OuroborosChallenge.DivSet b)) Filter.atTop (nhds (OuroborosChallenge.oddRunMass b))"
+    },
+    {
+      "name": "OuroborosChallenge.thm_odd_table_examples",
+      "statement": "(OuroborosChallenge.oddTrapMass 3 = 1 / 3 ∧ OuroborosChallenge.oddRunMass 3 = 2 / 3) ∧ (OuroborosChallenge.oddTrapMass 5 = 1 ∧ OuroborosChallenge.oddRunMass 5 = 0) ∧ (OuroborosChallenge.oddTrapMass 7 = 1 / 7 ∧ OuroborosChallenge.oddRunMass 7 = 0) ∧ OuroborosChallenge.oddTrapMass 13 = 13210 / 16991 ∧ OuroborosChallenge.oddRunMass 13 = 3781 / 16991 ∧ Filter.Tendsto (OuroborosChallenge.countFrac (OuroborosChallenge.ZSet 13)) Filter.atTop (nhds (13210 / 16991)) ∧ Filter.Tendsto (OuroborosChallenge.countFrac (OuroborosChallenge.RSet 13)) Filter.atTop (nhds (13210 / 16991)) ∧ Filter.Tendsto (OuroborosChallenge.countFrac (OuroborosChallenge.DivSet 13)) Filter.atTop (nhds (3781 / 16991))",
+      "statement_sha256": "31a5a10d31e82bf6c1186ef86686f29c23637a03dfe7e1101d58cc817959b225"
+    },
+    {
+      "name": "OuroborosChallenge.thm_odd_trapdoor_rootless",
+      "statement": "∀ {b p : ℕ}, b % 2 = 1 → Nat.Prime p → p % 4 = 3 → p ∣ b → (∀ (x : ℕ), (x * x + 1) % b ≠ 0) ∧ ∀ (n : ℕ), n ∈ OuroborosChallenge.ZSet b ↔ 1 ≤ n ∧ b ∣ n",
+      "statement_sha256": "9f295f7dce07ebf36d1ca0335f9512d7bf9c494bc2e5e9bb61a6ef21e7844a69"
+    },
+    {
+      "name": "OuroborosChallenge.thm_residue_law",
+      "statement": "∀ {n : ℕ}, n % 2 = 1 → OuroborosChallenge.Reaches OuroborosChallenge.f n 1 → n % 30 = 1 ∨ n % 30 = 15 ∨ n % 30 = 17",
+      "statement_sha256": "81c40988dc31abc8a9932fd7771659809415c299bad258478a4c50790e3cfb0e"
+    },
+    {
+      "name": "OuroborosChallenge.thm_suffix_class",
+      "statement": "∀ (a m : ℕ), 1 ≤ m → {n : ℕ | 0 < n ∧ n % m = a % m ∧ OuroborosChallenge.InBasin5 n}.Infinite ∧ ({n : ℕ | 0 < n ∧ n % m = a % m ∧ OuroborosChallenge.InBasin1 n}.Infinite ↔ ∃ x < OuroborosChallenge.suffixM m, x % OuroborosChallenge.suffixP m = a % OuroborosChallenge.suffixP m ∧ OuroborosChallenge.T^[OuroborosChallenge.suffixH m] x % 30 ∈ OuroborosChallenge.liveMod30) ∧ ((¬∃ x < OuroborosChallenge.suffixM m, x % OuroborosChallenge.suffixP m = a % OuroborosChallenge.suffixP m ∧ OuroborosChallenge.T^[OuroborosChallenge.suffixH m] x % 30 ∈ OuroborosChallenge.liveMod30) → ∀ (n : ℕ), n % m = a % m → ¬OuroborosChallenge.InBasin1 n)",
+      "statement_sha256": "af2a0a99b1448567591138182761f715450c7d3756e92401da61baab03f84780"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "OuroborosChallenge.thm_terras_bound",
+      "statement": "∀ (k : ℕ), 1 ≤ k → ∀ (ε : ℝ), 0 < ε → ∃ (N₀ : ℕ), ∀ (N : ℕ), N₀ ≤ N → ↑(OuroborosChallenge.countUpTo (OuroborosChallenge.E_k k) N) / ↑N ≤ 1124953 / 1000000 * (996423 / 1000000) ^ k + ε",
+      "statement_sha256": "61a68116ac4538466470e20fb5de1c7fb43db5881346aedf39578e5a289bd4ff",
+      "statement_typed": "∀ (k : ℕ), 1 ≤ k → ∀ (ε : ℝ), 0 < ε → ∃ (N₀ : ℕ), ∀ (N : ℕ), N₀ ≤ N → (↑(OuroborosChallenge.countUpTo (OuroborosChallenge.E_k k) N) : ℝ) / (↑N : ℝ) ≤ 1124953 / 1000000 * (996423 / 1000000) ^ k + ε"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "OuroborosChallenge.thm_terras_density_one",
+      "statement": "∀ (ε : ℝ), 0 < ε → ∃ (N₀ : ℕ), ∀ (N : ℕ), N₀ ≤ N → ↑(OuroborosChallenge.countUpTo OuroborosChallenge.NoDescent N) / ↑N ≤ ε",
+      "statement_sha256": "91a927c3afa558fa02a93f04755aedd1472be425c9649bb5f6b190566927acc8",
+      "statement_typed": "∀ (ε : ℝ), 0 < ε → ∃ (N₀ : ℕ), ∀ (N : ℕ), N₀ ≤ N → (↑(OuroborosChallenge.countUpTo OuroborosChallenge.NoDescent N) : ℝ) / (↑N : ℝ) ≤ ε"
+    }
+  ]
+}

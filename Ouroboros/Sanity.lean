@@ -12,13 +12,14 @@ import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.SplitIfs
 import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Topology.Order.IntermediateValue
 
 /-!
 # Literal-Mode Statement-Fidelity Sanity Checks for `OuroborosChallenge`
 Concrete affirmative and negative tests covering all 100 kernel-checked definitions
-in `Challenge.lean`, hypothesis non-vacuity witnesses for all 30 quantified theorems,
-and the pure-kernel `↔ ¬ NoCycleAbove10Pow15` conditional receipt for
-`thm_cycle_tail_64000`.
+in `Challenge.lean`, hypothesis-satisfiability witnesses and binder-inhabitation checks
+for quantified theorems, and the pure-kernel `↔ ¬ NoCycleAbove10Pow15` conditional
+receipt for `thm_cycle_tail_64000`.
 -/
 
 @[expose] public section
@@ -57,6 +58,12 @@ def cycleFive : OddCycle 2 where
   x_odd := fun i => by fin_cases i <;> decide
   k_pos := fun i => by fin_cases i <;> decide
   step := fun i => by fin_cases i <;> decide
+
+/-- Single-orbit sanity check: `1 → 2 → 1` is a `2`-step cycle of `f`. -/
+theorem sanity_pos_f_cycle_one : f^[2] 1 = 1 := by decide
+
+/-- Single-orbit sanity check: `5 → 26 → 13 → 40 → 20 → 10 → 5` is a `6`-step cycle of `f`. -/
+theorem sanity_pos_f_cycle_five : f^[6] 5 = 5 := by decide
 
 theorem f_cycle_one_orbit : ∀ k : ℕ, f^[k] 1 = 1 ∨ f^[k] 1 = 2 := by
   intro k
@@ -544,6 +551,10 @@ theorem bExp_neg : OddCycle.bExp cycleOne ≠ 1 := by decide
 
 theorem cExp_pos : OddCycle.cExp cycleFive = 0 := by decide
 theorem cExp_neg : OddCycle.cExp cycleFive ≠ 1 := by decide
+
+theorem countTrans_pos : OddCycle.countTrans cycleFive 5 3 = 1 := by decide
+theorem countTrans_pos_wrap : OddCycle.countTrans cycleFive 3 5 = 1 := by decide
+theorem countTrans_neg : OddCycle.countTrans cycleFive 5 1 ≠ 1 := by decide
 
 /-! ## Group E: Weighted Inverse-Tree Charging -/
 
@@ -1111,7 +1122,7 @@ theorem allOddBases1999_neg : 2 ∉ allOddBases1999 := by
   have hge := (Finset.mem_Icc.mp (Finset.mem_filter.mp h).1).1
   omega
 
-/-! ## Non-Vacuity Witnesses (30 Quantified Theorems) -/
+/-! ## Hypothesis-Satisfiability Witnesses and Binder-Inhabitation Checks -/
 
 theorem cor_basin_separation_tendsto_zero_unconditional_nonvacuous :
     ∃ (ε : ℝ) (_ : 0 < ε), True := ⟨1, zero_lt_one, trivial⟩
@@ -1205,6 +1216,16 @@ theorem thm_basin5_sharp_gt_nonvacuous :
 theorem thm_basin5_tight_nonvacuous :
     ∃ (X : ℕ) (_ : 3 ≤ X), True := ⟨3, le_rfl, trivial⟩
 
+theorem thm_cantor_upper_prefactor_nonvacuous :
+    ∃ (a : ℝ) (_ : 0 < a) (_ : a < 1) (_ : a + 2 * a ^ 4 = 1) (X : ℝ) (_ : 31 ≤ X), True := by
+  let p : ℝ → ℝ := fun x => x + 2 * x ^ 4
+  have hcont : ContinuousOn p (Set.Icc (1 / 2 : ℝ) (3 / 4 : ℝ)) :=
+    (continuous_id.add (continuous_const.mul (continuous_pow 4)) : Continuous p).continuousOn
+  have hmem : (1 : ℝ) ∈ Set.Icc (p (1 / 2)) (p (3 / 4)) := by
+    dsimp [p]; constructor <;> norm_num
+  obtain ⟨a, ha_mem, ha_eq⟩ := intermediate_value_Icc (by norm_num) hcont hmem
+  exact ⟨a, by linarith [ha_mem.1], by linarith [ha_mem.2], ha_eq, 31, le_rfl, trivial⟩
+
 theorem thm_even_bases_nonvacuous :
     ∃ (b : ℕ) (_ : 2 ≤ b) (_ : b % 2 = 0), True := ⟨2, le_rfl, rfl, trivial⟩
 
@@ -1234,6 +1255,10 @@ theorem thm_terras_bound_nonvacuous :
 
 theorem thm_terras_density_one_nonvacuous :
     ∃ (ε : ℝ) (_ : 0 < ε), True := ⟨1, zero_lt_one, trivial⟩
+
+theorem cycle_m_le_8_classification_nonvacuous :
+    ∃ (m : ℕ) (_ : OddCycle m) (_ : m ≤ 8), True :=
+  ⟨2, cycleFive, by decide, trivial⟩
 
 /-! ## Conditional Receipt for `thm_cycle_tail_64000` (`↔ ¬ NoCycleAbove10Pow15`) -/
 

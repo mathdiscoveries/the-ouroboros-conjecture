@@ -126,6 +126,7 @@ public import Ouroboros
 #print axioms Ouroboros.cycle_m1_unique
 #print axioms Ouroboros.cycle_m2_classification
 #print axioms Ouroboros.cycle_m3_unique
+#print axioms Ouroboros.cycle_m_le_8_classification
 #print axioms Ouroboros.santi_cycleA_shared
 #print axioms Ouroboros.santi_cycleB_not_ouroboros
 #print axioms Ouroboros.santi_cycleC_not_ouroboros
@@ -417,6 +418,7 @@ public import Ouroboros
 #print axioms Ouroboros.gamma_bounds_6
 #print axioms Ouroboros.aStar_hausdorff_ub_lt
 #print axioms Ouroboros.aStar_N1_prefactor_lt_one
+#print axioms Ouroboros.aStar_N1_prefactor_lt_0858
 #print axioms Ouroboros.oddMult_odd
 #print axioms Ouroboros.prodOddMult_odd
 #print axioms Ouroboros.T_iter_affine
@@ -461,8 +463,10 @@ public import Ouroboros
 #print axioms Ouroboros.hasBoxDim_of_scale_bounds
 #print axioms Ouroboros.hasBoxDim_closure_B1Padic
 #print axioms Ouroboros.thm_cantor_lower_real
+#print axioms Ouroboros.thm_cantor_upper_nat_prefactor
 #print axioms Ouroboros.thm_cantor_upper_nat
 #print axioms Ouroboros.thm_cantor_upper_real
+#print axioms Ouroboros.thm_cantor_upper_prefactor
 #print axioms Ouroboros.thm_cantor
 #print axioms Ouroboros.suffixLambda_pos
 #print axioms Ouroboros.suffixLambda_gt_one
@@ -2033,3 +2037,4 @@ public import Ouroboros
 #print axioms Ouroboros.bitSeqDist_self
 #print axioms Ouroboros.bitSeq_exists_ne
 #print axioms Ouroboros.stretch_pullback
+#print axioms Ouroboros.thm_basin1_lower_explicit

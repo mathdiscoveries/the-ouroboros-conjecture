@@ -25,8 +25,8 @@ Markov absorption predicates (`ZSet`, `RSet`, `DivSet`, `OddCyl`, `cylStep`, `od
 `oddRunMass`), the base-10 odd-cycle structure `OddCycle`, the inverse-tree charging
 structure (`TypeId`, `movesOf`, `childType`, `NTree`), the `2`-adic Cantor closure
 (`B1Padic`, `KCal`, `HasBoxDim`), and the reversed base-`b` suffix closures
-(`suffixClosure1`, `suffixClosure5`, `boxCoverNumber`), together with 38 compared theorems
-covering 15 of 16 proved main results of the companion paper.
+(`suffixClosure1`, `suffixClosure5`, `boxCoverNumber`), together with 39 compared theorems
+covering 7 of 8 proved main results of the companion paper.
 -/
 
 @[expose] public section
@@ -180,6 +180,9 @@ def n9 : ℕ := C.countDigit 9
 def aExp : ℕ := C.n3 + 2 * C.n9
 def bExp : ℕ := C.n5
 def cExp : ℕ := C.n7
+/-- Count of cyclic transitions `d_1 → d_2` around the odd cycle (including the wrap-around step). -/
+def countTrans (d1 d2 : ℕ) : ℕ :=
+  (Finset.univ.filter (fun i : Fin m => d (C.x i) = d1 ∧ d (C.x (finNext C.hm i)) = d2)).card
 end OddCycle
 /-- Open no-cycle statement above the `10^15` sweep threshold: no base-10 odd cycle has every member `≥ 10^15`. -/
 def NoCycleAbove10Pow15 : Prop :=
@@ -267,9 +270,9 @@ theorem thm_odd_densities_rootless {b p : ℕ} (hb3 : 3 ≤ b) (hb_odd : b % 2 =
 /-- Exact digit-count cancellation law `n_5 = n_3 + n_7` for every base-10 odd cycle. -/
 theorem cycle_n5_eq_n3_add_n7 {m : ℕ} (C : OddCycle m) :
     C.n5 = C.n3 + C.n7 := by sorry
-/-- Halving-budget lower bounds for every base-10 odd cycle. -/
+/-- Sharp halving-budget lower bounds for every base-10 odd cycle (Lemma 16), including `+ 4 * t_{5,1}`. -/
 theorem lem_halving_budget {m : ℕ} (C : OddCycle m) :
-    C.n1 + 2 * C.n3 + 4 * C.n7 + 3 * C.n9 ≤ C.totalHalvings ∧
+    C.n1 + 2 * C.n3 + 4 * C.n7 + 3 * C.n9 + 4 * C.countTrans 5 1 ≤ C.totalHalvings ∧
       2 * C.n1 + 3 * C.aExp + C.bExp + 7 * C.cExp ≤ 2 * C.totalHalvings := by sorry
 /-- High-halving cycle tail bound at threshold `10^15`: `K > 64000` forces `m ≥ 20190` and `K + m ≥ 84191`. -/
 theorem thm_cycle_tail_64000 {m : ℕ} (C : OddCycle m)
@@ -285,10 +288,6 @@ theorem cycle_m2_classification (C : OddCycle 2) :
 /-- Unconditional uniqueness of `3`-odd-member base-10 cycles (no further cycle with `3` odd members). -/
 theorem cycle_m3_unique (C : OddCycle 3) :
     ∀ i : Fin 3, C.x i = 1 ∧ C.k i = 1 := by sorry
-/-- Non-vacuity check: `1 → 2 → 1` is a `2`-step cycle of `f`. -/
-theorem f_cycle_one : f^[2] 1 = 1 := by sorry
-/-- Non-vacuity check: `5 → 26 → 13 → 40 → 20 → 10 → 5` is a `6`-step cycle of `f`. -/
-theorem f_cycle_five : f^[6] 5 = 5 := by sorry
 
 /-! ## Additional Definitions for Weighted Tree Charging, Even-Base Stopping Dichotomy, 2-adic Cantor Closure, and Suffix Dimension -/
 
@@ -441,9 +440,9 @@ noncomputable def upperBoxDim (E : Set ℝ) : ℝ :=
   Filter.limsup (fun δ : ℝ => Real.log (boxCoverNumber E δ : ℝ) / Real.log (1 / δ))
     (nhdsWithin 0 (Set.Ioi 0))
 
-/-! ## Additional Compared Headline Theorems (7 declarations in this section) -/
+/-! ## Additional Compared Headline Theorems (8 declarations in this section) -/
 
-/-- Individual child-weight charging inequality on the inverse tree of `3` (Lemma 20). -/
+/-- Individual child-weight charging inequality on the inverse tree of `3` (Lemma 13). -/
 theorem lem_weighted_tree3
     {Q Vmax : ℕ} (hQ1575 : 1575 ∣ Q) (hQpos : 0 < Q)
     {s L : ℝ} (hs : 0 < s) (hL : 0 < L)
@@ -458,14 +457,14 @@ theorem lem_weighted_tree3
     {o X : ℕ} (ho_pos : 0 < o) (ho_odd : o % 2 = 1) (ho_tree : Reaches f o 3) (ho_le : o ≤ X)
     (t : TypeId Q) (ht : o % (Q / digitVal t.1) = t.2.val) :
     ((X : ℝ) / (o : ℝ)) ^ s * w t ≤ L * (NTree o X : ℝ) := by sorry
-/-- Improved unconditional basin-of-5 lower bound via individual child-weight charging (Theorem 8, Part 2). -/
+/-- Improved unconditional basin-of-5 lower bound via individual child-weight charging (Theorem 12, Part 2). -/
 theorem thm_basin5_sharp (X : ℕ) (hX : 3 ≤ X) :
     ((98959 : ℝ) / ((2269527 : ℝ) * (3 : ℝ) ^ ((13 : ℝ) / 20))) * (X : ℝ) ^ ((13 : ℝ) / 20) ≤
       (N5 X : ℝ) := by sorry
 /-- Explicit decimal basin-of-5 lower bound `N5(X) > 0.02134 * X^(13/20)` for every `X ≥ 3`. -/
 theorem thm_basin5_sharp_gt (X : ℕ) (hX : 3 ≤ X) :
     (2134 / 100000 : ℝ) * (X : ℝ) ^ ((13 : ℝ) / 20) < (N5 X : ℝ) := by sorry
-/-- Complete all-even-base non-descent stopping dichotomy (Theorem 11): `p_∞(b) = 0 ↔ b ∈ {2, 4, 6, 10}`. -/
+/-- Complete all-even-base non-descent stopping dichotomy (Theorem 25): `p_∞(b) = 0 ↔ b ∈ {2, 4, 6, 10}`. -/
 theorem thm_even_stopping {b : ℕ} (hb2 : 2 ≤ b) (hbeven : b % 2 = 0) :
     (∀ k : ℕ, 1 ≤ k → HasNaturalDensity (D_k b k) (p_k b k)) ∧
     Filter.Tendsto (fun k : ℕ => p_k b (k + 1)) Filter.atTop (nhds (p_infty b)) ∧
@@ -473,7 +472,7 @@ theorem thm_even_stopping {b : ℕ} (hb2 : 2 ≤ b) (hbeven : b % 2 = 0) :
     ((b = 2 ∨ b = 4 ∨ b = 6 ∨ b = 10) → HasNaturalDensity (DescentSet b) 1) ∧
     ((b ≠ 2 ∧ b ≠ 4 ∧ b ≠ 6 ∧ b ≠ 10) → ∃ η : ℝ, 0 < η ∧ ∀ k : ℕ, 1 ≤ k → η ≤ p_k b k) := by sorry
 /-- Exact `2`-adic Cantor closure of `B_1`, self-similar ultrametric isometry onto `Σ` and `000Σ ⊔ 001Σ`,
-    Hausdorff measure and `dimH = dimB = β = -log₂ a`, and elementary quartic bounds (Theorem 18). -/
+    Hausdorff measure and `dimH = dimB = β = -log₂ a`, and elementary quartic bounds (Theorem 9). -/
 theorem thm_cantor :
     ∃ a₁ a : ℝ,
       (0 < a₁ ∧ a₁ < 1 ∧ a₁ + a₁ ^ 4 = 1) ∧
@@ -512,7 +511,7 @@ theorem thm_cantor :
         HasBoxDim (closure B1Padic) β) ∧
       ((∀ X : ℝ, 1 ≤ X → a₁ ^ 9 * X ^ γ ≤ (N1 ⌊X⌋₊ : ℝ) ∧ (N1 ⌊X⌋₊ : ℝ) ≤ X ^ β) ∧
         (∀ ε : ℝ, 0 < ε → ∃ X₀ : ℕ, ∀ X : ℕ, X₀ ≤ X → (N1All X : ℝ) / (X : ℝ) ≤ ε)) := by sorry
-/-- Congruence-class completion dichotomy for `B_5` and `B_1` in every modulus `m ≥ 1` (Theorem 29). -/
+/-- Congruence-class completion dichotomy for `B_5` and `B_1` in every modulus `m ≥ 1` (Theorem 30). -/
 theorem thm_suffix_class (a m : ℕ) (hm : 1 ≤ m) :
     Set.Infinite {n : ℕ | 0 < n ∧ n % m = a % m ∧ InBasin5 n} ∧
     (Set.Infinite {n : ℕ | 0 < n ∧ n % m = a % m ∧ InBasin1 n} ↔
@@ -521,7 +520,7 @@ theorem thm_suffix_class (a m : ℕ) (hm : 1 ≤ m) :
     ((¬ ∃ x : ℕ, x < suffixM m ∧ x % suffixP m = a % suffixP m ∧
         T^[suffixH m] x % 30 ∈ liveMod30) →
       ∀ n : ℕ, n % m = a % m → ¬ InBasin1 n) := by sorry
-/-- Exact Hausdorff and box-counting dimension of reversed base-`b` suffix closures `ℰ_b` and `ℰ_{5,b}` (Corollary 30). -/
+/-- Exact Hausdorff and box-counting dimension of reversed base-`b` suffix closures `ℰ_b` and `ℰ_{5,b}` (Corollary 31). -/
 theorem cor_suffix_dimension :
     ∃ lam : ℝ,
       0 < lam ∧ lam ^ 4 = lam ^ 3 + 2 ∧
@@ -547,7 +546,7 @@ theorem cor_suffix_dimension :
       (dimH (suffixClosure1 7) = ENNReal.ofReal 1 ∧
        suffixClosure1 7 = Set.Icc (0 : ℝ) 1) := by sorry
 
-/-! ## Additional Definitions and Headline Theorems for Sharpened Basin Bounds (Theorem 8) and Odd-Base Absorption Survey (Theorem 13) -/
+/-! ## Additional Definitions and Headline Theorems for Sharpened Basin Bounds (Theorem 12) and Odd-Base Absorption Survey (Theorem 29) -/
 
 /-- Odd-base attraction set `R(b) = {n ≥ 1 | f_b^k(n) = 1 for some k}`. -/
 def RSet (b : ℕ) : Set ℕ := {n | 1 ≤ n ∧ Reaches (f_b b) n 1}
@@ -633,7 +632,7 @@ noncomputable def oddRunMass (b : ℕ) : ℝ :=
 /-- All 999 odd bases `3 ≤ b ≤ 1,999`. -/
 def allOddBases1999 : Finset ℕ := (Finset.Icc 3 1999).filter (fun b => b % 2 = 1)
 
-/-- Complete sharpened basin bounds for base 10 (Theorem 8): sharpened Archimedean lower and upper
+/-- Complete sharpened basin bounds for base 10 (Theorem 12): sharpened Archimedean lower and upper
     bounds on `N_1(⌊X⌋)`, strict separation `0.6245 < β = dimH(closure B_1)`, sharpened
     weighted-charging lower bound `N_5(X) > 0.02134 * X^{13/20}`, and ratio bound
     `N_1(X) / N_5(X) = O(X^{-0.0255})`. -/
@@ -657,7 +656,7 @@ theorem thm_basin_sharp :
     (∃ C : ℝ, 0 < C ∧ ∀ X : ℕ, 3 ≤ X →
       (N1 X : ℝ) / (N5 X : ℝ) ≤ C * (X : ℝ) ^ (-(255 : ℝ) / 10000)) := by sorry
 /-- Universal odd-base Markov absorption theorem for every odd `b ≥ 3` and certified 905/999
-    odd-base survey through `b ≤ 1,999` (27 trap-only + 878 split; Theorem 13). -/
+    odd-base survey through `b ≤ 1,999` (27 trap-only + 878 split; Theorem 29). -/
 theorem thm_odd_survey :
     (∀ b : ℕ, 3 ≤ b → b % 2 = 1 →
       (1 : ℝ) / (b : ℝ) ≤ oddTrapMass b ∧
@@ -701,5 +700,36 @@ theorem thm_odd_table_examples :
       Filter.Tendsto (countFrac (ZSet 13)) Filter.atTop (nhds ((13210 : ℝ) / 16991)) ∧
       Filter.Tendsto (countFrac (RSet 13)) Filter.atTop (nhds ((13210 : ℝ) / 16991)) ∧
       Filter.Tendsto (countFrac (DivSet 13)) Filter.atTop (nhds ((3781 : ℝ) / 16991))) := by sorry
+/-- Sharpened explicit prefactor upper bound for `N_1` (Eq. `eq:n1-explicit`):
+    for the unique `a ∈ (0, 1)` with `a + 2 * a^4 = 1` and `β = -log₂ a`,
+    every real `X ≥ 31` satisfies
+    `N_1(⌊X⌋) < ((1 + a) / ((1 - a) * 15^β)) * X^β < (858 / 1000) * X^β`. -/
+theorem thm_cantor_upper_prefactor :
+    ∀ a : ℝ, 0 < a → a < 1 → a + 2 * a ^ 4 = 1 →
+      let β := -Real.logb 2 a
+      ∀ X : ℝ, 31 ≤ X →
+        (N1 ⌊X⌋₊ : ℝ) < ((1 + a) / ((1 - a) * (15 : ℝ) ^ β)) * X ^ β ∧
+        ((1 + a) / ((1 - a) * (15 : ℝ) ^ β)) * X ^ β < (858 / 1000 : ℝ) * X ^ β := by sorry
+/-- Unconditional classification of all base-10 odd cycles with `m ≤ 8` odd members
+    (primitive or repeated, with no size cutoff): every such cycle is either a repetition
+    of `(x, k) = (1, 1)` or an even-length alternation of `(5, 1)` and `(13, 3)`. -/
+theorem cycle_m_le_8_classification {m : ℕ} (C : OddCycle m) (hm8 : m ≤ 8) :
+    (∀ i : Fin m, C.x i = 1 ∧ C.k i = 1) ∨
+    (2 ∣ m ∧
+      ((∀ i : Fin m, if i.val % 2 = 0 then C.x i = 5 ∧ C.k i = 1 else C.x i = 13 ∧ C.k i = 3) ∨
+       (∀ i : Fin m, if i.val % 2 = 0 then C.x i = 13 ∧ C.k i = 3 else C.x i = 5 ∧ C.k i = 1))) := by sorry
+/-- Explicit real-cutoff two-sided elementary basin-of-1 bounds (Theorem 9, Part 3):
+    for the unique roots `a₁ ∈ (0, 1)` of `a₁ + a₁^4 = 1` and `a ∈ (0, 1)` of `a + 2a^4 = 1`,
+    with `γ = -log₂ a₁` and `β = -log₂ a`, every real `X ≥ 1` satisfies
+    `a₁^9 * X^γ ≤ N1 ⌊X⌋₊ ≤ X^β`. -/
+theorem thm_basin1_lower_explicit :
+    ∃ a₁ a : ℝ,
+      (0 < a₁ ∧ a₁ < 1 ∧ a₁ + a₁ ^ 4 = 1) ∧
+      (∃! x : ℝ, 0 < x ∧ x < 1 ∧ x + x ^ 4 = 1) ∧
+      (0 < a ∧ a < 1 ∧ a + 2 * a ^ 4 = 1) ∧
+      (∃! x : ℝ, 0 < x ∧ x < 1 ∧ x + 2 * x ^ 4 = 1) ∧
+      let γ := -Real.logb 2 a₁
+      let β := -Real.logb 2 a
+      ∀ X : ℝ, 1 ≤ X → a₁ ^ 9 * X ^ γ ≤ (N1 ⌊X⌋₊ : ℝ) ∧ (N1 ⌊X⌋₊ : ℝ) ≤ X ^ β := by sorry
 
 end OuroborosChallenge

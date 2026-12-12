@@ -14,6 +14,7 @@ public import Ouroboros.EvenBases
 public import Ouroboros.EvenCoding
 public import Ouroboros.BasinOneMoves
 public import Ouroboros.CycleBounds
+public import Ouroboros.CycleShortM8
 public import Ouroboros.CantorClosure
 public import Ouroboros.SuffixDimension
 public import Ouroboros.BasinOneLowerCertData

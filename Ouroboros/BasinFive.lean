@@ -5,11 +5,11 @@ public import Ouroboros.Defs
 public import Ouroboros.BasinOne
 @[expose] public section
 
-/-! # Section 5 (Part 2): The basin of 5 and basin separation (Lemmas 11–12, Theorem 13, Corollary 14) -/
+/-! # The basin of 5 and basin separation (Theorem 14, Corollary 15) -/
 
 namespace Ouroboros
 
-/-! ## Lemma 11: Odd predecessors modulo 1575 -/
+/-! ## Odd predecessors modulo 1575 -/
 /-- The five odd decimal digits indexed by `Fin 5`. -/
 def digitVal (i : Fin 5) : ℕ :=
   match i.val with
@@ -24,7 +24,7 @@ lemma digitVal_dvd_1575 (i : Fin 5) : digitVal i ∣ 1575 := by fin_cases i <;> 
 lemma digitVal_inj : Function.Injective digitVal := by
   intro a b h
   fin_cases a <;> fin_cases b <;> simp [digitVal] at h ⊢
-/-- Exact congruence condition of Lemma 11 on `x = 2^v * o` for digit `digitVal i`. -/
+/-- Exact predecessor congruence condition on `x = 2^v * o` for digit `digitVal i`. -/
 def predCond (i : Fin 5) (x : ℕ) : Prop :=
   match i.val with
   | 0 => x % 5 = 2
@@ -44,7 +44,7 @@ lemma predCondBool_iff (i : Fin 5) (x : ℕ) : predCondBool i x = true ↔ predC
   fin_cases i <;> simp [predCondBool, predCond]
 lemma predCond_mod_1575 (i : Fin 5) {x y : ℕ} (h : x % 1575 = y % 1575) : predCond i x ↔ predCond i y := by
   fin_cases i <;> (simp only [predCond]; omega)
-/-- Lemma 11 (exact congruence characterization): for positive odd `o`, `v ≥ 1`, and odd digit -/
+/-- Exact odd-predecessor congruence characterization: for positive odd `o`, `v ≥ 1`, and odd digit -/
 theorem lemma_odd_predecessors {o v m : ℕ} (ho_pos : 0 < o) (_ho_odd : o % 2 = 1) (hv : 1 ≤ v)
     (i : Fin 5) :
     (m % 2 = 1 ∧ d m = digitVal i ∧ d m * m + 1 = 2 ^ v * o) ↔
@@ -68,7 +68,7 @@ theorem lemma_odd_predecessors {o v m : ℕ} (ho_pos : 0 < o) (_ho_odd : o % 2 =
     refine ⟨?_, hdm, ?_⟩
     · unfold d at hdm; have := digitVal_odd i; omega
     · rw [hdm]; omega
-/-- Corollary of Lemma 11: whenever `predCond i (2^v * o)` holds, `m = (2^v * o - 1) / digitVal i` is the unique -/
+/-- Uniqueness of odd predecessor: whenever `predCond i (2^v * o)` holds, `m = (2^v * o - 1) / digitVal i` is the unique -/
 theorem lemma_odd_predecessors_unique {o v : ℕ} (ho_pos : 0 < o) (ho_odd : o % 2 = 1)
     (hv : 1 ≤ v) (i : Fin 5) (hcond : predCond i (2 ^ v * o)) :
     let m := (2 ^ v * o - 1) / digitVal i
@@ -90,7 +90,7 @@ theorem lemma_odd_predecessors_unique {o v : ℕ} (ho_pos : 0 < o) (ho_odd : o %
   have hf_step : f^[v + 1] m = o := by rw [Function.iterate_succ_apply, f_odd hm_odd, heq, f_iter_two_pow]
   exact ⟨hm_pos, hm_odd, hdm, heq, hf_step⟩
 
-/-! ## Lemma 12: Weighted predecessor-tree lower bound -/
+/-! ## Weighted predecessor-tree lower bound -/
 /-- `r` is non-periodic under `f`: no positive iterate returns to `r`. -/
 def NonPeriodic (r : ℕ) : Prop := ∀ k : ℕ, 1 ≤ k → f^[k] r ≠ r
 /-- Count of odd integers `m ≤ X` whose orbit under `f` passes through `o`. -/
@@ -210,8 +210,8 @@ theorem nonperiodic_three : NonPeriodic 3 := by
       rcases cycle5_mem k with h | h | h | h | h | h <;> omega
 lemma h1575_dvd_14175 : 1575 ∣ 14175 := by decide
 
-/-! ## Corollary 14: Unconditional separation of the two basins -/
-/-- Corollary 14 (odd starts): combining Theorem 10 (`N1(X) ≤ 2.44 * X^β`, `β < 0.626383`) with any -/
+/-! ## Corollary 15 (`cor:separation`): Unconditional separation of the two basins -/
+/-- Corollary 15 (`cor:separation`, odd starts): combining Theorem 10 (`N1(X) ≤ 2.44 * X^β`, `β < 0.626383`) with any -/
 theorem cor_basin_separation {κ : ℝ} (hκ : 0 < κ)
     (h5 : ∀ X : ℕ, 3 ≤ X → κ * (X : ℝ) ^ ((65 : ℝ) / 100) ≤ (N5 X : ℝ))
     (X : ℕ) (hX : 3 ≤ X) :
@@ -229,7 +229,7 @@ theorem cor_basin_separation {κ : ℝ} (hκ : 0 < κ)
         div_le_div₀ (by positivity) h1 (by positivity) h5X
     _ = ((244 / 100 : ℝ) / κ) * ((X : ℝ) ^ beta / (X : ℝ) ^ ((65 : ℝ) / 100)) := by ring
     _ ≤ ((244 / 100 : ℝ) / κ) * (X : ℝ) ^ (-(236 / 10000 : ℝ)) := mul_le_mul_of_nonneg_left hratio (by positivity)
-/-- Corollary 14 (all positive starts, even and odd): `N1All(X) / N5All(X) ≤ (6.93 / κ) * X^{-0.0236}`. -/
+/-- Corollary 15 (`cor:separation`, all positive starts, even and odd): `N1All(X) / N5All(X) ≤ (6.93 / κ) * X^{-0.0236}`. -/
 theorem cor_basin_separation_all {κ : ℝ} (hκ : 0 < κ)
     (h5 : ∀ X : ℕ, 3 ≤ X → κ * (X : ℝ) ^ ((65 : ℝ) / 100) ≤ (N5 X : ℝ))
     (X : ℕ) (hX : 3 ≤ X) :

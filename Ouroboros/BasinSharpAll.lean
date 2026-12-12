@@ -7,9 +7,9 @@ public import Ouroboros.WeightedCharging
 @[expose] public section
 
 /-!
-# Complete Theorem 8 (`thm:basin-sharp`) Master Bundle
+# Complete Theorem 12 (`thm:basin-sharp`) Master Bundle
 
-Composes the three pure-kernel components of Theorem 8 (`thm:basin-sharp`)
+Composes the three pure-kernel components of Theorem 12 (`thm:basin-sharp`)
 together with `Ouroboros.CantorClosure` into a single self-contained master declaration
 `Ouroboros.thm_basin_sharp`:
 
@@ -91,7 +91,7 @@ theorem cor_basin1_dimH_lt :
   have hbeta_pos : 0 < beta := by linarith [beta_bounds.1]
   exact (ENNReal.ofReal_lt_ofReal_iff hbeta_pos).mpr cor_basin1_archimedean_lt_2adic.2
 
-/-- Complete Theorem 8 (`thm:basin-sharp`): sharpened Archimedean lower and upper bounds on
+/-- Complete Theorem 12 (`thm:basin-sharp`): sharpened Archimedean lower and upper bounds on
     `N_1(X)`, strict separation from the 2-adic Hausdorff dimension `dimH (closure B1Padic)`,
     sharpened weighted-charging lower bound on `N_5(X)`, and ratio bound `N_1(X)/N_5(X) = O(X^{-0.0255})`. -/
 theorem thm_basin_sharp :

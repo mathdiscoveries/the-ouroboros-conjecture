@@ -12,7 +12,7 @@ public import Ouroboros.BasinOneLowerCert
 /-!
 # Sharpened lower bound for the basin of 1 (`thm:basin-sharp`, Part 1a)
 
-Proves the sharpened lower bounds of Theorem 8 (`thm:basin-sharp`, Part 1) completely inside
+Proves the sharpened lower bounds of Theorem 12 (`thm:basin-sharp`, Part 1) completely inside
 Lean 4's pure kernel using the `Q₁ = 643,125` (`128,625`-row, `57,575`-weight) integer
 certificate verified by `rfl` in `Ouroboros.BasinOneLowerCert`:
 
@@ -1632,7 +1632,7 @@ private theorem lemma_basin1_lower_tree (o : ℕ) (X : ℝ) (ho : InABC15 o)
     rw [hsplit, mul_add] at hmul
     linarith
 
-/-! ## Section 5: Non-periodicity of `31` and Theorem 8 Part 1a (`thm:basin-sharp`) -/
+/-! ## Section 5: Non-periodicity of `31` and Theorem 12 Part 1a (`thm:basin-sharp`) -/
 
 private lemma cycle1_mem (j : ℕ) : f^[j] 1 = 1 ∨ f^[j] 1 = 2 := by
   induction j with
@@ -1666,7 +1666,7 @@ private lemma rpow_31_le : (31 : ℝ) ^ ((399 : ℝ) / 800) ≤ 5568 / 1000 := b
     exact le_of_pow_le_pow_left₀ (by norm_num) (by norm_num) hsq
   exact h1.trans h2
 
-/-- Theorem 8 (`thm:basin-sharp`, Part 1a, real cutoff): for every real `X ≥ 1`,
+/-- Theorem 12 (`thm:basin-sharp`, Part 1a, real cutoff): for every real `X ≥ 1`,
     `0.0806 * (X / 31)^(399/800) ≤ N1 ⌊X⌋₊` and `0.0145 * X^(399/800) ≤ N1 ⌊X⌋₊`. -/
 theorem thm_basin1_sharp_lower_real (X : ℝ) (hX : 1 ≤ X) :
     (806 / 10000 : ℝ) * (X / 31) ^ ((399 : ℝ) / 800) ≤ (N1 ⌊X⌋₊ : ℝ) ∧
@@ -1722,7 +1722,7 @@ theorem thm_basin1_sharp_lower_real (X : ℝ) (hX : 1 ≤ X) :
       exact (mul_le_mul_of_nonneg_right hconst2 (by positivity)).trans hN_ge
     exact ⟨h1, h2⟩
 
-/-- Theorem 8 (`thm:basin-sharp`, Part 1a, integer cutoff): for every integer `X ≥ 1`,
+/-- Theorem 12 (`thm:basin-sharp`, Part 1a, integer cutoff): for every integer `X ≥ 1`,
     `0.0806 * (X / 31)^(399/800) ≤ N1 X` and `0.0145 * X^(399/800) ≤ N1 X`. -/
 theorem thm_basin1_sharp_lower (X : ℕ) (hX : 1 ≤ X) :
     (806 / 10000 : ℝ) * ((X : ℝ) / 31) ^ ((399 : ℝ) / 800) ≤ (N1 X : ℝ) ∧

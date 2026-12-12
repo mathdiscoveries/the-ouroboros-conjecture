@@ -6,19 +6,18 @@ project:
   description: >-
     Lean 4 (v4.35.0) + Mathlib formalization of the base-b last-digit Collatz
     family f_b(n) = n/2 (even n), (n mod b)*n + 1 (odd n), centered on the
-    base-10 Ouroboros map f_10 and the open OuroborosConjecture. Its 38
-    compared theorems (proved in the solution library with zero sorry, zero
-    native_decide, standard axioms only) cover 15 of 16 main paper results
-    across six families: (1) base-4 Collatz equivalence and convergence in bases
-    2 and 5; (2) base-10 exponential Terras descent and all-even-base stopping
-    and drift dichotomies (p_infty(b) = 0 iff b in {2, 4, 6, 10}); (3) the
-    mod-30 law, 2-adic Cantor closure (Hausdorff/box dimension beta = -log_2 a),
-    congruence completions, and base-b suffix-closure dimensions; (4) sharp
-    basin bounds (N_1(floor X) <= C X^0.6245 for real X >= 1 with 0.6245 < beta;
-    N_5(X) > 0.02134 X^(13/20) and N_1(X)/N_5(X) -> 0 for integer X >= 3); (5)
-    odd-base Markov absorption, 905/999 odd-base survey (b <= 1999), and
-    canonical masses for b = 3, 5, 7, 13 with base-13 densities; and (6)
-    base-10 cycle obstructions and m <= 3 classification.
+    base-10 Ouroboros map f_10 and the open OuroborosConjecture. Its 39
+    compared theorems (zero sorry, zero native_decide, standard axioms only)
+    cover 7 of 8 proved main results across six families: (1) base-4 Collatz
+    equivalence and bases 2 and 5; (2) base-10 exponential Terras descent and
+    all-even-base stopping and drift dichotomies (p_infty(b) = 0 if and only if
+    b in {2, 4, 6, 10}); (3) the mod-30 law, 2-adic Cantor closure (Hausdorff/box
+    dimension beta = -log_2 a), congruence completions, and base-b suffix-closure
+    dimensions; (4) sharp basin bounds (N_1(floor X) <= C X^0.6245 for real X >= 1
+    with 0.6245 < beta; N_5(X) > 0.02134 X^(13/20) and N_1(X)/N_5(X) -> 0 for
+    integer X >= 3); (5) odd-base Markov absorption, 905/999 odd-base survey
+    (b <= 1999), and canonical masses for b = 3, 5, 7, 13; and (6) base-10 cycle
+    obstructions and m <= 8 classification.
     https://mathdiscoveries.org/results/the-ouroboros-conjecture
   authors:
     - "Tyler B. Hughes"
@@ -43,8 +42,12 @@ sources:
       Discovery of the base-10 Ouroboros map, all proofs, Lean 4 + Mathlib
       formalization, and internal checks were produced by AI systems. Logged
       prior-work searches through 2026-11-22 did not find the last-digit rule
-      or the base-10 two-loop conjecture; Guy's Unsolved Problems in Number
-      Theory (print) and Wirsching's monograph remain to be searched. No human
+      or the base-10 two-loop conjecture, including Lagarias's annotated 3x+1
+      bibliographies (arXiv:math/0309224v13 and arXiv:math/0608208v6); print
+      monographs (Guy's Unsolved Problems in Number Theory and Wirsching's
+      monograph) were not consulted. The odd-to-odd map of the base-4 map f_4
+      is Farkas's map F(n) from "Variants of the 3N+1 conjecture and
+      multiplicative semigroups" (Contemp. Math. 387, 2005). No human
       mathematician has yet refereed the proof.
       Companion page: https://mathdiscoveries.org/results/the-ouroboros-conjecture.
   - title: "A stopping time problem on the positive integers"
@@ -124,6 +127,165 @@ sources:
       Original post read. Records the six-cycle 5 -> 26 -> 13 -> 40 -> 20 ->
       10 -> 5 under a different rule alternating multipliers 3 and 5 without
       reading a decimal digit.
+  - title: "Strongly sufficient sets and the distribution of arithmetic sequences in the 3x+1 graph"
+    authors:
+      - "K. Monks"
+      - "K. G. Monks"
+      - "K. M. Monks"
+      - "M. Monks"
+    id: "https://doi.org/10.1016/j.disc.2012.11.019"
+    type: paper
+    location: "Discrete Mathematics 313 (2013), 468-489; arXiv:1204.3904"
+    relationship: background
+    note: >-
+      Read in the arXiv version (arXiv:1204.3904): Section 1 (overview, p. 3)
+      and Section 3 (classification of the groups G_b, from p. 4, Theorem 3.1).
+      The groups generated modulo b prime to 6 by x/2 and (3x+1)/2 parallel
+      our commutator translation.
+  - title: "Risk theory in a Markovian environment"
+    authors:
+      - "S. Asmussen"
+    id: "https://doi.org/10.1080/03461238.1989.10413858"
+    type: paper
+    location: "Scandinavian Actuarial Journal 1989, 69-100"
+    relationship: background
+    note: >-
+      Full text not read. Checked via the zbMATH review only (Zbl
+      0684.62073, the author's summary) and the Crossref record. Background
+      for Markov-modulated random walks, conjugate distributions and the
+      Cramer-Lundberg approximation.
+  - title: "Variants of the 3N+1 conjecture and multiplicative semigroups"
+    authors:
+      - "H. M. Farkas"
+    id: "https://doi.org/10.1090/conm/387/07238"
+    type: paper
+    location: "Geometry, Spectral Theory, Groups, and Dynamics, Contemp. Math. 387 (2005), 121-127"
+    relationship: background
+    note: >-
+      Full text not read. Checked via the zbMATH review only (Zbl
+      1120.11014), together with entry 31 of Lagarias's annotated 3x+1
+      bibliography II (arXiv:math/0608208v6, pp. 11-12). Prior work: Farkas's
+      map F(n) = (delta(n) n + 1)/2^e(n) is exactly the odd-to-odd map of the
+      base-4 map f_4.
+  - title: "Almost all orbits of the Collatz map attain almost bounded values"
+    authors:
+      - "Terence Tao"
+    id: "https://doi.org/10.1017/fmp.2022.8"
+    type: paper
+    location: "Forum of Mathematics, Pi 10 (2022), e12; arXiv:1909.03562"
+    relationship: background
+    note: >-
+      Abstract and Remark 1.16 read (arXiv:1909.03562); full text not read.
+      Proves logarithmic-density-one almost-bounded orbits for the classical
+      3x+1 map; related background distinct from our base-10 density-one
+      descent and basin-separation bounds.
+  - title: "Generalized Collatz Maps with Almost Bounded Orbits"
+    authors:
+      - "Felipe Gonçalves"
+      - "Rachel Greenfeld"
+      - "Jose Madrid"
+    id: "https://doi.org/10.1512/iumj.2025.74.60034"
+    type: paper
+    location: "Indiana University Mathematics Journal 74 (2025), 1-46; arXiv:2111.06170"
+    relationship: background
+    note: >-
+      Definition 1.2, Theorem 1.3, and Section 1.3 read (arXiv:2111.06170v2,
+      pp. 1-4); full text not read. Proves logarithmic-density-one
+      almost-bounded orbits for single-multiplier generalized Collatz maps
+      under coprimality and q < p^(p/(p-1)), which excludes the
+      five-multiplier base-10 map f_10.
+  - title: "Unsolved Problems in Number Theory"
+    authors:
+      - "R. K. Guy"
+    id: "https://doi.org/10.1007/978-0-387-26677-0"
+    type: book
+    location: "3rd ed., Problem Books in Mathematics, Springer, New York (2004)"
+    relationship: background
+    note: >-
+      Full text not read (print monograph; Springer DOI bibliographic record
+      checked only). Named as a prior-work search boundary (Section E16) not
+      consulted in full.
+  - title: "The Dynamical System Generated by the 3n+1 Function"
+    authors:
+      - "G. J. Wirsching"
+    id: "https://doi.org/10.1007/BFb0095985"
+    type: book
+    location: "Lecture Notes in Mathematics 1681, Springer, Berlin (1998)"
+    relationship: background
+    note: >-
+      Full text not read (Springer bibliographic record and keyword list
+      checked only). Named as a prior-work search boundary not consulted in
+      full.
+  - title: "On the non-trivial cycles in Collatz's problem"
+    authors:
+      - "Florian Luca"
+    id: "https://doi.org/10.55937/sut/1126270660"
+    type: paper
+    location: "SUT Journal of Mathematics 41(1) (2005), 31-41"
+    relationship: background
+    note: >-
+      Full text not read. Checked via the zbMATH review (Zbl 1085.11011) and
+      entry 68 of Lagarias's annotated 3x+1 bibliography II
+      (arXiv:math/0608208v6). Qualitative finiteness for classical 3x+1
+      cycles with bounded ascent counts; does not cover the base-10 map f_10.
+  - title: "On Cycles of Generalized Collatz Sequences"
+    authors:
+      - "Anant Gupta"
+    id: "https://arxiv.org/abs/2008.11103"
+    type: paper
+    location: "arXiv:2008.11103 (2020)"
+    relationship: background
+    note: >-
+      Abstract read only; full text not read. Studies cycles and inheritance
+      structure for constant-multiplier 3n+k generalized Collatz sequences,
+      distinct from the last-digit multiplicative map f_10.
+  - title: "The Collatz Problem generalized to 3x+k"
+    authors:
+      - "Franz Wegner"
+    id: "https://arxiv.org/abs/2101.08060"
+    type: paper
+    location: "arXiv:2101.08060 (2021)"
+    relationship: background
+    note: >-
+      Checked via the zbMATH summary (Zbl arXiv:2101.08060) only; full text
+      not read. Studies cycles and Syracuse distributions for
+      constant-multiplier 3x+k maps, distinct from the last-digit map f_10.
+  - title: "An Exploration Into the Collatz Conjecture with Changed Parameters"
+    authors:
+      - "Shouvik Ahmed Antu"
+      - "Raina Shrimali"
+      - "Miranda Jones"
+    id: "https://arxiv.org/abs/2305.01017"
+    type: paper
+    location: "arXiv:2305.01017 (2023)"
+    relationship: background
+    note: >-
+      Abstract read only; full text not read. Explores single-multiplier
+      parameter variations (5n+1, 3n+5) rather than digit-dependent
+      multipliers.
+  - title: "On integer linear combinations of terms of rational cycles for the generalized 3x+1 problem"
+    authors:
+      - "Yagub N. Aliyev"
+    id: "https://arxiv.org/abs/2307.11990"
+    type: paper
+    location: "arXiv:2307.11990 (2023)"
+    relationship: background
+    note: >-
+      Abstract read only; full text not read. Studies integer linear
+      combinations of terms in rational cycles of generalized 3x+1 maps,
+      distinct from the base-10 last-digit map f_10.
+  - title: "An Extension of the Collatz Conjecture modulo 2^p+2^q"
+    authors:
+      - "Abderrahman Bouhamidi"
+    id: "https://arxiv.org/abs/2601.06208"
+    type: paper
+    location: "arXiv:2601.06208 (2026)"
+    relationship: background
+    note: >-
+      Abstract read only; full text not read. Proposes a modulo-10 variant
+      dividing multiples of 10 by 10 and otherwise computing (12n + 8d)/10,
+      using the last digit as an additive term rather than the odd-step
+      multiplier.
 
 related_formalizations: []
 
@@ -131,18 +293,21 @@ status:
   scope: >-
     Unconditionally proved in Solution.lean and the supporting Ouroboros library
     in Lean 4 (v4.35.0) + Mathlib with standard axioms only (zero sorry, zero
-    native_decide; Challenge.lean intentionally holds 38 sorry specification
+    native_decide; Challenge.lean intentionally holds 39 sorry specification
     stubs; 19 library modules in Ouroboros/ plus Challenge and Solution import
-    Mathlib directly while the 104 Init-only certificate modules, including 95
-    numbered shards, use Init-only kernel reduction): 38 compared theorems
+    Mathlib directly, 2 library modules (BasinSharpAll and CycleShortM8) import
+    Mathlib transitively through Ouroboros/, and the 104 Init-only certificate
+    modules, including 95 numbered shards, use Init-only kernel reduction): 39
+    compared theorems
     covering base-4 Collatz equivalence and bases 2 and 5, base-10 exponential
     Terras descent (p_k <= 1.124953 * 0.996423^k) and density-one descent,
-    complete all-even-base stopping-time dichotomy (p_infty(b) = 0 iff b in
+    complete all-even-base stopping-time dichotomy (p_infty(b) = 0 if and only if b in
     {2, 4, 6, 10}), base-10 basin-of-1 modulo-30 residue law, exact 2-adic
     Cantor closure of the odd basin B_1 and sheet-coordinate ultrametric
     isometry itin r from each KCal r onto Sigma (r in {1, 17}) and 000 Sigma u 001 Sigma (r = 15),
     positive finite Hausdorff measure and exact dim_H = dim_B = beta = -log_2 a,
-    elementary quartic bounds a_1^9 X^gamma <= N_1(floor X) <= X^beta,
+    elementary quartic bounds a_1^9 X^gamma <= N_1(floor X) <= X^beta (plus the
+    sharpened real-cutoff prefactor bound N_1(floor X) < ((1+a)/((1-a) 15^beta)) X^beta < 0.858 X^beta for X >= 31),
     sharpened pure-kernel basin bounds (0.0145 X^(399/800) <= N_1(floor X) <= C X^0.6245
     for all real X >= 1 with strict exponent separation limsup (log N_1(floor X) / log X) <= 0.6245 < beta = dim_H(closure B_1),
     individual child-weight charging yielding N_5(X) > 0.02134 X^(13/20) for all integer X >= 3, and
@@ -154,12 +319,13 @@ status:
     only the canonical absorption masses 1/7, 0 and the rootless trapdoor
     density 1/7 are proved),
     base-10 cycle digit-cancellation, halving-budget, K > 64000 tail, and
-    unconditional m <= 3 odd-cycle classification, and complete congruence-class
+    unconditional m <= 8 odd-cycle classification, and complete congruence-class
     completions and exact base-b suffix-closure Hausdorff and box-counting
     dimension (log u + t log lambda)/log b in every base b >= 2. Main results
-    in the companion paper: 15 of 16 proved main results in Lean 4 (94%) · 1 of
-    16 by external computation (exhaustive sweep and cycle lower bounds through
-    10^15) · 0 by written proof · Global conjecture open.
+    in the companion paper: 7 of 8 proved main results in Lean 4 (88%) · 1 of
+    8 by external computation (exhaustive sweep through 10^15 and 4D-lattice
+    large-cycle lower bounds) · 0 by written proof · 29 of 30 all proved claims
+    (97%) · Global conjecture open.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -171,10 +337,12 @@ automation:
       framework: "AI systems"
       tool_setup: >-
         Human-directed automated research and Lean 4 formalization workflow
-        using AI systems paired with the Lean 4 kernel (lake build,
-        Ouroboros/Verify.lean) and local Comparator configuration for Palomar
-        submission; individual AI model versions and session logs are unrecorded
-        in this archive.
+        using AI systems paired with local Lean 4 kernel checking (lake build
+        and Ouroboros/Verify.lean axiom checks on Solution.lean and the library,
+        while Challenge.lean holds 39 Palomar Comparator sorry placeholders;
+        independent Palomar Comparator verification runs in the Palomar
+        submission pipeline after submission); specific AI model identities/versions
+        and raw prompt/session logs are unrecorded in this standalone archive.
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
@@ -183,19 +351,22 @@ automation:
         The human author selected the problem scope, built and operated the
         automated workflow, and curated the published repository; automated AI
         systems carried out mathematical discovery, certificate generation,
-        proof drafting, and Lean 4 formalization, while mechanical proof
-        checking is performed by the Lean 4 kernel and the Palomar submission
-        pipeline.
+        proof drafting, Lean 4 formalization, and statement-fidelity checks,
+        while mechanical proof checking is performed by the Lean 4 kernel and
+        the Palomar submission pipeline.
   spend_usd: "not tracked"
   notes: >-
     Generated and checked by AI systems. Role split: the human author defined
     the problem scope, operated the automated workflow, and curated the release
     without manually authoring or refereeing the proofs; automated AI systems
-    handled mathematical discovery, finite certificate generation, and Lean 4
-    formalization, while the Lean 4 kernel (lake build and Ouroboros/Verify.lean
-    axiom checks) and the Palomar submission pipeline handle mechanical proof
-    checking. Specific AI model names, versions, and prompt transcripts are
-    unrecorded in this repository (models: []). No human mathematician has yet
+    handled mathematical discovery, finite certificate generation, Lean 4
+    formalization, and statement-fidelity checks, while the Lean 4 kernel
+    (lake build and Ouroboros/Verify.lean axiom checks on Solution.lean and the
+    library) performed local mechanical proof checking (Challenge.lean holds 39
+    Palomar Comparator sorry placeholders; independent Palomar Comparator
+    verification runs in the Palomar submission pipeline after submission).
+    Specific AI model identities/versions and raw prompt/session transcripts are
+    unrecorded in this standalone archive. No human mathematician has yet
     refereed the proof.
 
 fidelity:
@@ -204,29 +375,34 @@ fidelity:
     and not proved. For base b = 7, only the canonical absorption masses
     oddTrapMass 7 = 1/7, oddRunMass 7 = 0 and the rootless trapdoor density 1/7
     are proved (not an exact base-7 divergence density). Main results in the
-    companion paper: 15 of 16 proved main results in Lean 4 (94%) · 1 of 16 by
-    external computation (exhaustive sweep and cycle lower bounds through
-    10^15) · 0 by written proof · Global conjecture open.
+    companion paper: 7 of 8 proved main results in Lean 4 (88%) · 1 of 8 by
+    external computation (exhaustive sweep through 10^15 and 4D-lattice
+    large-cycle lower bounds) · 0 by written proof · 29 of 30 all proved claims
+    (97%) · Global conjecture open.
 
 review:
-  status: unchecked
-  reviewers: []
+  status: agent-reviewed
+  reviewers:
+    - "AI systems (automated statement-fidelity assessment)"
   notes: >-
-    Configured for local mechanical axiom checking via Ouroboros/Verify.lean
-    (Solution.lean and supporting Ouroboros library modules use zero sorry, zero
-    native_decide, and standard axioms [propext, Quot.sound, Classical.choice]
-    only; Challenge.lean intentionally holds 38 sorry specification stubs) and
-    Comparator across all 38 compared theorems (no completed Palomar mechanical
-    report is pinned in this repository). No separate automated or human review
-    is claimed in this repository beyond mechanical Lean checking. Independent
-    mechanical Lean checking and automated editorial review take place in the
-    Palomar submission pipeline. No human mathematician has yet refereed the
-    proof.
+    Checked via Ouroboros/Verify.lean (Solution.lean and supporting Ouroboros
+    library modules use zero sorry, zero native_decide, and standard axioms
+    [propext, Quot.sound, Classical.choice] only; Challenge.lean intentionally
+    holds 39 sorry specification stubs) and configured for Comparator across
+    all 39 compared theorems (no completed Palomar mechanical report is pinned
+    in this repository). An automated statement-fidelity assessment mapped the
+    41 formal Lean theorem statements (39 compared theorems plus 2 proved
+    helper lemmas) against their informal mathematical statements; the pinned
+    Ouroboros/fidelity.json records the claim-mapping ledger,
+    hypothesis-satisfiability witness references, and domain/quantifier
+    signoffs. Independent mechanical
+    Lean checking and automated editorial review take place in the Palomar
+    submission pipeline. No human mathematician has yet refereed the proof.
 
 alignment:
   namespace: "OuroborosChallenge"
   statements:
-    - source: "Base-4 conjugacy: 2y+1 reaches 3 under f_4 iff y reaches 1 under T_C"
+    - source: "Base-4 conjugacy: 2y+1 reaches 3 under f_4 if and only if y reaches 1 under T_C"
       lean: "OuroborosChallenge.prop_base4_reaches_three_iff"
       module: "Challenge"
       status: proved
@@ -295,12 +471,12 @@ alignment:
       lean: "OuroborosChallenge.thm_even_bases"
       module: "Challenge"
       status: proved
-      note: "Nonpositive stationary drift exists iff b in {2, 4, 6, 10}."
+      note: "Nonpositive stationary drift exists if and only if b in {2, 4, 6, 10}."
     - source: "Near-zero drift band classification across all even bases"
       lean: "OuroborosChallenge.prop_near_zero_band"
       module: "Challenge"
       status: proved
-      note: "|drift| <= 1/4 iff b in {4, 8, 10, 14}; drift in [-1/4, 0) iff b in {4, 10}."
+      note: "|drift| <= 1/4 if and only if b in {4, 8, 10, 14}; drift in [-1/4, 0) if and only if b in {4, 10}."
     - source: "Universal logarithmic drift growth across even bases"
       lean: "OuroborosChallenge.cor_drift_growth"
       module: "Challenge"
@@ -331,11 +507,11 @@ alignment:
       module: "Challenge"
       status: proved
       note: "Holds for every base-10 odd cycle of any length m >= 1."
-    - source: "Halving-budget lower bounds for base-10 odd cycles"
+    - source: "Sharp halving-budget lower bounds for base-10 odd cycles (Lemma 16)"
       lean: "OuroborosChallenge.lem_halving_budget"
       module: "Challenge"
       status: proved
-      note: "Both linear and prime-factor halving lower bounds for every OddCycle m."
+      note: "Both sharp linear (+ 4 t_{5,1} transition term) and prime-factor halving lower bounds for every OddCycle m."
     - source: "High-halving cycle tail bound at threshold 10^15"
       lean: "OuroborosChallenge.thm_cycle_tail_64000"
       module: "Challenge"
@@ -356,22 +532,12 @@ alignment:
       module: "Challenge"
       status: proved
       note: "No further cycle has m = 3 odd members."
-    - source: "Non-vacuity check: 1 -> 2 -> 1 cycle"
-      lean: "OuroborosChallenge.f_cycle_one"
-      module: "Challenge"
-      status: proved
-      note: "Confirms f^[2] 1 = 1."
-    - source: "Non-vacuity check: 5 -> 26 -> 13 -> 40 -> 20 -> 10 -> 5 cycle"
-      lean: "OuroborosChallenge.f_cycle_five"
-      module: "Challenge"
-      status: proved
-      note: "Confirms f^[6] 5 = 5."
-    - source: "Individual child-weight charging inequality on the inverse tree of 3 (Lemma 20)"
+    - source: "Individual child-weight charging inequality on the inverse tree of 3 (Lemma 13)"
       lean: "OuroborosChallenge.lem_weighted_tree3"
       module: "Challenge"
       status: proved
       note: "Establishes (X / o)^s * w(t) <= L * NTree(o, X) from expansion and row-sum budget."
-    - source: "Improved unconditional basin-of-5 lower bound via child-weight charging (Theorem 8, Part 2)"
+    - source: "Improved unconditional basin-of-5 lower bound via child-weight charging (Theorem 12, Part 2)"
       lean: "OuroborosChallenge.thm_basin5_sharp"
       module: "Challenge"
       status: proved
@@ -381,32 +547,32 @@ alignment:
       module: "Challenge"
       status: proved
       note: "Holds unconditionally for every integer X >= 3 via pure-kernel row-sum cap."
-    - source: "Complete all-even-base non-descent stopping dichotomy (Theorem 11)"
+    - source: "Complete all-even-base non-descent stopping dichotomy (Theorem 25)"
       lean: "OuroborosChallenge.thm_even_stopping"
       module: "Challenge"
       status: proved
-      note: "Exact densities p_k(b) -> p_infty(b) with p_infty(b) = 0 iff b in {2, 4, 6, 10}."
-    - source: "Exact 2-adic Cantor closure, ultrametric isometry, Hausdorff/box dimension, and elementary bounds (Theorem 18)"
+      note: "Exact densities p_k(b) -> p_infty(b) with p_infty(b) = 0 if and only if b in {2, 4, 6, 10}."
+    - source: "Exact 2-adic Cantor closure, ultrametric isometry, Hausdorff/box dimension, and elementary bounds (Theorem 9)"
       lean: "OuroborosChallenge.thm_cantor"
       module: "Challenge"
       status: proved
       note: "2-adic closure of the odd basin B1Padic equals the union of the three affine sheet images (x |-> 30x + r) '' KCal r for r in {1, 15, 17}, every open 2-adic ball intersecting closure B1Padic contains infinitely many positive B_1 and exiting elements, sheet-coordinate ultrametric isometry itin r maps KCal r onto Sigma (r in {1, 17}) and 000 Sigma u 001 Sigma (r = 15), dim_H = dim_B = beta, and a_1^9 X^gamma <= N_1(floor X) <= X^beta."
-    - source: "Congruence-class completion dichotomy for B_5 and B_1 (Theorem 29)"
+    - source: "Congruence-class completion dichotomy for B_5 and B_1 (Theorem 30)"
       lean: "OuroborosChallenge.thm_suffix_class"
       module: "Challenge"
       status: proved
       note: "Every a mod m has infinitely many members of B_5; exact live-residue criterion mod 30 * 2^h for B_1."
-    - source: "Exact Hausdorff and box-counting dimension of reversed base-b suffix closures (Corollary 30)"
+    - source: "Exact Hausdorff and box-counting dimension of reversed base-b suffix closures (Corollary 31)"
       lean: "OuroborosChallenge.cor_suffix_dimension"
       module: "Challenge"
       status: proved
       note: "dim_H = dim_B = (log u + t log lambda) / log b for B_1 in base b = 2^t u; 8-d.p. values in bases 2, 10, 7; full interval [0, 1] for B_5."
-    - source: "Complete sharpened basin bounds and strict 2-adic/Archimedean separation (Theorem 8)"
+    - source: "Complete sharpened basin bounds and strict 2-adic/Archimedean separation (Theorem 12)"
       lean: "OuroborosChallenge.thm_basin_sharp"
       module: "Challenge"
       status: proved
       note: "For real X >= 1, 0.0145 X^(399/800) <= N_1(floor X) <= C X^0.6245 with limsup (log N_1(floor X)/log X) <= 0.6245 < beta = dim_H(closure B_1); for integer X >= 3, N_5(X) > 0.02134 X^(13/20) and N_1(X)/N_5(X) <= C X^(-0.0255)."
-    - source: "Universal odd-base Markov absorption and certified 905/999 odd-base survey through b <= 1999 (Theorem 13)"
+    - source: "Universal odd-base Markov absorption and certified 905/999 odd-base survey through b <= 1999 (Theorem 29)"
       lean: "OuroborosChallenge.thm_odd_survey"
       module: "Challenge"
       status: proved
@@ -416,11 +582,26 @@ alignment:
       module: "Challenge"
       status: proved
       note: "Exact canonical absorption masses (oddTrapMass, oddRunMass) for b = 3, 5, 7, and 13 (for b = 7, only oddTrapMass 7 = 1/7 and oddRunMass 7 = 0 are proved here; thm_odd_densities_rootless separately proves trapdoor density 1/7, and no exact base-7 divergence density is established), plus explicit natural-density limits for ZSet 13, RSet 13, and DivSet 13 (tau_13 = 13210/16991, rho_13 = 3781/16991)."
+    - source: "Sharpened explicit prefactor upper bound for N_1(floor X) for real X >= 31 (Eq. eq:n1-explicit)"
+      lean: "OuroborosChallenge.thm_cantor_upper_prefactor"
+      module: "Challenge"
+      status: proved
+      note: "For the unique root a in (0, 1) of a + 2 a^4 = 1 and beta = -log_2 a, every real X >= 31 satisfies N_1(floor X) < ((1+a)/((1-a) 15^beta)) X^beta < (858/1000) X^beta."
+    - source: "Unconditional classification of base-10 odd cycles with m <= 8 odd members"
+      lean: "OuroborosChallenge.cycle_m_le_8_classification"
+      module: "Challenge"
+      status: proved
+      note: "With no size cutoff, every OddCycle m with m <= 8 is either all (1, 1) or has even m alternating (5, 1) and (13, 3)."
+    - source: "Explicit real-cutoff two-sided elementary basin-of-1 bounds (Theorem 9, Part 3)"
+      lean: "OuroborosChallenge.thm_basin1_lower_explicit"
+      module: "Challenge"
+      status: proved
+      note: "For the unique roots a_1 in (0, 1) of a_1 + a_1^4 = 1 and a in (0, 1) of a + 2 a^4 = 1, with gamma = -log_2(a_1) and beta = -log_2(a), every real X >= 1 satisfies a_1^9 X^gamma <= N_1(floor(X)) <= X^beta."
 
 
   theorems:
     - name: "prop_base4_reaches_three_iff"
-      informal: "Base-4 conjugacy: 2y+1 reaches 3 under f_4 iff y reaches 1 under T_C. Exact equivalence for every natural number y."
+      informal: "Base-4 conjugacy: 2y+1 reaches 3 under f_4 if and only if y reaches 1 under T_C. Exact equivalence for every natural number y."
     - name: "prop_base4_iff_collatz"
       informal: "Every positive integer n >= 1 reaches 1 or 3 under the base-4 last-digit Collatz map f_4 if and only if every positive integer y >= 1 reaches 1 under the classical Collatz shortcut map T_C."
     - name: "prop_base2_reaches_one"
@@ -446,7 +627,7 @@ alignment:
     - name: "cor_basin_separation_tendsto_zero_unconditional"
       informal: "Strict asymptotic basin separation N1(X)/N5(X) -> 0. Both odd and all-integer basin ratios tend to 0 unconditionally."
     - name: "thm_even_bases"
-      informal: "Complete even-base stationary drift sign classification. Nonpositive stationary drift exists iff b in {2, 4, 6, 10}."
+      informal: "Complete even-base stationary drift sign classification. Nonpositive stationary drift exists if and only if b in {2, 4, 6, 10}."
     - name: "prop_near_zero_band"
       informal: "For even bases b >= 2, the odd-term Markov chain P_b admits a stationary distribution with logarithmic drift in [-1/4, 1/4] if and only if b in {4, 8, 10, 14}, and with drift in [-1/4, 0) if and only if b in {4, 10}."
     - name: "cor_drift_growth"
@@ -462,7 +643,7 @@ alignment:
     - name: "cycle_n5_eq_n3_add_n7"
       informal: "Exact digit-count cancellation law n_5 = n_3 + n_7. Holds for every base-10 odd cycle of any length m >= 1."
     - name: "lem_halving_budget"
-      informal: "Every m-odd-member cycle C of the base-10 Ouroboros map f_10 with total halving count K and odd-digit counts n_1, n_3, n_5, n_7, n_9 satisfies n_1 + 2 n_3 + 4 n_7 + 3 n_9 <= K and 2 n_1 + 3(n_3 + 2 n_9) + n_5 + 7 n_7 <= 2 K."
+      informal: "Every m-odd-member cycle C of the base-10 Ouroboros map f_10 with total halving count K, odd-digit counts n_1, n_3, n_5, n_7, n_9, and digit-5-to-digit-1 cyclic transition count t_{5,1} satisfies n_1 + 2 n_3 + 4 n_7 + 3 n_9 + 4 t_{5,1} <= K and 2 n_1 + 3(n_3 + 2 n_9) + n_5 + 7 n_7 <= 2 K."
     - name: "thm_cycle_tail_64000"
       informal: "High-halving cycle tail bound at threshold 10^15: for any hypothetical odd cycle with minimum >= 10^15 and K > 64000, m >= 20190 and K + m >= 84191 (vacuously satisfied if OuroborosConjecture holds)."
     - name: "cycle_m1_unique"
@@ -471,18 +652,14 @@ alignment:
       informal: "Unconditional classification of 2-odd-member base-10 cycles. Only repeated {1} and {5, 13} have m = 2 odd members."
     - name: "cycle_m3_unique"
       informal: "Unconditional uniqueness of 3-odd-member base-10 cycles. No further cycle has m = 3 odd members."
-    - name: "f_cycle_one"
-      informal: "Non-vacuity check: 1 -> 2 -> 1 cycle. Confirms f^[2] 1 = 1."
-    - name: "f_cycle_five"
-      informal: "Non-vacuity check: 5 -> 26 -> 13 -> 40 -> 20 -> 10 -> 5 cycle. Confirms f^[6] 5 = 5."
     - name: "lem_weighted_tree3"
       informal: "Given modulus Q divisible by 1575, maximum halving shift Vmax, exponent s > 0, row-sum budget L > 0, and nonnegative type weights w satisfying the local expansion inequality and row-sum cap <= L, every odd integer o <= X whose f_10-orbit reaches 3 satisfies (X / o)^s * w(t) <= L * NTree(o, X)."
     - name: "thm_basin5_sharp"
-      informal: "Improved unconditional basin-of-5 lower bound via child-weight charging (Theorem 8, Part 2). N5(X) >= (98959 / (2269527 * 3^(13/20))) * X^(13/20) for every X >= 3."
+      informal: "Improved unconditional basin-of-5 lower bound via child-weight charging (Theorem 12, Part 2). N5(X) >= (98959 / (2269527 * 3^(13/20))) * X^(13/20) for every X >= 3."
     - name: "thm_basin5_sharp_gt"
       informal: "Explicit decimal basin-of-5 lower bound N5(X) > 0.02134 * X^(13/20). Holds unconditionally for every integer X >= 3 via pure-kernel row-sum cap."
     - name: "thm_even_stopping"
-      informal: "Complete all-even-base non-descent stopping dichotomy (Theorem 11). Exact densities p_k(b) -> p_infty(b) with p_infty(b) = 0 iff b in {2, 4, 6, 10}."
+      informal: "Complete all-even-base non-descent stopping dichotomy (Theorem 25). Exact densities p_k(b) -> p_infty(b) with p_infty(b) = 0 if and only if b in {2, 4, 6, 10}."
     - name: "thm_cantor"
       informal: "For the base-10 odd basin of 1 embedded in the 2-adic integers Z_2, let a_1 and a be the unique roots in (0, 1) of a_1 + a_1^4 = 1 and a + 2 a^4 = 1, with gamma = -log_2(a_1) in (0.464958, 0.464959) and beta = -log_2(a) in (0.626382135, 0.626382145). For each r in {1, 15, 17}, the 2-adic closure of KrPadic r equals KCal r, and the 2-adic closure of B1Padic equals the union of the three affine sheet images affine30 r '' KCal r (x |-> 30x + r) for r in {1, 15, 17}, is nowhere dense in Z_2, and every open 2-adic ball intersecting closure B1Padic contains infinitely many positive integers reaching 1 and infinitely many positive integers in InABC (mod 30 in {1, 15, 17}) exiting at 19 or 23 (mod 30). For every r, the sheet-coordinate itinerary map itin r on Z_2 is injective and a 2-adic ultrametric isometry (dist(x, y) = 2^(-inf{j : itin r x j != itin r y j}) for x != y), mapping KCal r onto SigmaBits for r in {1, 17} and KCal 15 onto Sigma15Bits (disjoint union of 000- and 001-prefixed copies of SigmaBits). The closure of B1Padic has beta-dimensional Hausdorff measure in [1/2, a^(-2) + a] subset [1/2, 3.031) and dim_H = dim_B = beta, obeys a_1^9 X^gamma <= N_1(floor(X)) <= X^beta for all real X >= 1, and has full-basin natural density N1All(X)/X -> 0."
     - name: "thm_suffix_class"
@@ -492,8 +669,14 @@ alignment:
     - name: "thm_basin_sharp"
       informal: "For the base-10 Ouroboros map f_10: (1) for all real X >= 1, N_1(floor(X)) >= 0.0806 (X/31)^(399/800) and >= 0.0145 X^(399/800); (2) there exists C > 0 with N_1(floor(X)) <= C X^0.6245 for all X >= 1; (3) limsup log N_1(floor(X)) / log X <= 0.6245 < beta = dim_H(closure B_1) where a + 2 a^4 = 1; (4) for all integers X >= 3, N_5(X) >= (98959 / (2269527 * 3^(13/20))) X^(13/20) > 0.02134 X^(13/20); and (5) there exists C > 0 with N_1(X) / N_5(X) <= C X^(-0.0255) for all X >= 3."
     - name: "thm_odd_survey"
-      informal: "Universal odd-base Markov absorption and certified 905/999 odd-base survey through b <= 1999 (Theorem 13). Universal lower-density bounds for all odd b >= 3 plus 27 trap-only and 878 split rational densities across 905 of 999 odd bases."
+      informal: "Universal odd-base Markov absorption and certified 905/999 odd-base survey through b <= 1999 (Theorem 29). Universal lower-density bounds for all odd b >= 3 plus 27 trap-only and 878 split rational densities across 905 of 999 odd bases."
     - name: "thm_odd_table_examples"
       informal: "Concrete odd-base table evaluations for b = 3, 5, 7, and 13. Exact canonical absorption masses (oddTrapMass, oddRunMass) for b = 3, 5, 7, and 13 (for b = 7, only oddTrapMass 7 = 1/7 and oddRunMass 7 = 0 are proved here; thm_odd_densities_rootless separately proves trapdoor density 1/7, and no exact base-7 divergence density is established), plus explicit natural-density limits for ZSet 13, RSet 13, and DivSet 13 (tau_13 = 13210/16991, rho_13 = 3781/16991)."
+    - name: "thm_cantor_upper_prefactor"
+      informal: "For the unique root a in (0, 1) of a + 2 a^4 = 1 with beta = -log_2(a), every real X >= 31 satisfies N_1(floor(X)) < ((1 + a) / ((1 - a) * 15^beta)) * X^beta < (858 / 1000) * X^beta."
+    - name: "cycle_m_le_8_classification"
+      informal: "For every 1 <= m <= 8, every base-10 OddCycle m (primitive or repeated, with no size cutoff) is either the all-1 repetition (x_i = 1, k_i = 1) or has even m alternating (5, 1) and (13, 3) (or the shifted rotation (13, 3) and (5, 1)); in particular, the only primitive odd cycles with at most 8 odd members are (1) and (5, 13)."
+    - name: "thm_basin1_lower_explicit"
+      informal: "For the unique roots a_1 in (0, 1) of a_1 + a_1^4 = 1 and a in (0, 1) of a + 2 a^4 = 1, with gamma = -log_2(a_1) and beta = -log_2(a), every real X >= 1 satisfies a_1^9 X^gamma <= N_1(floor(X)) <= X^beta."
 
 acknowledgements: "Built on Lean 4 and Mathlib."

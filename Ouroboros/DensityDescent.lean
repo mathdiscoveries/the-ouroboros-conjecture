@@ -7,12 +7,12 @@ public import Mathlib.Tactic
 public import Ouroboros.Defs
 @[expose] public section
 
-/-! # Section 4: Markov chain and density-one descent (Lemmas 4–5 and Theorem 6) -/
+/-! # Markov chain and density-one descent (Lemma 3, Theorem 4, Corollary 5) -/
 
 namespace Ouroboros
 
-/-! ## Lemma 4: After a 3 or 7 comes a 5, and converse -/
-/-- Lemma 4: If `n` and `m` are odd and `d(n) * n + 1 = 2^v * m` (`v ≥ 1`), then `m` ends in `5` if and only if -/
+/-! ## Digit-5 predecessor step: after a 3 or 7 comes a 5, and converse -/
+/-- If `n` and `m` are odd and `d(n) * n + 1 = 2^v * m` (`v ≥ 1`), then `m` ends in `5` if and only if -/
 theorem lemma_after_3_or_7_is_5 {n m v : ℕ}
     (hn : n % 2 = 1) (hm : m % 2 = 1)
     (heq : d n * n + 1 = 2 ^ v * m) :
@@ -30,7 +30,7 @@ theorem lemma_after_3_or_7_is_5 {n m v : ℕ}
   rw [h5]
   interval_cases h : n % 10 <;> omega
 
-/-! ## Lemma 5: Coding modulo `5 * 2^k` -/
+/-! ## Lemma 3 (`lem:dec-words`): Coding modulo `5 * 2^k` -/
 /-- Odd last digit determined by residue `s (mod 5)`: `δ(0) = 5, δ(1) = 1, δ(2) = 7, δ(3) = 3, δ(4) = 9`. -/
 def delta (s : Fin 5) : ℕ :=
   match s.val with
@@ -108,7 +108,7 @@ lemma codeA_odd (k : ℕ) (s : Fin 5) (e : Fin k → Bool) : codeA k s e % 2 = 1
   | succ k ih =>
     simp only [codeA, codeTriple]; have h1 := stepMult_odd (codeTriple k s (fun j => e j.castSucc)).1 (e (Fin.last k))
     have h2 := ih (fun j => e j.castSucc); simp only [codeA] at h2; rw [Nat.mul_mod, h1, h2]
-/-- Lemma 5 (affine and mod-5 law): for every `k` and `n`, `T^[k] n % 5 = s_k` and `2^k * T^[k] n = A_k * n + B_k`. -/
+/-- Lemma 3 (`lem:dec-words`, affine and mod-5 law): for every `k` and `n`, `T^[k] n % 5 = s_k` and `2^k * T^[k] n = A_k * n + B_k`. -/
 theorem lemma_coding_affine (k n : ℕ) :
     T^[k] n % 5 = (codeState k (codingMap k n).1 (codingMap k n).2).val ∧
     2 ^ k * T^[k] n = codeA k (codingMap k n).1 (codingMap k n).2 * n +
@@ -225,7 +225,7 @@ lemma coding_inj_lt (k : ℕ) : ∀ a b : ℕ, a < 5 * 2 ^ k → b < 5 * 2 ^ k �
         · simp [hp] at hlast; omega
       · omega
     rw [ha_eq, hb_eq, hdiv_eq]
-/-- Lemma 5 (bijection): `codingMap k` induces a bijection from `Fin (5 * 2^k)` onto `Fin 5 × (Fin k → Bool)`. -/
+/-- Lemma 3 (`lem:dec-words`, bijection): `codingMap k` induces a bijection from `Fin (5 * 2^k)` onto `Fin 5 × (Fin k → Bool)`. -/
 theorem lemma_coding_bijective (k : ℕ) : Function.Bijective (fun r : Fin (5 * 2 ^ k) => codingMap k r.val) := by
   have hinj : Function.Injective (fun r : Fin (5 * 2 ^ k) => codingMap k r.val) := by
     intro a b h; ext; exact coding_inj_lt k a.val b.val a.isLt b.isLt h
@@ -233,7 +233,7 @@ theorem lemma_coding_bijective (k : ℕ) : Function.Bijective (fun r : Fin (5 * 
     simp [Fintype.card_fin, Fintype.card_prod, Fintype.card_pi, Fintype.card_bool]
   exact (Fintype.bijective_iff_injective_and_card _).mpr ⟨hinj, hcard⟩
 
-/-! ## Theorem 6: Density-one descent via Collatz–Wielandt certificate -/
+/-! ## Theorem 4 (`thm:terras-bound`) and Corollary 5 (`cor:terras-density`): Density-one descent via Collatz–Wielandt certificate -/
 /-- The positive certificate vector `u` at `t = 0.11`. -/
 noncomputable def certU (s : Fin 5) : ℝ :=
   match s.val with
@@ -511,7 +511,7 @@ lemma countUpTo_Ek_le (k : ℕ) (hk : 1 ≤ k) :
       have h2 : a / m = b / m := congr_arg Prod.snd h; have ha := Nat.div_add_mod a m; have hb := Nat.div_add_mod b m
       rw [← ha, ← hb, h1, h2]
   change S.card ≤ badCodeCount k * (N / m + 1) + M; rw [hsplit, ← hbadCard]; omega
-/-- Theorem 6 (quantitative exceptional-set bound): for every `k ≥ 1` and every `ε > 0`, for all sufficiently -/
+/-- Theorem 4 (`thm:terras-bound`, quantitative exceptional-set bound): for every `k ≥ 1` and every `ε > 0`, for all sufficiently -/
 theorem thm_terras_bound (k : ℕ) (hk : 1 ≤ k) (ε : ℝ) (hε : 0 < ε) :
     ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N →
       (countUpTo (E_k k) N : ℝ) / (N : ℝ) ≤
@@ -550,7 +550,7 @@ lemma noDescent_subset_Ek (k : ℕ) : NoDescent ⊆ E_k k := by
   by_cases hm0 : m = 0
   · subst hm0; simp
   · exact hno m (by omega)
-/-- Theorem 6 (natural density 1 descent): the set of `n ≥ 2` with no `f`-iterate strictly below `n` has natural -/
+/-- Corollary 5 (`cor:terras-density`, natural density 1 descent): the set of `n ≥ 2` with no `f`-iterate strictly below `n` has natural -/
 theorem thm_terras_density_one (ε : ℝ) (hε : 0 < ε) :
     ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N →
       (countUpTo NoDescent N : ℝ) / (N : ℝ) ≤ ε := by

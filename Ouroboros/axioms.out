@@ -122,6 +122,7 @@
 'Ouroboros.cycle_m1_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Ouroboros.cycle_m2_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Ouroboros.cycle_m3_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ouroboros.cycle_m_le_8_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Ouroboros.santi_cycleA_shared' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Ouroboros.santi_cycleB_not_ouroboros' does not depend on any axioms
 'Ouroboros.santi_cycleC_not_ouroboros' does not depend on any axioms
@@ -413,6 +414,7 @@
 'Ouroboros.gamma_bounds_6' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Ouroboros.aStar_hausdorff_ub_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Ouroboros.aStar_N1_prefactor_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ouroboros.aStar_N1_prefactor_lt_0858' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Ouroboros.oddMult_odd' depends on axioms: [propext, Quot.sound]
 'Ouroboros.prodOddMult_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Ouroboros.T_iter_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -457,8 +459,10 @@
 'Ouroboros.hasBoxDim_of_scale_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Ouroboros.hasBoxDim_closure_B1Padic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Ouroboros.thm_cantor_lower_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ouroboros.thm_cantor_upper_nat_prefactor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Ouroboros.thm_cantor_upper_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Ouroboros.thm_cantor_upper_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ouroboros.thm_cantor_upper_prefactor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Ouroboros.thm_cantor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Ouroboros.suffixLambda_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Ouroboros.suffixLambda_gt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -2029,3 +2033,4 @@
 'Ouroboros.bitSeqDist_self' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Ouroboros.bitSeq_exists_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Ouroboros.stretch_pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ouroboros.thm_basin1_lower_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]

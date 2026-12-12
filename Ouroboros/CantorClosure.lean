@@ -12,9 +12,9 @@ public import Ouroboros.BasinOne
 @[expose] public section
 
 /-!
-# Section 3 (Theorem 18 / `thm:cantor`): Exact 2-adic Cantor closure and elementary quartic bounds
+# Section 3 (Theorem 9 / `thm:cantor`): Exact 2-adic Cantor closure and elementary quartic bounds
 
-Formalizes every part of Theorem `thm:cantor` from `hughes-ouroboros-draft9.tex`:
+Formalizes every part of Theorem `thm:cantor` of the companion paper:
 
 1. **Exact `2`-adic closure**: for `r ∈ {1, 15, 17}`, `closure K_r = 𝒦_r` in `ℤ_[2]`, hence
    `closure B_1 = (30 𝒦_1 + 1) ∪ (30 𝒦_15 + 15) ∪ (30 𝒦_17 + 17)`. Every nonempty `2`-adic ball
@@ -233,6 +233,28 @@ lemma aStar_N1_prefactor_lt_one :
     Real.rpow_le_rpow_of_exponent_le (by norm_num) hbeta58.le
   rw [div_lt_one (mul_pos hd1 (by positivity))]
   have h1 : (1 + aStar) < (468 / 100 : ℝ) * (1 - aStar) := (div_lt_iff₀ hd1).mp hfrac
+  nlinarith
+
+/-- Sharpened upper prefactor `(1 + a) / ((1 - a) * 15^β) < 858 / 1000`. -/
+lemma aStar_N1_prefactor_lt_0858 :
+    (1 + aStar) / ((1 - aStar) * (15 : ℝ) ^ beta) < (858 / 1000 : ℝ) := by
+  obtain ⟨_, hhi⟩ := aStar_bounds_tight
+  have hd1 := aStar_denom_pos.1
+  have hfrac : (1 + aStar) / (1 - aStar) < (4679 / 1000 : ℝ) := by
+    rw [div_lt_iff₀ hd1]; linarith
+  have hbeta57 : (57 / 91 : ℝ) < beta := by linarith [beta_bounds_6.1]
+  have h15_57 : (4679 / 858 : ℝ) < (15 : ℝ) ^ ((57 : ℝ) / 91) := by
+    have h91 : (4679 / 858 : ℝ) ^ (91 : ℕ) < ((15 : ℝ) ^ ((57 : ℝ) / 91)) ^ (91 : ℕ) := by
+      rw [← Real.rpow_natCast ((15 : ℝ) ^ ((57 : ℝ) / 91)) 91, ← Real.rpow_mul (by norm_num)]
+      have : ((57 : ℝ) / 91) * (91 : ℕ) = (57 : ℕ) := by norm_num
+      rw [this, Real.rpow_natCast]; norm_num
+    exact lt_of_pow_lt_pow_left₀ 91 (by positivity) h91
+  have h15_beta : (15 : ℝ) ^ ((57 : ℝ) / 91) ≤ (15 : ℝ) ^ beta :=
+    Real.rpow_le_rpow_of_exponent_le (by norm_num) hbeta57.le
+  have h15_gt : (4679 / 858 : ℝ) < (15 : ℝ) ^ beta := lt_of_lt_of_le h15_57 h15_beta
+  rw [div_lt_iff₀ (mul_pos hd1 (by positivity))]
+  have h1 : 1 + aStar < (4679 / 1000 : ℝ) * (1 - aStar) := (div_lt_iff₀ hd1).mp hfrac
+  have h2 : (4679 / 1000 : ℝ) < (858 / 1000 : ℝ) * (15 : ℝ) ^ beta := by linarith
   nlinarith
 
 /-! ## Part 1: Shortcut affine coding, modulo-30 survival, and the `+30` inverse commutator -/
@@ -3154,12 +3176,122 @@ theorem thm_cantor_lower_real (X : ℝ) (hX : 1 ≤ X) :
       _ = a1 ^ (4 : ℤ) * (a1 ^ (M - 4))⁻¹ := hEq
       _ ≤ (N1 N : ℝ) := hU
 
+/-- Theorem `thm:cantor` (Part 3, sharpened explicit prefactor upper bound for integers `N ≥ 31`):
+    `N_1(N) < ((1 + a*) / ((1 - a*) * 15^β)) * N^β`. -/
+theorem thm_cantor_upper_nat_prefactor (N : ℕ) (hN : 31 ≤ N) :
+    (N1 N : ℝ) < ((1 + aStar) / ((1 - aStar) * (15 : ℝ) ^ beta)) * (N : ℝ) ^ beta := by
+  classical
+  have ha0 := aStar_spec.1
+  have h1a := aStar_denom_pos.1
+  have hbeta_pos : 0 < beta := by linarith [beta_bounds_6.1]
+  set h := Nat.log 2 ((N - 1) / 30) + 1
+  have h1 : 1 ≤ (N - 1) / 30 := by omega
+  have h2lo : 2 ^ (h - 1) ≤ (N - 1) / 30 := by
+    have : h - 1 = Nat.log 2 ((N - 1) / 30) := by omega
+    rw [this]
+    exact Nat.pow_log_le_self 2 (by omega)
+  have h2hi : (N - 1) / 30 < 2 ^ h := Nat.lt_pow_succ_log_self (by norm_num) ((N - 1) / 30)
+  have hN_gt : 30 * 2 ^ (h - 1) < N := by omega
+  have hN_le : N ≤ 30 * 2 ^ h := by omega
+  -- Inject odd basin-of-1 members ≤ N into the disjoint union of surviving classes mod 2^h.
+  let target : Finset (Fin 3 × ℕ) :=
+    (((Finset.range (2 ^ h)).filter (fun k => Survives 1 h k)).image (fun k => ((0 : Fin 3), k))) ∪
+    (((Finset.range (2 ^ h)).filter (fun k => Survives 15 h k)).image (fun k => ((1 : Fin 3), k))) ∪
+    (((Finset.range (2 ^ h)).filter (fun k => Survives 17 h k)).image (fun k => ((2 : Fin 3), k)))
+  have hN1_le_t : N1 N ≤ target.card := by
+    unfold N1
+    refine Finset.card_le_card_of_injOn (fun n => (clsIdx n, n / 30)) ?_ ?_
+    · intro n hn
+      simp only [Finset.mem_coe, Finset.mem_filter, Finset.mem_Icc] at hn
+      obtain ⟨⟨_, hnN⟩, hn_odd, hn_r⟩ := hn
+      have hABC := thm_residue_law hn_odd hn_r
+      have hS := InS30_T_iter_of_reaches_one hn_r h
+      simp only [Finset.mem_coe, target, Finset.mem_union, Finset.mem_image, Finset.mem_filter,
+        Finset.mem_range]
+      rcases hABC with hA | hB | hC
+      · left; left
+        have hcls : clsIdx n = 0 := by unfold InA at hA; unfold clsIdx; simp [hA]
+        have hdiv : 30 * (n / 30) + 1 = n := by unfold InA at hA; omega
+        refine ⟨n / 30, ⟨by omega, (survives_iff_InS30 (by unfold InS30; omega) h (n / 30)).mpr
+          (by rw [hdiv]; exact hS)⟩, by rw [hcls]⟩
+      · left; right
+        have hcls : clsIdx n = 1 := by unfold InB at hB; unfold clsIdx; simp [hB]
+        have hdiv : 30 * (n / 30) + 15 = n := by unfold InB at hB; omega
+        refine ⟨n / 30, ⟨by omega, (survives_iff_InS30 (by unfold InS30; omega) h (n / 30)).mpr
+          (by rw [hdiv]; exact hS)⟩, by rw [hcls]⟩
+      · right
+        have hcls : clsIdx n = 2 := by unfold InC at hC; unfold clsIdx; simp [hC]
+        have hdiv : 30 * (n / 30) + 17 = n := by unfold InC at hC; omega
+        refine ⟨n / 30, ⟨by omega, (survives_iff_InS30 (by unfold InS30; omega) h (n / 30)).mpr
+          (by rw [hdiv]; exact hS)⟩, by rw [hcls]⟩
+    · intro a ha b hb heq
+      simp only [Finset.mem_coe, Finset.mem_filter, Finset.mem_Icc] at ha hb
+      have hcls : clsIdx a = clsIdx b := congr_arg Prod.fst heq
+      have hq : a / 30 = b / 30 := congr_arg Prod.snd heq
+      have hAa := thm_residue_law ha.2.1 ha.2.2
+      have hAb := thm_residue_law hb.2.1 hb.2.2
+      have hmod30 : a % 30 = b % 30 := by
+        simp only [InABC, InA, InB, InC] at hAa hAb
+        rcases hAa with haA | haB | haC <;> rcases hAb with hbA | hbB | hbC <;>
+          (unfold clsIdx at hcls; simp_all)
+      omega
+  have ht_le : target.card ≤ countSurvives 1 h + countSurvives 15 h + countSurvives 17 h := by
+    let A1 := ((Finset.range (2 ^ h)).filter (fun k => Survives 1 h k)).image (fun k => ((0 : Fin 3), k))
+    let A15 := ((Finset.range (2 ^ h)).filter (fun k => Survives 15 h k)).image (fun k => ((1 : Fin 3), k))
+    let A17 := ((Finset.range (2 ^ h)).filter (fun k => Survives 17 h k)).image (fun k => ((2 : Fin 3), k))
+    have htarget : target = A1 ∪ A15 ∪ A17 := rfl
+    rw [htarget]
+    unfold countSurvives
+    have h1 : (A1 ∪ A15 ∪ A17).card ≤ A1.card + A15.card + A17.card :=
+      (Finset.card_union_le (A1 ∪ A15) A17).trans (add_le_add (Finset.card_union_le A1 A15) le_rfl)
+    have hi1 : A1.card ≤ ((Finset.range (2 ^ h)).filter (fun k => Survives 1 h k)).card :=
+      Finset.card_image_le
+    have hi15 : A15.card ≤ ((Finset.range (2 ^ h)).filter (fun k => Survives 15 h k)).card :=
+      Finset.card_image_le
+    have hi17 : A17.card ≤ ((Finset.range (2 ^ h)).filter (fun k => Survives 17 h k)).card :=
+      Finset.card_image_le
+    omega
+  obtain ⟨_, hN1, hN17, hN15⟩ := countSurvives_bounds h
+  have halg : (2 * aStar ^ 3)⁻¹ + 1 + (2 * aStar ^ 3)⁻¹ = (1 + aStar) / (1 - aStar) := by
+    have hq := aStar_quartic
+    have h1a_ne : 1 - aStar ≠ 0 := h1a.ne'
+    have ha3_ne : aStar ^ 3 ≠ 0 := by positivity
+    field_simp; nlinarith
+  have h2h_lt : (2 : ℝ) ^ h < (N : ℝ) / 15 := by
+    have hnat : 15 * 2 ^ h < N := by
+      have hpow : 2 ^ h = 2 * 2 ^ (h - 1) := by
+        have : h = (h - 1) + 1 := by omega
+        conv_lhs => rw [this, pow_succ']
+      rw [hpow]; omega
+    have hreal : (15 : ℝ) * (2 : ℝ) ^ h < (N : ℝ) := by exact_mod_cast hnat
+    linarith
+  have ha_inv : (aStar ^ h)⁻¹ < ((N : ℝ) / 15) ^ beta := by
+    have heq : (aStar ^ h)⁻¹ = ((2 : ℝ) ^ h) ^ beta := by
+      rw [← Real.rpow_natCast (2 : ℝ) h, ← Real.rpow_mul (by norm_num),
+          mul_comm (h : ℝ) beta, Real.rpow_mul (by norm_num), two_rpow_beta,
+          Real.rpow_natCast, one_div, inv_pow]
+    rw [heq]
+    exact Real.rpow_lt_rpow (by positivity) h2h_lt hbeta_pos
+  have hfrac_pos : 0 < (1 + aStar) / (1 - aStar) := div_pos (by linarith) h1a
+  calc (N1 N : ℝ)
+      ≤ (target.card : ℝ) := by exact_mod_cast hN1_le_t
+    _ ≤ (countSurvives 1 h : ℝ) + (countSurvives 15 h : ℝ) + (countSurvives 17 h : ℝ) := by
+          exact_mod_cast ht_le
+    _ ≤ (2 * aStar ^ 3)⁻¹ * (aStar ^ h)⁻¹ + (aStar ^ h)⁻¹ + (2 * aStar ^ 3)⁻¹ * (aStar ^ h)⁻¹ := by
+          rw [hN17]; linarith
+    _ = ((1 + aStar) / (1 - aStar)) * (aStar ^ h)⁻¹ := by rw [← halg]; ring
+    _ < ((1 + aStar) / (1 - aStar)) * ((N : ℝ) / 15) ^ beta :=
+          mul_lt_mul_of_pos_left ha_inv hfrac_pos
+    _ = ((1 + aStar) / ((1 - aStar) * (15 : ℝ) ^ beta)) * (N : ℝ) ^ beta := by
+          rw [Real.div_rpow (by positivity) (by norm_num)]
+          have h15 : (15 : ℝ) ^ beta ≠ 0 := by positivity
+          have h1a_ne : 1 - aStar ≠ 0 := h1a.ne'
+          field_simp
+
 /-- Theorem `thm:cantor` (Part 3, elementary upper bound for integers `N ≥ 1`): `N_1(N) ≤ N^β`. -/
 theorem thm_cantor_upper_nat (N : ℕ) (hN : 1 ≤ N) :
     (N1 N : ℝ) ≤ (N : ℝ) ^ beta := by
   classical
-  have ha0 := aStar_spec.1
-  have h1a := aStar_denom_pos.1
   have hbeta_pos : 0 < beta := by linarith [beta_bounds_6.1]
   by_cases hN31 : N < 31
   · -- For 1 ≤ N < 31, 15 exits at T^[2] 15 = 19 and 17 exits at T^[5] 17 = 19, leaving N1(N) = 1.
@@ -3190,109 +3322,10 @@ theorem thm_cantor_upper_nat (N : ℕ) (hN : 1 ≤ N) :
     have hcast : (N1 N : ℝ) ≤ 1 := by exact_mod_cast hcard
     linarith
   · have hge31 : 31 ≤ N := by omega
-    set h := Nat.log 2 ((N - 1) / 30) + 1
-    have h1 : 1 ≤ (N - 1) / 30 := by omega
-    have h2lo : 2 ^ (h - 1) ≤ (N - 1) / 30 := by
-      have : h - 1 = Nat.log 2 ((N - 1) / 30) := by omega
-      rw [this]
-      exact Nat.pow_log_le_self 2 (by omega)
-    have h2hi : (N - 1) / 30 < 2 ^ h := Nat.lt_pow_succ_log_self (by norm_num) ((N - 1) / 30)
-    have hN_gt : 30 * 2 ^ (h - 1) < N := by omega
-    have hN_le : N ≤ 30 * 2 ^ h := by omega
-    -- Inject odd basin-of-1 members ≤ N into the disjoint union of surviving classes mod 2^h.
-    let target : Finset (Fin 3 × ℕ) :=
-      (((Finset.range (2 ^ h)).filter (fun k => Survives 1 h k)).image (fun k => ((0 : Fin 3), k))) ∪
-      (((Finset.range (2 ^ h)).filter (fun k => Survives 15 h k)).image (fun k => ((1 : Fin 3), k))) ∪
-      (((Finset.range (2 ^ h)).filter (fun k => Survives 17 h k)).image (fun k => ((2 : Fin 3), k)))
-    have hN1_le_t : N1 N ≤ target.card := by
-      unfold N1
-      refine Finset.card_le_card_of_injOn (fun n => (clsIdx n, n / 30)) ?_ ?_
-      · intro n hn
-        simp only [Finset.mem_coe, Finset.mem_filter, Finset.mem_Icc] at hn
-        obtain ⟨⟨_, hnN⟩, hn_odd, hn_r⟩ := hn
-        have hABC := thm_residue_law hn_odd hn_r
-        have hS := InS30_T_iter_of_reaches_one hn_r h
-        simp only [Finset.mem_coe, target, Finset.mem_union, Finset.mem_image, Finset.mem_filter,
-          Finset.mem_range]
-        rcases hABC with hA | hB | hC
-        · left; left
-          have hcls : clsIdx n = 0 := by unfold InA at hA; unfold clsIdx; simp [hA]
-          have hdiv : 30 * (n / 30) + 1 = n := by unfold InA at hA; omega
-          refine ⟨n / 30, ⟨by omega, (survives_iff_InS30 (by unfold InS30; omega) h (n / 30)).mpr
-            (by rw [hdiv]; exact hS)⟩, by rw [hcls]⟩
-        · left; right
-          have hcls : clsIdx n = 1 := by unfold InB at hB; unfold clsIdx; simp [hB]
-          have hdiv : 30 * (n / 30) + 15 = n := by unfold InB at hB; omega
-          refine ⟨n / 30, ⟨by omega, (survives_iff_InS30 (by unfold InS30; omega) h (n / 30)).mpr
-            (by rw [hdiv]; exact hS)⟩, by rw [hcls]⟩
-        · right
-          have hcls : clsIdx n = 2 := by unfold InC at hC; unfold clsIdx; simp [hC]
-          have hdiv : 30 * (n / 30) + 17 = n := by unfold InC at hC; omega
-          refine ⟨n / 30, ⟨by omega, (survives_iff_InS30 (by unfold InS30; omega) h (n / 30)).mpr
-            (by rw [hdiv]; exact hS)⟩, by rw [hcls]⟩
-      · intro a ha b hb heq
-        simp only [Finset.mem_coe, Finset.mem_filter, Finset.mem_Icc] at ha hb
-        have hcls : clsIdx a = clsIdx b := congr_arg Prod.fst heq
-        have hq : a / 30 = b / 30 := congr_arg Prod.snd heq
-        have hAa := thm_residue_law ha.2.1 ha.2.2
-        have hAb := thm_residue_law hb.2.1 hb.2.2
-        have hmod30 : a % 30 = b % 30 := by
-          simp only [InABC, InA, InB, InC] at hAa hAb
-          rcases hAa with haA | haB | haC <;> rcases hAb with hbA | hbB | hbC <;>
-            (unfold clsIdx at hcls; simp_all)
-        omega
-    have ht_le : target.card ≤ countSurvives 1 h + countSurvives 15 h + countSurvives 17 h := by
-      let A1 := ((Finset.range (2 ^ h)).filter (fun k => Survives 1 h k)).image (fun k => ((0 : Fin 3), k))
-      let A15 := ((Finset.range (2 ^ h)).filter (fun k => Survives 15 h k)).image (fun k => ((1 : Fin 3), k))
-      let A17 := ((Finset.range (2 ^ h)).filter (fun k => Survives 17 h k)).image (fun k => ((2 : Fin 3), k))
-      have htarget : target = A1 ∪ A15 ∪ A17 := rfl
-      rw [htarget]
-      unfold countSurvives
-      have h1 : (A1 ∪ A15 ∪ A17).card ≤ A1.card + A15.card + A17.card :=
-        (Finset.card_union_le (A1 ∪ A15) A17).trans (add_le_add (Finset.card_union_le A1 A15) le_rfl)
-      have hi1 : A1.card ≤ ((Finset.range (2 ^ h)).filter (fun k => Survives 1 h k)).card :=
-        Finset.card_image_le
-      have hi15 : A15.card ≤ ((Finset.range (2 ^ h)).filter (fun k => Survives 15 h k)).card :=
-        Finset.card_image_le
-      have hi17 : A17.card ≤ ((Finset.range (2 ^ h)).filter (fun k => Survives 17 h k)).card :=
-        Finset.card_image_le
-      omega
-    obtain ⟨_, hN1, hN17, hN15⟩ := countSurvives_bounds h
-    have halg : (2 * aStar ^ 3)⁻¹ + 1 + (2 * aStar ^ 3)⁻¹ = (1 + aStar) / (1 - aStar) := by
-      have hq := aStar_quartic
-      have h1a_ne : 1 - aStar ≠ 0 := h1a.ne'
-      have ha3_ne : aStar ^ 3 ≠ 0 := by positivity
-      field_simp; nlinarith
-    have h2h_lt : (2 : ℝ) ^ h < (N : ℝ) / 15 := by
-      have hnat : 15 * 2 ^ h < N := by
-        have hpow : 2 ^ h = 2 * 2 ^ (h - 1) := by
-          have : h = (h - 1) + 1 := by omega
-          conv_lhs => rw [this, pow_succ']
-        rw [hpow]; omega
-      have hreal : (15 : ℝ) * (2 : ℝ) ^ h < (N : ℝ) := by exact_mod_cast hnat
-      linarith
-    have ha_inv : (aStar ^ h)⁻¹ < ((N : ℝ) / 15) ^ beta := by
-      have heq : (aStar ^ h)⁻¹ = ((2 : ℝ) ^ h) ^ beta := by
-        rw [← Real.rpow_natCast (2 : ℝ) h, ← Real.rpow_mul (by norm_num),
-            mul_comm (h : ℝ) beta, Real.rpow_mul (by norm_num), two_rpow_beta,
-            Real.rpow_natCast, one_div, inv_pow]
-      rw [heq]
-      exact Real.rpow_lt_rpow (by positivity) h2h_lt hbeta_pos
     have hpref := aStar_N1_prefactor_lt_one
     calc (N1 N : ℝ)
-        ≤ (target.card : ℝ) := by exact_mod_cast hN1_le_t
-      _ ≤ (countSurvives 1 h : ℝ) + (countSurvives 15 h : ℝ) + (countSurvives 17 h : ℝ) := by
-            exact_mod_cast ht_le
-      _ ≤ (2 * aStar ^ 3)⁻¹ * (aStar ^ h)⁻¹ + (aStar ^ h)⁻¹ + (2 * aStar ^ 3)⁻¹ * (aStar ^ h)⁻¹ := by
-            rw [hN17]; linarith
-      _ = ((1 + aStar) / (1 - aStar)) * (aStar ^ h)⁻¹ := by rw [← halg]; ring
-      _ ≤ ((1 + aStar) / (1 - aStar)) * ((N : ℝ) / 15) ^ beta :=
-            mul_le_mul_of_nonneg_left ha_inv.le (by positivity)
-      _ = ((1 + aStar) / ((1 - aStar) * (15 : ℝ) ^ beta)) * (N : ℝ) ^ beta := by
-            rw [Real.div_rpow (by positivity) (by norm_num)]
-            have h15 : (15 : ℝ) ^ beta ≠ 0 := by positivity
-            have h1a_ne : 1 - aStar ≠ 0 := h1a.ne'
-            field_simp
+        ≤ ((1 + aStar) / ((1 - aStar) * (15 : ℝ) ^ beta)) * (N : ℝ) ^ beta :=
+            (thm_cantor_upper_nat_prefactor N hge31).le
       _ ≤ 1 * (N : ℝ) ^ beta := mul_le_mul_of_nonneg_right hpref.le (by positivity)
       _ = (N : ℝ) ^ beta := one_mul _
 
@@ -3305,7 +3338,35 @@ theorem thm_cantor_upper_real (X : ℝ) (hX : 1 ≤ X) :
   exact (thm_cantor_upper_nat ⌊X⌋₊ hfl1).trans
     (Real.rpow_le_rpow (by positivity) hfl_le hbeta_pos.le)
 
-/-- **Theorem 18 (`thm:cantor`)** — Exact `2`-adic Cantor closure, self-similar isometry,
+/-- Sharpened explicit prefactor upper bound for `N_1` (Eq. `eq:n1-explicit`):
+    for the unique `a ∈ (0, 1)` with `a + 2 * a^4 = 1` and `β = -log₂ a`,
+    every real `X ≥ 31` satisfies
+    `N_1(⌊X⌋) < ((1 + a) / ((1 - a) * 15^β)) * X^β < (858 / 1000) * X^β`. -/
+theorem thm_cantor_upper_prefactor :
+    ∀ a : ℝ, 0 < a → a < 1 → a + 2 * a ^ 4 = 1 →
+      let β := -Real.logb 2 a
+      ∀ X : ℝ, 31 ≤ X →
+        (N1 ⌊X⌋₊ : ℝ) < ((1 + a) / ((1 - a) * (15 : ℝ) ^ β)) * X ^ β ∧
+        ((1 + a) / ((1 - a) * (15 : ℝ) ^ β)) * X ^ β < (858 / 1000 : ℝ) * X ^ β := by
+  intro a ha0 ha1 haq
+  have ha_eq : a = aStar :=
+    exists_unique_aStar_quartic.unique ⟨ha0, ha1, haq⟩ ⟨aStar_spec.1, aStar_spec.2.1, aStar_quartic⟩
+  dsimp only
+  rw [ha_eq, ← beta_eq_neg_logb]
+  intro X hX
+  have hbeta_pos : 0 < beta := by linarith [beta_bounds_6.1]
+  have hfl31 : 31 ≤ ⌊X⌋₊ := (Nat.le_floor_iff (by linarith)).mpr (by push_cast; exact hX)
+  have hfl_le : (⌊X⌋₊ : ℝ) ≤ X := Nat.floor_le (by linarith)
+  have hX_pos : 0 < X := by linarith
+  have hpow_pos : 0 < X ^ beta := Real.rpow_pos_of_pos hX_pos beta
+  have hpref_pos : 0 < (1 + aStar) / ((1 - aStar) * (15 : ℝ) ^ beta) :=
+    div_pos (by linarith [aStar_spec.1]) (mul_pos aStar_denom_pos.1 (by positivity))
+  constructor
+  · exact lt_of_lt_of_le (thm_cantor_upper_nat_prefactor ⌊X⌋₊ hfl31)
+      (mul_le_mul_of_nonneg_left (Real.rpow_le_rpow (by positivity) hfl_le hbeta_pos.le) hpref_pos.le)
+  · exact mul_lt_mul_of_pos_right aStar_N1_prefactor_lt_0858 hpow_pos
+
+/-- **Theorem 9 (`thm:cantor`)** — Exact `2`-adic Cantor closure, self-similar isometry,
     Hausdorff and box-counting dimension `β = -log_2 a`, and elementary quartic bounds
     `a_1^9 * X^γ ≤ N_1(⌊X⌋) ≤ X^β` for all real `X ≥ 1`. -/
 theorem thm_cantor :
@@ -3349,5 +3410,24 @@ theorem thm_cantor :
     hausdorffMeasure_closure_B1Padic_bounds.1, hausdorffMeasure_closure_B1Padic_bounds.2.1,
     hausdorffMeasure_closure_B1Padic_bounds.2.2, dimH_closure_B1Padic, hasBoxDim_closure_B1Padic⟩,
    ⟨fun X hX => ⟨thm_cantor_lower_real X hX, thm_cantor_upper_real X hX⟩, thm_basin1_density_zero⟩⟩
+
+/-- Explicit real-cutoff two-sided elementary basin-of-1 bounds (Theorem 9, Part 3):
+    for the unique roots `a₁ ∈ (0, 1)` of `a₁ + a₁^4 = 1` and `a ∈ (0, 1)` of `a + 2a^4 = 1`,
+    with `γ = -log₂ a₁` and `β = -log₂ a`, every real `X ≥ 1` satisfies
+    `a₁^9 * X^γ ≤ N_1(⌊X⌋) ≤ X^β`. -/
+theorem thm_basin1_lower_explicit :
+    ∃ a₁ a : ℝ,
+      (0 < a₁ ∧ a₁ < 1 ∧ a₁ + a₁ ^ 4 = 1) ∧
+      (∃! x : ℝ, 0 < x ∧ x < 1 ∧ x + x ^ 4 = 1) ∧
+      (0 < a ∧ a < 1 ∧ a + 2 * a ^ 4 = 1) ∧
+      (∃! x : ℝ, 0 < x ∧ x < 1 ∧ x + 2 * x ^ 4 = 1) ∧
+      let γ := -Real.logb 2 a₁
+      let β := -Real.logb 2 a
+      ∀ X : ℝ, 1 ≤ X → a₁ ^ 9 * X ^ γ ≤ (N1 ⌊X⌋₊ : ℝ) ∧ (N1 ⌊X⌋₊ : ℝ) ≤ X ^ β := by
+  obtain ⟨ha1, hu1, haS, huS, ⟨hg_eq, hb_eq⟩, _, _, _, _, _, hpart3⟩ := thm_cantor
+  refine ⟨a1, aStar, ha1, hu1, haS, huS, ?_⟩
+  dsimp only
+  rw [← hg_eq, ← hb_eq]
+  exact hpart3.1
 
 end Ouroboros

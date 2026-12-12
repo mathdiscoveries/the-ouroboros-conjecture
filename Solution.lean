@@ -166,6 +166,8 @@ def n9 : ℕ := C.countDigit 9
 def aExp : ℕ := C.n3 + 2 * C.n9
 def bExp : ℕ := C.n5
 def cExp : ℕ := C.n7
+def countTrans (d1 d2 : ℕ) : ℕ :=
+  (Finset.univ.filter (fun i : Fin m => d (C.x i) = d1 ∧ d (C.x (finNext C.hm i)) = d2)).card
 end OddCycle
 def NoCycleAbove10Pow15 : Prop :=
   ∀ (m : ℕ) (C : OddCycle m), ¬ (∀ i : Fin m, 10 ^ 15 ≤ C.x i)
@@ -256,9 +258,10 @@ theorem cycle_n5_eq_n3_add_n7 {m : ℕ} (C : OddCycle m) :
     C.n5 = C.n3 + C.n7 :=
   Ouroboros.cycle_n5_eq_n3_add_n7 (toOuroCycle C)
 theorem lem_halving_budget {m : ℕ} (C : OddCycle m) :
-    C.n1 + 2 * C.n3 + 4 * C.n7 + 3 * C.n9 ≤ C.totalHalvings ∧
+    C.n1 + 2 * C.n3 + 4 * C.n7 + 3 * C.n9 + 4 * C.countTrans 5 1 ≤ C.totalHalvings ∧
       2 * C.n1 + 3 * C.aExp + C.bExp + 7 * C.cExp ≤ 2 * C.totalHalvings :=
-  Ouroboros.lem_halving_budget (toOuroCycle C)
+  ⟨Ouroboros.lem_halving_budget_sharp (toOuroCycle C),
+    (Ouroboros.lem_halving_budget (toOuroCycle C)).2⟩
 theorem thm_cycle_tail_64000 {m : ℕ} (C : OddCycle m)
     (hmin : ∀ i : Fin m, 10 ^ 15 ≤ C.x i) (hK : 64000 < C.totalHalvings) :
     20190 ≤ m ∧ 84191 ≤ C.totalHalvings + m :=
@@ -273,8 +276,6 @@ theorem cycle_m2_classification (C : OddCycle 2) :
 theorem cycle_m3_unique (C : OddCycle 3) :
     ∀ i : Fin 3, C.x i = 1 ∧ C.k i = 1 :=
   Ouroboros.cycle_m3_unique (toOuroCycle C)
-theorem f_cycle_one : f^[2] 1 = 1 := Ouroboros.f_cycle_one
-theorem f_cycle_five : f^[6] 5 = 5 := Ouroboros.f_cycle_five
 
 /-- The five odd decimal digits indexed by `Fin 5`. -/
 def digitVal (i : Fin 5) : ℕ :=
@@ -963,5 +964,31 @@ theorem thm_odd_table_examples :
       Filter.Tendsto (countFrac (DivSet 13)) Filter.atTop (nhds ((3781 : ℝ) / 16991))) := by
   simpa only [oddTrapMass_eq, oddRunMass_eq, countFrac_eq, ZSet_eq, RSet_eq, DivSet_eq] using
     Ouroboros.thm_odd_table_examples
+
+theorem thm_cantor_upper_prefactor :
+    ∀ a : ℝ, 0 < a → a < 1 → a + 2 * a ^ 4 = 1 →
+      let β := -Real.logb 2 a
+      ∀ X : ℝ, 31 ≤ X →
+        (N1 ⌊X⌋₊ : ℝ) < ((1 + a) / ((1 - a) * (15 : ℝ) ^ β)) * X ^ β ∧
+        ((1 + a) / ((1 - a) * (15 : ℝ) ^ β)) * X ^ β < (858 / 1000 : ℝ) * X ^ β :=
+  Ouroboros.thm_cantor_upper_prefactor
+
+theorem cycle_m_le_8_classification {m : ℕ} (C : OddCycle m) (hm8 : m ≤ 8) :
+    (∀ i : Fin m, C.x i = 1 ∧ C.k i = 1) ∨
+    (2 ∣ m ∧
+      ((∀ i : Fin m, if i.val % 2 = 0 then C.x i = 5 ∧ C.k i = 1 else C.x i = 13 ∧ C.k i = 3) ∨
+       (∀ i : Fin m, if i.val % 2 = 0 then C.x i = 13 ∧ C.k i = 3 else C.x i = 5 ∧ C.k i = 1))) :=
+  Ouroboros.cycle_m_le_8_classification (toOuroCycle C) hm8
+
+theorem thm_basin1_lower_explicit :
+    ∃ a₁ a : ℝ,
+      (0 < a₁ ∧ a₁ < 1 ∧ a₁ + a₁ ^ 4 = 1) ∧
+      (∃! x : ℝ, 0 < x ∧ x < 1 ∧ x + x ^ 4 = 1) ∧
+      (0 < a ∧ a < 1 ∧ a + 2 * a ^ 4 = 1) ∧
+      (∃! x : ℝ, 0 < x ∧ x < 1 ∧ x + 2 * x ^ 4 = 1) ∧
+      let γ := -Real.logb 2 a₁
+      let β := -Real.logb 2 a
+      ∀ X : ℝ, 1 ≤ X → a₁ ^ 9 * X ^ γ ≤ (N1 ⌊X⌋₊ : ℝ) ∧ (N1 ⌊X⌋₊ : ℝ) ≤ X ^ β :=
+  Ouroboros.thm_basin1_lower_explicit
 
 end OuroborosChallenge
