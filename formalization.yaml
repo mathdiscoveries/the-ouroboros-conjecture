@@ -8,7 +8,7 @@ project:
     family f_b(n) = n/2 (even n), (n mod b)*n + 1 (odd n), centered on the
     base-10 Ouroboros map f_10 and the open OuroborosConjecture. Its 39
     compared theorems (zero sorry, zero native_decide, standard axioms only)
-    cover 7 of 8 proved main results across six families: (1) base-4 Collatz
+    cover 16 of 17 proved main results across six families: (1) base-4 Collatz
     equivalence and bases 2 and 5; (2) base-10 exponential Terras descent and
     all-even-base stopping and drift dichotomies (p_infty(b) = 0 if and only if
     b in {2, 4, 6, 10}); (3) the mod-30 law, 2-adic Cantor closure (Hausdorff/box
@@ -322,9 +322,9 @@ status:
     unconditional m <= 8 odd-cycle classification, and complete congruence-class
     completions and exact base-b suffix-closure Hausdorff and box-counting
     dimension (log u + t log lambda)/log b in every base b >= 2. Main results
-    in the companion paper: 7 of 8 proved main results in Lean 4 (88%) · 1 of
-    8 by external computation (exhaustive sweep through 10^15 and 4D-lattice
-    large-cycle lower bounds) · 0 by written proof · 29 of 30 all proved claims
+    in the companion paper: 16 of 17 proved main results in Lean 4 (94%) · 1 of
+    17 by external computation (exhaustive sweep through 10^15 and 4D-lattice
+    large-cycle lower bounds) · 0 by written proof · 28 of 29 all proved claims
     (97%) · Global conjecture open.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -375,9 +375,9 @@ fidelity:
     and not proved. For base b = 7, only the canonical absorption masses
     oddTrapMass 7 = 1/7, oddRunMass 7 = 0 and the rootless trapdoor density 1/7
     are proved (not an exact base-7 divergence density). Main results in the
-    companion paper: 7 of 8 proved main results in Lean 4 (88%) · 1 of 8 by
+    companion paper: 16 of 17 proved main results in Lean 4 (94%) · 1 of 17 by
     external computation (exhaustive sweep through 10^15 and 4D-lattice
-    large-cycle lower bounds) · 0 by written proof · 29 of 30 all proved claims
+    large-cycle lower bounds) · 0 by written proof · 28 of 29 all proved claims
     (97%) · Global conjecture open.
 
 review:
@@ -536,7 +536,7 @@ alignment:
       lean: "OuroborosChallenge.lem_weighted_tree3"
       module: "Challenge"
       status: proved
-      note: "Establishes (X / o)^s * w(t) <= L * NTree(o, X) from expansion and row-sum budget."
+      note: "For every positive odd o <= X reaching 3 and every compatible type t with o % (Q / digitVal t.1) = t.2.val, establishes (X / o)^s * w(t) <= L * NTree(o, X) from expansion and row-sum budget."
     - source: "Improved unconditional basin-of-5 lower bound via child-weight charging (Theorem 12, Part 2)"
       lean: "OuroborosChallenge.thm_basin5_sharp"
       module: "Challenge"

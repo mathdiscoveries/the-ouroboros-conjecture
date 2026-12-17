@@ -26,7 +26,7 @@ Markov absorption predicates (`ZSet`, `RSet`, `DivSet`, `OddCyl`, `cylStep`, `od
 structure (`TypeId`, `movesOf`, `childType`, `NTree`), the `2`-adic Cantor closure
 (`B1Padic`, `KCal`, `HasBoxDim`), and the reversed base-`b` suffix closures
 (`suffixClosure1`, `suffixClosure5`, `boxCoverNumber`), together with 39 compared theorems
-covering 7 of 8 proved main results of the companion paper.
+covering 16 of 17 proved main results of the companion paper.
 -/
 
 @[expose] public section

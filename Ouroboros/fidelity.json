@@ -8,7 +8,7 @@
       "lean_def": "OuroborosChallenge.NoCycleAbove10Pow15",
       "source_quote": "Conjecture 2 asserts that $1 \\leftrightarrow 2$ and $5 \\to 26 \\to 13 \\to 40 \\to 20 \\to 10 \\to 5$ are the sole positive periodic cycles of $f_{10}$ and every positive orbit is bounded; Conjecture 2 remains unsettled and open. By the quadrillion sweep, every positive integer $n \\le 10^{15}$ reaches $\\{1, 5\\}$, so any further odd cycle has all odd members at least $10^{15}$; whether no base-10 odd cycle has all odd members at least $10^{15}$ remains an open problem.",
       "lean_statement_sha256": "e876b8842bcf43b8a1ca0bafd50c72ff03fefbc80bc4771f09a222907633725d",
-      "open_citation": "The informal claim ledger, line 14, Open no-cycle status above $10^{15}$ (Conjecture 2 + Theorem `thm:cycles-10e15`)."
+      "open_citation": "The informal claim ledger, Open no-cycle status above $10^{15}$ (Conjecture 2 + Theorem `thm:cycles-10e15`)."
     }
   ],
   "claims": [

@@ -6,9 +6,9 @@ base-10 **Ouroboros map** $f = f_{10}$ and the open conjecture (`OuroborosConjec
 that every positive integer reaches either $1 \to 2 \to 1$ or
 $5 \to 26 \to 13 \to 40 \to 20 \to 10 \to 5$.
 
-**Verification Scope (Partial Lean 4):** Main results in the companion paper: 7 of 8
-proved main results in Lean 4 (88%) · 1 of 8 by external computation (exhaustive sweep
-through $10^{15}$ and 4D-lattice large-cycle lower bounds) · 0 by written proof · 29 of 30 all proved
+**Verification Scope (Partial Lean 4):** Main results in the companion paper: 16 of 17
+proved main results in Lean 4 (94%) · 1 of 17 by external computation (exhaustive sweep
+through $10^{15}$ and 4D-lattice large-cycle lower bounds) · 0 by written proof · 28 of 29 all proved
 claims (97%) · Global conjecture open.
 Across this repository, 19 library modules in `Ouroboros/` (plus `Challenge.lean` and
 `Solution.lean`) import Mathlib directly, 2 library modules (`BasinSharpAll.lean` and

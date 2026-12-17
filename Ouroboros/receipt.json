@@ -15749,5 +15749,13 @@
         "proposition": "∃ (m : ℕ) (C : OuroborosChallenge.OddCycle m) (_ : ∀ (i : Fin m), 10 ^ 15 ≤ C.x i) (_ : 64000 < C.totalHalvings), True"
       }
     }
+  },
+  "solution_audited_challenge_theorems": {
+    "OuroborosChallenge.digitValPos": [
+      "propext"
+    ],
+    "OuroborosChallenge.digitValDvd1575": [
+      "propext"
+    ]
   }
 }
