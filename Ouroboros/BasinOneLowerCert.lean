@@ -36,7 +36,7 @@ public import Ouroboros.BasinOneLowerCertB05
 
 Combines the 28 parallel pure-kernel `rfl` shards (`A00..A10`, `C00..C10`, `B00..B05`)
 into `checkA_all`, `checkC_all`, and `checkB_all` across all `128,625` residues.
-Uses ONLY Lean `Init` — zero Mathlib, zero `native_decide`, zero `sorry`, zero axioms.
+Uses ONLY Lean `Init` — zero Mathlib, zero `native_decide`, zero `sorry`, zero custom axioms.
 -/
 
 namespace Ouroboros.BasinOneLowerCert

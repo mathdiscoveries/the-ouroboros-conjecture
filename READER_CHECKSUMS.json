@@ -720,18 +720,174 @@
       ]
     },
     {
+      "path": "Ouroboros/BasinFiveCertData.lean",
+      "source_sha256": "ac761facec1a4b62bc67323a0a02a4e5593f2f03f545b8cc7ff467e4c420c1c0",
+      "source_lines": 257,
+      "reader_sha256": "ac761facec1a4b62bc67323a0a02a4e5593f2f03f545b8cc7ff467e4c420c1c0",
+      "reader_lines": 257,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "ef8acf9351001e6bedaac693a3b34fbbf1cc384225707741c6b671b77f549098",
+      "dossier_code_sha256": "831dc96fe0a235540109feaef4a21c37adbc006874a6b3e6e5acecb6f0d491f3",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          3,
+          false,
+          "decl_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          141,
+          false,
+          "decl_doc"
+        ],
+        [
+          142,
+          false,
+          "decl_doc"
+        ],
+        [
+          149,
+          false,
+          "decl_doc"
+        ],
+        [
+          152,
+          false,
+          "decl_doc"
+        ],
+        [
+          153,
+          false,
+          "decl_doc"
+        ],
+        [
+          164,
+          false,
+          "decl_doc"
+        ],
+        [
+          165,
+          false,
+          "decl_doc"
+        ],
+        [
+          193,
+          false,
+          "decl_doc"
+        ],
+        [
+          198,
+          false,
+          "decl_doc"
+        ],
+        [
+          205,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "Ouroboros/BasinOneLowerCert.lean",
+      "source_sha256": "9eae1dca847b573b374ee1f4299bbf3a4c5bb3319eeeaed7ef2e8652f6f99765",
+      "source_lines": 124,
+      "reader_sha256": "9eae1dca847b573b374ee1f4299bbf3a4c5bb3319eeeaed7ef2e8652f6f99765",
+      "reader_lines": 124,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "d9bfdf1db0c4f08edb714ebf570dd2618e436f5a4c4a4cd883fa2da92ec79da4",
+      "dossier_code_sha256": "6079644966545eb3c5cf81caad29fa99b506b24834024445907a359db732f855",
+      "dossier_doc_slots": [
+        [
+          31,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "Ouroboros/BasinOneUpperCertData.lean",
+      "source_sha256": "e72c20e58cf046e36d98f7bfcf8cfafdccb1e6a7403c3fe0b906664622aa75ac",
+      "source_lines": 542,
+      "reader_sha256": "e72c20e58cf046e36d98f7bfcf8cfafdccb1e6a7403c3fe0b906664622aa75ac",
+      "reader_lines": 542,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "11e52f0a2c7c706a18cd3b9806c889580df43b0fa8d8761cd0b54b799591f9ce",
+      "dossier_code_sha256": "b875aa55de4277af498f7be86d9851a5cdff140c0381c2cd0436306398d86527",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          3,
+          false,
+          "decl_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          311,
+          false,
+          "decl_doc"
+        ],
+        [
+          330,
+          false,
+          "decl_doc"
+        ],
+        [
+          349,
+          false,
+          "decl_doc"
+        ],
+        [
+          370,
+          false,
+          "decl_doc"
+        ],
+        [
+          391,
+          false,
+          "decl_doc"
+        ],
+        [
+          456,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
       "path": "Ouroboros/fidelity.json",
       "source_sha256": "f98e238c4b0632a34c765d6ca480b62dc0540414be4dfbb67e9ec22f785c8fe4",
       "source_lines": 1541,
-      "reader_sha256": "a80a4cff36c7af2b1d853f4b3bf6c2cc56aaef55b31265dd54fd2cd12b3c6996",
-      "reader_lines": 1173,
-      "summary": "standalone reader metadata export; reader prose normalized"
+      "reader_sha256": "eff777719fb1ff29d799d535f1cf9a19c978642e85972ec93b0d553a9331a699",
+      "reader_lines": 1174,
+      "summary": "standalone reader metadata export; shipped source digests recomputed; reader prose normalized"
     },
     {
       "path": "Ouroboros/receipt.json",
-      "source_sha256": "b82d845b29d47ee8312b4fcf1d0a4567e307be538f076edf6050bbb0a608dbff",
-      "source_lines": 16498,
-      "reader_sha256": "84561afc42bd6d4a1a09dd598808ed8219bb465378e28f05d918c05e7c23e007",
+      "source_sha256": "b267e809799a945ad98eb4b3f2292ba051388629399f68507d23a4d2ca88fb9e",
+      "source_lines": 17020,
+      "reader_sha256": "f94b4419b9151d68254a8529b6f79f84d63aad171ee457549379a3f0bede9b94",
       "reader_lines": 15761,
       "summary": "standalone reader metadata export"
     },

@@ -4,7 +4,7 @@ module
 /-!
 # Pure-kernel pair certificate data for `thm:basin-sharp` Part 1b (`Q1 = 643,125`)
 
-Uses ONLY Lean `Init` (no Mathlib imports, no `native_decide`, no `sorry`, no axioms).
+Uses ONLY Lean `Init` (no Mathlib imports, no `native_decide`, no `sorry`, no custom axioms).
 Parameters: `Q1 = 643125`, `a_P = 7116/10000`, `s_P = 9/25`, `Vmax = 36`, `SCALE = 10^6`.
 Compressed weights: `wA` (`42,875`), `wB` (`8,575`), `wC` (`6,125`), all `∈ [1, 226730]`.
 -/

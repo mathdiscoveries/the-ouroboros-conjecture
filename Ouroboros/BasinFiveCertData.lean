@@ -3,7 +3,7 @@ module
 /-!
 # Pure-kernel weight & coefficient certificate data for Theorem 13 (basin of 5)
 Generated deterministically by `lean/Ouroboros/gen_basin5_cert.py`.
-Uses ONLY Lean `Init` (no Mathlib imports, no `native_decide`, no `sorry`, no axioms).
+Uses ONLY Lean `Init` (no Mathlib imports, no `native_decide`, no `sorry`, no custom axioms).
 Parameters: `Q = 14175`, `Vmax = 16`, `c = 0.65`, `SCALE = 10^6`.
 -/
 namespace Ouroboros.BasinFiveCert

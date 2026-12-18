@@ -2,7 +2,7 @@
   "schema_version": 2,
   "target": "Ouroboros",
   "spec_module": "Challenge",
-  "sources_sha256": "0a56f56ccad6d5ba52775e315b72ee8c9194abb9148173686db3df74bbdb7e5a",
+  "sources_sha256": "55999c09b2e986501f9a14f520fd83ac8d52884c32471563642e083ad2964c7d",
   "open_problems": [
     {
       "lean_def": "OuroborosChallenge.NoCycleAbove10Pow15",
@@ -1169,5 +1169,6 @@
       "The blind definition notes for N5 and N5All incorrectly say zero for X < 5. Both equal 1 at X=3 and X=4. The note about KrPadic being unclosed also needs a restriction on r, since even r gives the empty set. These annotations do not change the rendered theorem statements.",
       "The source collection digest is copied from packet-meta.json. The packet digest was checked on compact sorted UTF-8 JSON, the translation on raw bytes and each Lean digest on the extracted statement text."
     ]
-  }
+  },
+  "shipped_source_files": 128
 }
