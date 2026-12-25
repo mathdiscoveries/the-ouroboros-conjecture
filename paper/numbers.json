@@ -1,0 +1,697 @@
+{
+  "checks": [
+    {
+      "detail": "{1: (1, 2, 2), 5: (5, 6, 40), 7: (5, 40, 2576), 31: (1, 6, 32)}",
+      "name": "box1_decimal_starts",
+      "ok": true
+    },
+    {
+      "detail": "a=380800, c=370871",
+      "name": "box2_base17_runaway",
+      "ok": true
+    },
+    {
+      "detail": "checked 10000 cases",
+      "name": "base4_conjugacy_10k",
+      "ok": true
+    },
+    {
+      "detail": "max_row=0.99642229, C=2356067/2094370",
+      "name": "base10_tilted_matrix",
+      "ok": true
+    },
+    {
+      "detail": "2102/5120",
+      "name": "base10_k10_coding",
+      "ok": true
+    },
+    {
+      "detail": "rho(0.218864)<=0.99999995 < 1 < 1.00000002<=rho(0.218865)",
+      "name": "cramer_lundberg_root",
+      "ok": true
+    },
+    {
+      "detail": "gamma=0.464958, beta=0.62638214, alpha=0.4994477848, pref=0.857889",
+      "name": "quartic_and_cantor_constants",
+      "ok": true
+    },
+    {
+      "detail": "1184/640/1184 -> 3008/983040",
+      "name": "dfa_depth16_counts",
+      "ok": true
+    },
+    {
+      "detail": "30k=(187,29813), N1=(11,34,101)",
+      "name": "direct_basin_counts",
+      "ok": true
+    },
+    {
+      "detail": "[((1, 3, 5), 4)]",
+      "name": "m3_hand_table",
+      "ok": true
+    },
+    {
+      "detail": "9^20189 < 2^64000 < 9^20190",
+      "name": "tail_64000_exact",
+      "ok": true
+    },
+    {
+      "detail": "44->32->19, mins=(34905,15496,53185)",
+      "name": "lattice_screen_10e15",
+      "ok": true
+    },
+    {
+      "detail": "10,000 windows, 499999999999997 odd starts, longest=11074, peak=268b (2 ties)",
+      "name": "sweep_10e15_tiling_and_records",
+      "ok": true
+    },
+    {
+      "detail": "6 even-base rows verified",
+      "name": "even_table_exact",
+      "ok": true
+    },
+    {
+      "detail": "7 odd-base exact rational absorption laws verified",
+      "name": "odd_table_exact",
+      "ok": true
+    },
+    {
+      "detail": "rooted=(27,208), rootless=(670,94), total=905/999",
+      "name": "odd_survey_999",
+      "ok": true
+    },
+    {
+      "detail": "131071->1, 431071->5, 47835=(256314)_7->1, 501=(1314)_7->5",
+      "name": "suffix_witnesses",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "alpha_10dp": {
+      "auxiliary": false,
+      "key": "alpha_10dp",
+      "note": "",
+      "ratio": null,
+      "raw": "0.4994477848",
+      "tex": "0.4994477848",
+      "word": null
+    },
+    "base17_image33": {
+      "auxiliary": false,
+      "key": "base17_image33",
+      "note": "",
+      "ratio": null,
+      "raw": "370871",
+      "tex": "370{,}871",
+      "word": "three hundred seventy thousand eight hundred seventy-one"
+    },
+    "base17_mult": {
+      "auxiliary": false,
+      "key": "base17_mult",
+      "note": "",
+      "ratio": null,
+      "raw": "11200",
+      "tex": "11{,}200",
+      "word": "eleven thousand two hundred"
+    },
+    "base17_shift": {
+      "auxiliary": false,
+      "key": "base17_shift",
+      "note": "",
+      "ratio": null,
+      "raw": "1271",
+      "tex": "1271",
+      "word": "one thousand two hundred seventy-one"
+    },
+    "base4_checked_y": {
+      "auxiliary": false,
+      "key": "base4_checked_y",
+      "note": "",
+      "ratio": null,
+      "raw": "10000",
+      "tex": "10{,}000",
+      "word": "ten thousand"
+    },
+    "beta_8dp": {
+      "auxiliary": false,
+      "key": "beta_8dp",
+      "note": "",
+      "ratio": null,
+      "raw": "0.62638214",
+      "tex": "0.62638214",
+      "word": null
+    },
+    "coral_n1_30k": {
+      "auxiliary": false,
+      "key": "coral_n1_30k",
+      "note": "",
+      "ratio": null,
+      "raw": "187",
+      "tex": "187",
+      "word": "one hundred eighty-seven"
+    },
+    "coral_n5_30k": {
+      "auxiliary": false,
+      "key": "coral_n5_30k",
+      "note": "",
+      "ratio": null,
+      "raw": "29813",
+      "tex": "29{,}813",
+      "word": "twenty-nine thousand eight hundred thirteen"
+    },
+    "dfa_live1_16": {
+      "auxiliary": false,
+      "key": "dfa_live1_16",
+      "note": "",
+      "ratio": null,
+      "raw": "1184",
+      "tex": "1184",
+      "word": "one thousand one hundred eighty-four"
+    },
+    "dfa_live_total_16": {
+      "auxiliary": false,
+      "key": "dfa_live_total_16",
+      "note": "",
+      "ratio": null,
+      "raw": "3008",
+      "tex": "3008",
+      "word": "three thousand eight"
+    },
+    "dim_e10_8dp": {
+      "auxiliary": false,
+      "key": "dim_e10_8dp",
+      "note": "",
+      "ratio": null,
+      "raw": "0.88752982",
+      "tex": "0.88752982",
+      "word": null
+    },
+    "drift_b10": {
+      "auxiliary": false,
+      "key": "drift_b10",
+      "note": "",
+      "ratio": null,
+      "raw": "-0.134161",
+      "tex": "-0.134161",
+      "word": null
+    },
+    "drift_b14": {
+      "auxiliary": false,
+      "key": "drift_b14",
+      "note": "",
+      "ratio": null,
+      "raw": "+0.067947",
+      "tex": "+0.067947",
+      "word": null
+    },
+    "drift_b2": {
+      "auxiliary": false,
+      "key": "drift_b2",
+      "note": "",
+      "ratio": null,
+      "raw": "-1.386294",
+      "tex": "-1.386294",
+      "word": null
+    },
+    "drift_b4": {
+      "auxiliary": false,
+      "key": "drift_b4",
+      "note": "",
+      "ratio": null,
+      "raw": "-0.143841",
+      "tex": "-0.143841",
+      "word": null
+    },
+    "drift_b6": {
+      "auxiliary": false,
+      "key": "drift_b6",
+      "note": "",
+      "ratio": null,
+      "raw": "-0.849815",
+      "tex": "-0.849815",
+      "word": null
+    },
+    "drift_b8": {
+      "auxiliary": false,
+      "key": "drift_b8",
+      "note": "",
+      "ratio": null,
+      "raw": "+0.111572",
+      "tex": "+0.111572",
+      "word": null
+    },
+    "gamma_6dp": {
+      "auxiliary": false,
+      "key": "gamma_6dp",
+      "note": "",
+      "ratio": null,
+      "raw": "0.464958",
+      "tex": "0.464958",
+      "word": null
+    },
+    "lambda_6dp": {
+      "auxiliary": false,
+      "key": "lambda_6dp",
+      "note": "",
+      "ratio": null,
+      "raw": "1.543689",
+      "tex": "1.543689",
+      "word": null
+    },
+    "n1_odd_1e3": {
+      "auxiliary": false,
+      "key": "n1_odd_1e3",
+      "note": "",
+      "ratio": null,
+      "raw": "11",
+      "tex": "11",
+      "word": "eleven"
+    },
+    "n1_odd_1e4": {
+      "auxiliary": false,
+      "key": "n1_odd_1e4",
+      "note": "",
+      "ratio": null,
+      "raw": "34",
+      "tex": "34",
+      "word": "thirty-four"
+    },
+    "n1_odd_1e5": {
+      "auxiliary": false,
+      "key": "n1_odd_1e5",
+      "note": "",
+      "ratio": null,
+      "raw": "101",
+      "tex": "101",
+      "word": "one hundred one"
+    },
+    "odd_resolved_999": {
+      "auxiliary": false,
+      "key": "odd_resolved_999",
+      "note": "",
+      "ratio": null,
+      "raw": "905",
+      "tex": "905",
+      "word": "nine hundred five"
+    },
+    "odd_rooted_split": {
+      "auxiliary": false,
+      "key": "odd_rooted_split",
+      "note": "",
+      "ratio": null,
+      "raw": "208",
+      "tex": "208",
+      "word": "two hundred eight"
+    },
+    "odd_rooted_total": {
+      "auxiliary": false,
+      "key": "odd_rooted_total",
+      "note": "",
+      "ratio": null,
+      "raw": "235",
+      "tex": "235",
+      "word": "two hundred thirty-five"
+    },
+    "odd_rootless_resid": {
+      "auxiliary": false,
+      "key": "odd_rootless_resid",
+      "note": "",
+      "ratio": null,
+      "raw": "94",
+      "tex": "94",
+      "word": "ninety-four"
+    },
+    "odd_rootless_split": {
+      "auxiliary": false,
+      "key": "odd_rootless_split",
+      "note": "",
+      "ratio": null,
+      "raw": "670",
+      "tex": "670",
+      "word": "six hundred seventy"
+    },
+    "odd_rootless_total": {
+      "auxiliary": false,
+      "key": "odd_rootless_total",
+      "note": "",
+      "ratio": null,
+      "raw": "764",
+      "tex": "764",
+      "word": "seven hundred sixty-four"
+    },
+    "odd_split_total": {
+      "auxiliary": false,
+      "key": "odd_split_total",
+      "note": "",
+      "ratio": null,
+      "raw": "878",
+      "tex": "878",
+      "word": "eight hundred seventy-eight"
+    },
+    "odd_trap_only": {
+      "auxiliary": false,
+      "key": "odd_trap_only",
+      "note": "",
+      "ratio": null,
+      "raw": "27",
+      "tex": "27",
+      "word": "twenty-seven"
+    },
+    "p12_b10": {
+      "auxiliary": false,
+      "key": "p12_b10",
+      "note": "",
+      "ratio": null,
+      "raw": "495/4096",
+      "tex": "495/4096",
+      "word": null
+    },
+    "p12_b14": {
+      "auxiliary": false,
+      "key": "p12_b14",
+      "note": "",
+      "ratio": null,
+      "raw": "5669/28672",
+      "tex": "5669/28{,}672",
+      "word": null
+    },
+    "p12_b2": {
+      "auxiliary": false,
+      "key": "p12_b2",
+      "note": "",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": null
+    },
+    "p12_b4": {
+      "auxiliary": false,
+      "key": "p12_b4",
+      "note": "",
+      "ratio": null,
+      "raw": "113/4096",
+      "tex": "113/4096",
+      "word": null
+    },
+    "p12_b6": {
+      "auxiliary": false,
+      "key": "p12_b6",
+      "note": "",
+      "ratio": null,
+      "raw": "7/6144",
+      "tex": "7/6144",
+      "word": null
+    },
+    "p12_b8": {
+      "auxiliary": false,
+      "key": "p12_b8",
+      "note": "",
+      "ratio": null,
+      "raw": "1407/8192",
+      "tex": "1407/8192",
+      "word": null
+    },
+    "rho_b13": {
+      "auxiliary": false,
+      "key": "rho_b13",
+      "note": "",
+      "ratio": null,
+      "raw": "3781/16991",
+      "tex": "3781/16{,}991",
+      "word": null
+    },
+    "rho_b17": {
+      "auxiliary": false,
+      "key": "rho_b17",
+      "note": "",
+      "ratio": null,
+      "raw": "269122/417911",
+      "tex": "269{,}122/417{,}911",
+      "word": null
+    },
+    "rho_b19": {
+      "auxiliary": false,
+      "key": "rho_b19",
+      "note": "",
+      "ratio": null,
+      "raw": "18/19",
+      "tex": "18/19",
+      "word": null
+    },
+    "rho_b25": {
+      "auxiliary": false,
+      "key": "rho_b25",
+      "note": "",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": null
+    },
+    "rho_b3": {
+      "auxiliary": false,
+      "key": "rho_b3",
+      "note": "",
+      "ratio": null,
+      "raw": "2/3",
+      "tex": "2/3",
+      "word": null
+    },
+    "rho_b5": {
+      "auxiliary": false,
+      "key": "rho_b5",
+      "note": "",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": null
+    },
+    "rho_b7": {
+      "auxiliary": false,
+      "key": "rho_b7",
+      "note": "",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": null
+    },
+    "screen_basic_rows": {
+      "auxiliary": false,
+      "key": "screen_basic_rows",
+      "note": "",
+      "ratio": null,
+      "raw": "32",
+      "tex": "32",
+      "word": "thirty-two"
+    },
+    "screen_digit_rows": {
+      "auxiliary": false,
+      "key": "screen_digit_rows",
+      "note": "",
+      "ratio": null,
+      "raw": "44",
+      "tex": "44",
+      "word": "forty-four"
+    },
+    "screen_min_k": {
+      "auxiliary": false,
+      "key": "screen_min_k",
+      "note": "",
+      "ratio": null,
+      "raw": "34905",
+      "tex": "34{,}905",
+      "word": "thirty-four thousand nine hundred five"
+    },
+    "screen_min_km": {
+      "auxiliary": false,
+      "key": "screen_min_km",
+      "note": "",
+      "ratio": null,
+      "raw": "53185",
+      "tex": "53{,}185",
+      "word": "fifty-three thousand one hundred eighty-five"
+    },
+    "screen_min_m": {
+      "auxiliary": false,
+      "key": "screen_min_m",
+      "note": "",
+      "ratio": null,
+      "raw": "15496",
+      "tex": "15{,}496",
+      "word": "fifteen thousand four hundred ninety-six"
+    },
+    "screen_survivors": {
+      "auxiliary": false,
+      "key": "screen_survivors",
+      "note": "",
+      "ratio": null,
+      "raw": "19",
+      "tex": "19",
+      "word": "nineteen"
+    },
+    "start7_peak": {
+      "auxiliary": false,
+      "key": "start7_peak",
+      "note": "",
+      "ratio": null,
+      "raw": "2576",
+      "tex": "2576",
+      "word": "two thousand five hundred seventy-six"
+    },
+    "start7_steps": {
+      "auxiliary": false,
+      "key": "start7_steps",
+      "note": "",
+      "ratio": null,
+      "raw": "40",
+      "tex": "40",
+      "word": "forty"
+    },
+    "sweep_gmp_cont": {
+      "auxiliary": false,
+      "key": "sweep_gmp_cont",
+      "note": "",
+      "ratio": null,
+      "raw": "1009968528",
+      "tex": "1{,}009{,}968{,}528",
+      "word": null
+    },
+    "sweep_longest_drop": {
+      "auxiliary": false,
+      "key": "sweep_longest_drop",
+      "note": "",
+      "ratio": null,
+      "raw": "821329135081529",
+      "tex": "821{,}329{,}135{,}081{,}529",
+      "word": null
+    },
+    "sweep_longest_start": {
+      "auxiliary": false,
+      "key": "sweep_longest_start",
+      "note": "",
+      "ratio": null,
+      "raw": "889676852592557",
+      "tex": "889{,}676{,}852{,}592{,}557",
+      "word": null
+    },
+    "sweep_longest_steps": {
+      "auxiliary": false,
+      "key": "sweep_longest_steps",
+      "note": "",
+      "ratio": null,
+      "raw": "11074",
+      "tex": "11{,}074",
+      "word": "eleven thousand seventy-four"
+    },
+    "sweep_odd_starts": {
+      "auxiliary": false,
+      "key": "sweep_odd_starts",
+      "note": "",
+      "ratio": null,
+      "raw": "499999999999997",
+      "tex": "499{,}999{,}999{,}999{,}997",
+      "word": null
+    },
+    "sweep_peak_bits": {
+      "auxiliary": false,
+      "key": "sweep_peak_bits",
+      "note": "",
+      "ratio": null,
+      "raw": "268",
+      "tex": "268",
+      "word": "two hundred sixty-eight"
+    },
+    "sweep_windows": {
+      "auxiliary": false,
+      "key": "sweep_windows",
+      "note": "",
+      "ratio": null,
+      "raw": "10000",
+      "tex": "10{,}000",
+      "word": "ten thousand"
+    },
+    "tau_b13": {
+      "auxiliary": false,
+      "key": "tau_b13",
+      "note": "",
+      "ratio": null,
+      "raw": "13210/16991",
+      "tex": "13{,}210/16{,}991",
+      "word": null
+    },
+    "tau_b17": {
+      "auxiliary": false,
+      "key": "tau_b17",
+      "note": "",
+      "ratio": null,
+      "raw": "148789/417911",
+      "tex": "148{,}789/417{,}911",
+      "word": null
+    },
+    "tau_b19": {
+      "auxiliary": false,
+      "key": "tau_b19",
+      "note": "",
+      "ratio": null,
+      "raw": "1/19",
+      "tex": "1/19",
+      "word": null
+    },
+    "tau_b25": {
+      "auxiliary": false,
+      "key": "tau_b25",
+      "note": "",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": null
+    },
+    "tau_b3": {
+      "auxiliary": false,
+      "key": "tau_b3",
+      "note": "",
+      "ratio": null,
+      "raw": "1/3",
+      "tex": "1/3",
+      "word": null
+    },
+    "tau_b5": {
+      "auxiliary": false,
+      "key": "tau_b5",
+      "note": "",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": null
+    },
+    "tau_b7": {
+      "auxiliary": false,
+      "key": "tau_b7",
+      "note": "",
+      "ratio": null,
+      "raw": "1/7",
+      "tex": "1/7",
+      "word": null
+    },
+    "terras_c_den": {
+      "auxiliary": false,
+      "key": "terras_c_den",
+      "note": "",
+      "ratio": null,
+      "raw": "2094370",
+      "tex": "2{,}094{,}370",
+      "word": null
+    },
+    "terras_c_num": {
+      "auxiliary": false,
+      "key": "terras_c_num",
+      "note": "",
+      "ratio": null,
+      "raw": "2356067",
+      "tex": "2{,}356{,}067",
+      "word": null
+    }
+  }
+}
