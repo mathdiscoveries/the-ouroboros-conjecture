@@ -1,7 +1,8 @@
 """Hermetic pure-stdlib numerical verifier for the Ouroboros manuscript.
 
 Computes and verifies the 17 script-checked groups (exact tables, symbolic
-progression checks, 4D lattice screen checks on `inputs/screen.csv`, and
+progression checks, the 4D lattice enumeration and its screen against
+`inputs/screen.csv`, tilted even-base certificates, and
 10,000-window [7, 10^15) summary validation on `inputs/windows.csv.gz`);
 historical C/GMP sweeps and 2^72-capped inverse counts lie outside this script.
 """
@@ -166,6 +167,146 @@ def exact_pk_even(b: int, k: int) -> Fraction:
                 )
         dist = nxt
     return sum(dist.values(), Fraction(0))
+
+
+def power_up(ratio, exponent):
+    """Rational upper bound for ratio**exponent, rounded up at 10^-12."""
+    ratio, unit = Fraction(ratio), 10**12
+    num, den = exponent.numerator, exponent.denominator
+    pw = ratio**num * unit**den
+    return Fraction(root_floor(pw.numerator, pw.denominator, den) + 1, unit)
+
+
+def shortcut_moves(b: int, z: int):
+    """Two equally likely (next state, multiplier) moves of the shortcut."""
+    if b % 4 == 0:
+        c = ((z * z + 1) // 2) % b
+        return [(c, z), ((c + b // 2) % b, z)]
+    m = b // 2
+    inv2 = pow(2, -1, m)
+    digit = z if z % 2 == 1 else z + m
+    return [(z * inv2 % m, 1), ((z * z + 1) * inv2 % m, digit)]
+
+
+def decay_certificate(b: int, tilt: Fraction, w: dict):
+    """(const, lam) with p_k(b) <= const * lam^k for all k >= 1.
+
+    Requires an even b, a positive tilt and exact weights w (int or Fraction),
+    all positive, whose keys are exactly the initial states of the chain: the odd
+    residues mod b if 4 divides b, and all residues mod b/2 if not. The function
+    does not check this; the calls below satisfy it.
+    """
+    start = Fraction(1, b if b % 4 == 0 else b // 2)
+    lam = max(
+        sum(power_up(Fraction(q, 2), tilt) * w[t] for t, q in shortcut_moves(b, z))
+        / (2 * w[z])
+        for z in w
+    )
+    return start * sum(w.values()) / min(w.values()), lam
+
+
+def survival_certificate(b: int, tilt: Fraction, w: dict, steps: int) -> Fraction:
+    """Lower bound for p_infty(b); w must give a supermartingale.
+
+    The requirements on tilt and w are those of decay_certificate.
+    """
+    start = Fraction(1, b if b % 4 == 0 else b // 2)
+    for z in w:
+        mean = sum(
+            power_up(Fraction(2, q), tilt) * w[t] for t, q in shortcut_moves(b, z)
+        ) / 2
+        if mean > w[z]:
+            raise ValueError(f'not a supermartingale at state {z} of base {b}')
+    paths = {(z, 1): start for z in w}
+    for j in range(1, steps + 1):
+        nxt: dict[tuple[int, int], Fraction] = {}
+        for (z, prod), mass in paths.items():
+            for t, q in shortcut_moves(b, z):
+                if prod * q > 1 << j:
+                    key = (t, prod * q)
+                    nxt[key] = nxt.get(key, Fraction(0)) + mass / 2
+        paths = nxt
+    low = min(w.values())
+    return sum(
+        mass * max(0, 1 - power_up(Fraction(1 << steps, prod), tilt) * w[z] / low)
+        for (z, prod), mass in paths.items()
+    )
+
+
+def lattice_box_points(x_min: int, cap: int, scale: int):
+    """All (K, a, e, c) with K <= cap in the box of the lattice-box lemma.
+
+    The vectors (a, e, c, F) with F = K*scale - a*l3 - e*l5 - c*l7 form a
+    lattice of determinant `scale`. At scale 2^58 the fixed
+    BASIS spans it, because its determinant is +-scale, which is checked below; coefficient ranges over the box are
+    then short and are searched completely.
+    """
+    with localcontext() as ctx:
+        ctx.prec = 60
+        log2 = Decimal(2).ln()
+        lams = [int(scale * Decimal(q).ln() / log2) for q in (3, 5, 7)]
+    basis = [
+        (2145, -138, -424),
+        (-2054, 2296, -3023),
+        (-682, -789, -2917),
+        (-1725, -6626, -6),
+    ]
+    rows = []
+    for vec in basis:
+        f = -sum(u * lam for u, lam in zip(vec, lams)) % scale
+        rows.append([*vec, f - scale if 2 * f > scale else f])
+    # Gauss-Jordan: inverse and determinant of the basis matrix
+    det = Fraction(1)
+    mat = [
+        [Fraction(v) for v in row] + [Fraction(i == j) for j in range(4)]
+        for i, row in enumerate(rows)
+    ]
+    for i in range(4):
+        piv = next(j for j in range(i, 4) if mat[j][i])
+        if piv != i:
+            mat[i], mat[piv] = mat[piv], mat[i]
+            det = -det
+        det *= mat[i][i]
+        mat[i] = [v / mat[i][i] for v in mat[i]]
+        for j in range(4):
+            if j != i:
+                mat[j] = [v - mat[j][i] * u for v, u in zip(mat[j], mat[i])]
+    if abs(det) != scale:
+        raise ValueError('basis does not span the lattice')
+    f_top = math.ceil(Fraction(3 * cap * scale, 2 * x_min)) + cap - 1
+    tops = [Fraction(cap * scale, lam) for lam in lams] + [Fraction(f_top)]
+    ranges = []
+    for col in range(4, 8):
+        ends = [mat[i][col] * tops[i] for i in range(4)]
+        ranges.append(range(
+            math.ceil(sum(min(v, 0) for v in ends)),
+            math.floor(sum(max(v, 0) for v in ends)) + 1,
+        ))
+    points = []
+    for coef in itertools.product(*ranges):
+        a, e, c, f = (
+            sum(k * row[i] for k, row in zip(coef, rows)) for i in range(4)
+        )
+        if min(a, e, c) < 0 or not 1 <= f <= f_top:
+            continue
+        k, rest = divmod(f + a * lams[0] + e * lams[1] + c * lams[2], scale)
+        if rest:
+            raise ValueError('point outside the lattice')
+        if k <= cap:
+            points.append((k, a, e, c))
+    return points
+
+
+def gap_ok(point, x_min: int) -> bool:
+    """0 < x_min * Lambda < K for Lambda = K log 2 - log(3^a 5^e 7^c)."""
+    k, a, e, c = point
+    with localcontext() as ctx:
+        ctx.prec = 60
+        gap = x_min * (
+            k * Decimal(2).ln() - a * Decimal(3).ln()
+            - e * Decimal(5).ln() - c * Decimal(7).ln()
+        )
+        return 0 < gap < k
 
 
 def is_rooted_odd(b: int) -> bool:
@@ -559,12 +700,20 @@ def main() -> None:
     survivors = []
     digit_rows = basic_count = 0
     x_min = 10**15
+    box = lattice_box_points(x_min, 64_000, 1 << 58)
+    gapped = [pt for pt in box if gap_ok(pt, x_min)]
+    digit_ok = {
+        (k, a, e, c) for k, a, e, c in gapped
+        if 0 <= e - c <= a and (a - e + c) % 2 == 0
+    }
+    archived = set()
     with (_HERE / 'inputs' / 'screen.csv').open(encoding='utf-8') as fh:
         for row in csv.DictReader(fh):
             digit_rows += 1
             k, a, e, c = [int(row[key]) for key in ('K', 'a', 'b', 'c')]
             if not (0 <= e - c <= a and (a - e + c) % 2 == 0):
                 raise ValueError('digit parity failed')
+            archived.add((k, a, e, c))
             product = (3**a) * (5**e) * (7**c)
             power = 1 << k
             if product.bit_length() != k:
@@ -586,9 +735,11 @@ def main() -> None:
     min_km = min(k + m for k, m in survivors)
     em.check(
         'lattice_screen_10e15',
-        (digit_rows, basic_count, len(survivors)) == (44, 32, 19)
+        (len(box), len(gapped), digit_rows) == (412, 298, 44)
+        and digit_ok == archived
+        and (basic_count, len(survivors)) == (32, 19)
         and (min_k, min_m, min_km) == (34905, 15496, 53185),
-        f'44->{basic_count}->{len(survivors)}, mins=({min_k},{min_m},{min_km})',
+        f'{len(box)}->{len(gapped)}->{digit_rows}->{basic_count}->{len(survivors)}, mins=({min_k},{min_m},{min_km})',
     )
     em.emit('screen_digit_rows', digit_rows)
     em.emit('screen_basic_rows', basic_count)
@@ -671,9 +822,34 @@ def main() -> None:
         even_rows.append((b, f'{min_d:+.6f}', p12_s))
         em.emit(f'drift_b{b}', f'{min_d:+.6f}')
         em.emit(f'p12_b{b}', p12)
+    # Tilted weights behind the three printed decimal bounds (bases 6, 8, 14)
+    def scaled(*vals):
+        return [Fraction(v, 10**9) for v in vals]
+
+    const6, lam6 = decay_certificate(
+        6, Fraction(31, 16),
+        dict(zip((0, 1, 2), scaled(10**9, 119008387, 521783206))),
+    )
+    low8 = survival_certificate(
+        8, Fraction(11, 32),
+        dict(zip((1, 3, 5, 7), scaled(
+            2223741309583, 1524626401779, 1279256417950, 1139640087373))),
+        10,
+    )
+    low14 = survival_certificate(
+        14, Fraction(1, 16),
+        dict(zip(range(7), scaled(
+            2256746735811, 2548328030026, 2417720287996, 2397663772610,
+            2330331327110, 2373815072045, 2386400164161))),
+        10,
+    )
     em.check(
         'even_table_exact',
-        even_rows == [
+        const6 <= Fraction('4.595731')
+        and lam6 <= Fraction('0.702852')
+        and low8 >= Fraction('0.0861')
+        and low14 >= Fraction('0.0298')
+        and even_rows == [
             (2, '-1.386294', '0'),
             (4, '-0.143841', '113/4,096'),
             (6, '-0.849815', '7/6,144'),
@@ -681,7 +857,7 @@ def main() -> None:
             (10, '-0.134161', '495/4,096'),
             (14, '+0.067947', '5,669/28,672'),
         ],
-        '6 even-base rows verified',
+        '6 even-base rows and 3 tilted certificates verified',
     )
 
     # 10. Exact odd-base table (Table 2) & full 999-base survey through 1,999
