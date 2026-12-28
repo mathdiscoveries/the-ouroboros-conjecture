@@ -174,7 +174,7 @@
     },
     {
       "claim_id": "prop-odd-runaway",
-      "informal_statement": "Odd-base even-digit runaway divergence theorem. Closed nonzero even-digit residue set S yields exponential divergence >= 2^k * n.",
+      "informal_statement": "Odd-base even-digit runaway divergence theorem. For odd b, a set S of nonzero even digits closed under the map, and an odd start n with n mod b in S: f_b^k(n) >= 2^k * n for every k >= 0.",
       "lean_theorem": "OuroborosChallenge.prop_odd_runaway",
       "lean_statement_sha256": "c59f88b038c7fb97f8cd947061221ced8a72b9c46c7b6f4eb56988b83ff9b25f",
       "fidelity": "exact",
@@ -297,7 +297,7 @@
     },
     {
       "claim_id": "lem-weighted-tree3",
-      "informal_statement": "Given modulus Q divisible by 1575, maximum halving shift Vmax, exponent s > 0, row-sum budget L > 0, and nonnegative type weights w satisfying the local expansion inequality and row-sum cap <= L, every odd integer o <= X whose f_10-orbit reaches 3 satisfies (X / o)^s * w(t) <= L * NTree(o, X).",
+      "informal_statement": "Given modulus Q divisible by 1575, maximum halving shift Vmax, exponent s > 0, row-sum budget L > 0, and nonnegative type weights w satisfying the local expansion inequality and row-sum cap <= L, every odd integer o <= X whose f_10-orbit reaches 3 and every type t with o % (Q / digitVal t.1) = t.2.val satisfy (X / o)^s * w(t) <= L * NTree(o, X).",
       "lean_theorem": "OuroborosChallenge.lem_weighted_tree3",
       "lean_statement_sha256": "ca8ec7641204b5c7bcf134a3c86a4ee7733f15f8811fd55c28bae6331cec4430",
       "fidelity": "exact",
@@ -307,7 +307,7 @@
     },
     {
       "claim_id": "thm-basin5-sharp",
-      "informal_statement": "Improved unconditional basin-of-5 lower bound via child-weight charging (Theorem 12, Part 2). N5(X) >= (98959 / (2269527 * 3^(13/20))) * X^(13/20) for every X >= 3.",
+      "informal_statement": "Improved unconditional basin-of-5 lower bound via child-weight charging (Theorem 8). N5(X) >= (98959 / (2269527 * 3^(13/20))) * X^(13/20) for every X >= 3.",
       "lean_theorem": "OuroborosChallenge.thm_basin5_sharp",
       "lean_statement_sha256": "edf2c9fb31deaa47c77710b9e6ba469a733f68f8e6dcd96efbd0f67118ddcffc",
       "fidelity": "exact",
@@ -327,7 +327,7 @@
     },
     {
       "claim_id": "thm-even-stopping",
-      "informal_statement": "Complete all-even-base non-descent stopping dichotomy (Theorem 25). Exact densities p_k(b) -> p_infty(b) with p_infty(b) = 0 if and only if b in {2, 4, 6, 10}.",
+      "informal_statement": "Complete all-even-base non-descent stopping dichotomy (Theorem 12). Exact densities p_k(b) -> p_infty(b) with p_infty(b) = 0 if and only if b in {2, 4, 6, 10}.",
       "lean_theorem": "OuroborosChallenge.thm_even_stopping",
       "lean_statement_sha256": "d3d5047ad7929c5cb71ff51229ab7ab6ef4f54fcfa6d547080fce97837b53241",
       "fidelity": "exact",
@@ -377,7 +377,7 @@
     },
     {
       "claim_id": "thm-odd-survey",
-      "informal_statement": "Universal odd-base Markov absorption and certified 905/999 odd-base survey through b <= 1999 (Theorem 29). Universal lower-density bounds for all odd b >= 3 plus 27 trap-only and 878 split rational densities across 905 of 999 odd bases.",
+      "informal_statement": "Universal odd-base Markov absorption and certified 905/999 odd-base survey through b <= 1999 (Theorem 14). Universal lower-density bounds for all odd b >= 3 plus 27 trap-only and 878 split rational densities across 905 of 999 odd bases.",
       "lean_theorem": "OuroborosChallenge.thm_odd_survey",
       "lean_statement_sha256": "f18ce7648d8f01c93daa2359129e076e4b29c8d3bc1230ca5a8548c68dced28c",
       "fidelity": "exact",
