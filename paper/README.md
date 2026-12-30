@@ -4,21 +4,29 @@ These are the programs of the paper, with the files they read and write. The Lea
 
 | Program | What it does | Named in | Time |
 | --- | --- | --- | --- |
-| `paper/compute.py` | Hermetic pure-stdlib numerical verifier for the Ouroboros manuscript. | Sections 1, 5, 6, 8 | 14 s |
+| `paper/compute.py` | Hermetic pure-stdlib numerical verifier for the Ouroboros manuscript. | Sections 1, 5, 6, 8 | 15 s |
 | `paper/ouropen_emit.py` | Record computed values for the paper. | not named in the text | used by `compute.py` |
 
 ## What rests on a program
 
-| Statement | Proof | Program |
+Programs may also serve as cross-checks. A cross-check repeats a result established independently.
+
+| Statement | Proof and assumptions | Program and role |
 | --- | --- | --- |
-| Thm. 10: Conditional on reported 10^15 sweep, every n <= 10^15 reaches {1, 5} and any further odd cycle (all odd members >= 10^15) obeys K >= 34,905, m >= 15,496, and K + m >= 53,185. | by the program, not in Lean | `paper/compute.py` |
+| Thm. 10: Conditional on reported 10^15 sweep, every n <= 10^15 reaches {1, 5} and any further odd cycle (all odd members >= 10^15) obeys K >= 34,905, m >= 15,496, and K + m >= 53,185. | The full claim relies on a certificate. Partial Lean result: `Ouroboros.thm_cycle_tail_64000`. Conditional on reported exhaustive [7, 10^15) C/GMP sweep (10,000-window summary table inputs/windows.csv.gz validated in compute.py; full sweep not re-run from scratch) and exact 4D lattice screen (inputs/screen.csv, 19 survivors), coupled with pure-kernel cycle_lattice_box and thm_cycle_tail_64000. | `paper/compute.py` (Hermetic pure-stdlib verifier for the 10^15 sweep summary, 4D lattice screen, and all printed tables/boxes.) |
+
+The paper lists these external checks.
+
+- `paper/compute.py` checks the hypothesis Hermetic stdlib validation of the recorded 10,000-window [7, 10^15) C/GMP sweep summary table (inputs/windows.csv.gz: 499,999,999,999,997 odd starts, 1,009,968,528 GMP continuations, zero fallbacks/skips, direct replay of global longest-descent 11,074 and tied 268-bit peak records) and the 4D lattice enumeration with its exact screen (412 -> 298 -> 44 rows of inputs/screen.csv -> 32 -> 19 survivors forcing K >= 34,905, m >= 15,496, K+m >= 53,185), plus independent verification of Tables 1-2, Cramer-Lundberg root, quartic/model roots, and 999 odd bases.
 
 ## How to run
 
-Go to the folder of a program and start it there with `python3`. The programs with a time were run so, in a fresh copy without their recorded output. They ended without an error and gave the recorded text files here again byte for byte.
+Start Python programs with `python3` from the directory containing the program.
+The timed programs ran in a fresh copy without their recorded output. They ended without an error and gave the recorded text files here again byte for byte.
+The timed runs used Python 3.11.2.
 The Python import scan found no third-party imports.
 
-These files belong to the edition 2026-12-27-v12 of the paper.
+These files belong to the edition 2026-12-30-v13 of the paper.
 
 ## Checksums
 
